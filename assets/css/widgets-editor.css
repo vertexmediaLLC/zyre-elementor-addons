@@ -4119,6 +4119,11 @@ body.rtl .zyre-addon-skill-bar .zyre-progress-number-arrow::after {
 	display: none;
 }
 
+.zyre-addon-subscription-form .zyre-subscription-field input {
+	box-shadow: none;
+    outline: none;
+}
+
 /* Source: team-member/team-member.css */
 .zyre-addon-team-member {
 	--grid-column-gap: 5px;

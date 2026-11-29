@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Zyre Elementor Addons 2.1.8\n"
+"Project-Id-Version: Zyre Elementor Addons 2.1.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/zyre-elementor-addons\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-12T04:29:47+00:00\n"
+"POT-Creation-Date: 2026-11-29T05:26:59+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: zyre-elementor-addons\n"
@@ -181,8 +181,8 @@ msgstr ""
 #: base/widget-base.php:422
 #: modules/mega-menu/templates/popup.php:109
 #: traits/button-trait.php:532
-#: traits/list-item-advanced-trait.php:1733
-#: traits/list-item-advanced-trait.php:2615
+#: traits/list-item-advanced-trait.php:1735
+#: traits/list-item-advanced-trait.php:2617
 #: traits/social-trait.php:310
 #: widgets/advance-accordion/advance-accordion.php:414
 #: widgets/advance-toggle/advance-toggle.php:509
@@ -259,12 +259,12 @@ msgstr ""
 #: traits/button-trait.php:328
 #: traits/button-trait.php:591
 #: traits/list-item-advanced-trait.php:359
-#: traits/list-item-advanced-trait.php:768
-#: traits/list-item-advanced-trait.php:1233
-#: traits/list-item-advanced-trait.php:1808
-#: traits/list-item-advanced-trait.php:2188
-#: traits/list-item-advanced-trait.php:2306
-#: traits/list-item-advanced-trait.php:2752
+#: traits/list-item-advanced-trait.php:770
+#: traits/list-item-advanced-trait.php:1235
+#: traits/list-item-advanced-trait.php:1810
+#: traits/list-item-advanced-trait.php:2190
+#: traits/list-item-advanced-trait.php:2308
+#: traits/list-item-advanced-trait.php:2754
 #: traits/list-item-trait.php:190
 #: traits/list-item-trait.php:302
 #: traits/social-trait.php:182
@@ -380,14 +380,14 @@ msgstr ""
 #: traits/button-trait.php:395
 #: traits/button-trait.php:612
 #: traits/button-trait.php:644
-#: traits/list-item-advanced-trait.php:776
-#: traits/list-item-advanced-trait.php:813
-#: traits/list-item-advanced-trait.php:1241
-#: traits/list-item-advanced-trait.php:1292
-#: traits/list-item-advanced-trait.php:1816
-#: traits/list-item-advanced-trait.php:1942
-#: traits/list-item-advanced-trait.php:2760
-#: traits/list-item-advanced-trait.php:2853
+#: traits/list-item-advanced-trait.php:778
+#: traits/list-item-advanced-trait.php:815
+#: traits/list-item-advanced-trait.php:1243
+#: traits/list-item-advanced-trait.php:1294
+#: traits/list-item-advanced-trait.php:1818
+#: traits/list-item-advanced-trait.php:1944
+#: traits/list-item-advanced-trait.php:2762
+#: traits/list-item-advanced-trait.php:2855
 msgid "Background"
 msgstr ""
 
@@ -428,12 +428,12 @@ msgid "Inherit"
 msgstr ""
 
 #: base/widget-base.php:541
-#: traits/list-item-advanced-trait.php:1492
-#: traits/list-item-advanced-trait.php:1517
-#: traits/list-item-advanced-trait.php:2195
-#: traits/list-item-advanced-trait.php:2224
-#: traits/list-item-advanced-trait.php:2324
-#: traits/list-item-advanced-trait.php:2398
+#: traits/list-item-advanced-trait.php:1494
+#: traits/list-item-advanced-trait.php:1519
+#: traits/list-item-advanced-trait.php:2197
+#: traits/list-item-advanced-trait.php:2226
+#: traits/list-item-advanced-trait.php:2326
+#: traits/list-item-advanced-trait.php:2400
 #: traits/social-trait.php:204
 #: traits/social-trait.php:268
 #: traits/social-trait.php:570
@@ -467,9 +467,9 @@ msgid "Background Color"
 msgstr ""
 
 #: base/widget-base.php:571
-#: traits/list-item-advanced-trait.php:611
-#: traits/list-item-advanced-trait.php:2313
-#: traits/list-item-advanced-trait.php:2387
+#: traits/list-item-advanced-trait.php:613
+#: traits/list-item-advanced-trait.php:2315
+#: traits/list-item-advanced-trait.php:2389
 #: traits/list-item-trait.php:197
 #: traits/list-item-trait.php:222
 #: traits/list-item-trait.php:309
@@ -528,10 +528,10 @@ msgstr ""
 #: base/widget-base.php:599
 #: modules/mega-menu/templates/popup.php:105
 #: traits/button-trait.php:598
-#: traits/list-item-advanced-trait.php:1841
-#: traits/list-item-advanced-trait.php:1969
-#: traits/list-item-advanced-trait.php:2795
-#: traits/list-item-advanced-trait.php:2891
+#: traits/list-item-advanced-trait.php:1843
+#: traits/list-item-advanced-trait.php:1971
+#: traits/list-item-advanced-trait.php:2797
+#: traits/list-item-advanced-trait.php:2893
 #: widgets/business-hour/business-hour.php:210
 #: widgets/call-to-action/call-to-action.php:1250
 #: widgets/call-to-action/call-to-action.php:1388
@@ -575,14 +575,14 @@ msgstr ""
 #: base/widget-base.php:686
 #: traits/button-trait.php:442
 #: traits/button-trait.php:681
-#: traits/list-item-advanced-trait.php:917
-#: traits/list-item-advanced-trait.php:1325
-#: traits/list-item-advanced-trait.php:1503
-#: traits/list-item-advanced-trait.php:1528
-#: traits/list-item-advanced-trait.php:2074
-#: traits/list-item-advanced-trait.php:2247
-#: traits/list-item-advanced-trait.php:2455
-#: traits/list-item-advanced-trait.php:2931
+#: traits/list-item-advanced-trait.php:919
+#: traits/list-item-advanced-trait.php:1327
+#: traits/list-item-advanced-trait.php:1505
+#: traits/list-item-advanced-trait.php:1530
+#: traits/list-item-advanced-trait.php:2076
+#: traits/list-item-advanced-trait.php:2249
+#: traits/list-item-advanced-trait.php:2457
+#: traits/list-item-advanced-trait.php:2933
 #: traits/social-trait.php:789
 #: widgets/featured-banner/featured-banner.php:880
 #: widgets/flipbox/flipbox.php:156
@@ -603,10 +603,10 @@ msgid "Box Shadow"
 msgstr ""
 
 #: base/widget-base.php:719
-#: traits/list-item-advanced-trait.php:1863
-#: traits/list-item-advanced-trait.php:1993
-#: traits/list-item-advanced-trait.php:2335
-#: traits/list-item-advanced-trait.php:2409
+#: traits/list-item-advanced-trait.php:1865
+#: traits/list-item-advanced-trait.php:1995
+#: traits/list-item-advanced-trait.php:2337
+#: traits/list-item-advanced-trait.php:2411
 #: widgets/advance-tab/advance-tab.php:867
 #: widgets/advance-tab/advance-tab.php:915
 #: widgets/advance-tab/advance-tab.php:963
@@ -618,10 +618,10 @@ msgstr ""
 
 #: base/widget-base.php:750
 #: traits/button-trait.php:466
-#: traits/list-item-advanced-trait.php:1151
-#: traits/list-item-advanced-trait.php:1581
-#: traits/list-item-advanced-trait.php:2510
-#: traits/list-item-advanced-trait.php:2736
+#: traits/list-item-advanced-trait.php:1153
+#: traits/list-item-advanced-trait.php:1583
+#: traits/list-item-advanced-trait.php:2512
+#: traits/list-item-advanced-trait.php:2738
 #: widgets/advance-heading/advance-heading.php:332
 #: widgets/animated-text/animated-text.php:1047
 #: widgets/post-comments/post-comments.php:848
@@ -637,13 +637,13 @@ msgstr ""
 
 #: base/widget-base.php:769
 #: traits/button-trait.php:454
-#: traits/list-item-advanced-trait.php:955
-#: traits/list-item-advanced-trait.php:1163
-#: traits/list-item-advanced-trait.php:1556
-#: traits/list-item-advanced-trait.php:1569
-#: traits/list-item-advanced-trait.php:2088
-#: traits/list-item-advanced-trait.php:2260
-#: traits/list-item-advanced-trait.php:2498
+#: traits/list-item-advanced-trait.php:957
+#: traits/list-item-advanced-trait.php:1165
+#: traits/list-item-advanced-trait.php:1558
+#: traits/list-item-advanced-trait.php:1571
+#: traits/list-item-advanced-trait.php:2090
+#: traits/list-item-advanced-trait.php:2262
+#: traits/list-item-advanced-trait.php:2500
 #: traits/social-trait.php:809
 #: traits/social-trait.php:885
 #: traits/social-trait.php:918
@@ -688,12 +688,12 @@ msgstr ""
 
 #: base/widget-base.php:822
 #: traits/button-trait.php:209
-#: traits/list-item-advanced-trait.php:652
-#: traits/list-item-advanced-trait.php:1056
-#: traits/list-item-advanced-trait.php:1612
-#: traits/list-item-advanced-trait.php:1750
-#: traits/list-item-advanced-trait.php:2468
-#: traits/list-item-advanced-trait.php:2632
+#: traits/list-item-advanced-trait.php:654
+#: traits/list-item-advanced-trait.php:1058
+#: traits/list-item-advanced-trait.php:1614
+#: traits/list-item-advanced-trait.php:1752
+#: traits/list-item-advanced-trait.php:2470
+#: traits/list-item-advanced-trait.php:2634
 #: widgets/advance-tab/advance-tab.php:1159
 #: widgets/animated-text/animated-text.php:584
 #: widgets/animated-text/animated-text.php:1124
@@ -715,11 +715,11 @@ msgstr ""
 
 #: base/widget-base.php:855
 #: traits/button-trait.php:231
-#: traits/list-item-advanced-trait.php:677
-#: traits/list-item-advanced-trait.php:1081
-#: traits/list-item-advanced-trait.php:1777
-#: traits/list-item-advanced-trait.php:2483
-#: traits/list-item-advanced-trait.php:2658
+#: traits/list-item-advanced-trait.php:679
+#: traits/list-item-advanced-trait.php:1083
+#: traits/list-item-advanced-trait.php:1779
+#: traits/list-item-advanced-trait.php:2485
+#: traits/list-item-advanced-trait.php:2660
 #: widgets/advance-tab/advance-tab.php:1174
 #: widgets/animated-text/animated-text.php:610
 #: widgets/call-to-action/call-to-action.php:741
@@ -789,12 +789,12 @@ msgid "Row Gap"
 msgstr ""
 
 #: base/widget-base.php:1026
-#: traits/list-item-advanced-trait.php:437
-#: traits/list-item-advanced-trait.php:967
-#: traits/list-item-advanced-trait.php:997
-#: traits/list-item-advanced-trait.php:1026
-#: traits/list-item-advanced-trait.php:1175
-#: traits/list-item-advanced-trait.php:2540
+#: traits/list-item-advanced-trait.php:439
+#: traits/list-item-advanced-trait.php:969
+#: traits/list-item-advanced-trait.php:999
+#: traits/list-item-advanced-trait.php:1028
+#: traits/list-item-advanced-trait.php:1177
+#: traits/list-item-advanced-trait.php:2542
 #: traits/list-item-trait.php:116
 #: traits/social-trait.php:483
 #: widgets/advance-heading/advance-heading.php:172
@@ -848,15 +848,15 @@ msgstr ""
 #: base/widget-base.php:1226
 #: base/widget-base.php:1306
 #: traits/button-trait.php:482
-#: traits/list-item-advanced-trait.php:442
-#: traits/list-item-advanced-trait.php:972
-#: traits/list-item-advanced-trait.php:1002
-#: traits/list-item-advanced-trait.php:1031
-#: traits/list-item-advanced-trait.php:1179
-#: traits/list-item-advanced-trait.php:1643
-#: traits/list-item-advanced-trait.php:2105
-#: traits/list-item-advanced-trait.php:2544
-#: traits/list-item-advanced-trait.php:2960
+#: traits/list-item-advanced-trait.php:444
+#: traits/list-item-advanced-trait.php:974
+#: traits/list-item-advanced-trait.php:1004
+#: traits/list-item-advanced-trait.php:1033
+#: traits/list-item-advanced-trait.php:1181
+#: traits/list-item-advanced-trait.php:1645
+#: traits/list-item-advanced-trait.php:2107
+#: traits/list-item-advanced-trait.php:2546
+#: traits/list-item-advanced-trait.php:2962
 #: traits/list-item-trait.php:120
 #: traits/social-trait.php:422
 #: traits/social-trait.php:487
@@ -990,20 +990,20 @@ msgstr ""
 #: base/widget-base.php:1273
 #: traits/button-trait.php:263
 #: traits/button-trait.php:486
-#: traits/list-item-advanced-trait.php:446
-#: traits/list-item-advanced-trait.php:976
-#: traits/list-item-advanced-trait.php:1006
-#: traits/list-item-advanced-trait.php:1035
-#: traits/list-item-advanced-trait.php:1183
-#: traits/list-item-advanced-trait.php:1212
-#: traits/list-item-advanced-trait.php:1385
-#: traits/list-item-advanced-trait.php:1647
-#: traits/list-item-advanced-trait.php:2109
-#: traits/list-item-advanced-trait.php:2134
-#: traits/list-item-advanced-trait.php:2548
-#: traits/list-item-advanced-trait.php:2577
-#: traits/list-item-advanced-trait.php:2964
-#: traits/list-item-advanced-trait.php:2989
+#: traits/list-item-advanced-trait.php:448
+#: traits/list-item-advanced-trait.php:978
+#: traits/list-item-advanced-trait.php:1008
+#: traits/list-item-advanced-trait.php:1037
+#: traits/list-item-advanced-trait.php:1185
+#: traits/list-item-advanced-trait.php:1214
+#: traits/list-item-advanced-trait.php:1387
+#: traits/list-item-advanced-trait.php:1649
+#: traits/list-item-advanced-trait.php:2111
+#: traits/list-item-advanced-trait.php:2136
+#: traits/list-item-advanced-trait.php:2550
+#: traits/list-item-advanced-trait.php:2579
+#: traits/list-item-advanced-trait.php:2966
+#: traits/list-item-advanced-trait.php:2991
 #: traits/list-item-trait.php:124
 #: traits/social-trait.php:491
 #: traits/social-trait.php:830
@@ -1110,15 +1110,15 @@ msgstr ""
 #: base/widget-base.php:1234
 #: base/widget-base.php:1310
 #: traits/button-trait.php:490
-#: traits/list-item-advanced-trait.php:450
-#: traits/list-item-advanced-trait.php:980
-#: traits/list-item-advanced-trait.php:1010
-#: traits/list-item-advanced-trait.php:1039
-#: traits/list-item-advanced-trait.php:1187
-#: traits/list-item-advanced-trait.php:1651
-#: traits/list-item-advanced-trait.php:2113
-#: traits/list-item-advanced-trait.php:2552
-#: traits/list-item-advanced-trait.php:2968
+#: traits/list-item-advanced-trait.php:452
+#: traits/list-item-advanced-trait.php:982
+#: traits/list-item-advanced-trait.php:1012
+#: traits/list-item-advanced-trait.php:1041
+#: traits/list-item-advanced-trait.php:1189
+#: traits/list-item-advanced-trait.php:1653
+#: traits/list-item-advanced-trait.php:2115
+#: traits/list-item-advanced-trait.php:2554
+#: traits/list-item-advanced-trait.php:2970
 #: traits/list-item-trait.php:128
 #: traits/social-trait.php:426
 #: traits/social-trait.php:495
@@ -1243,9 +1243,9 @@ msgid "Right"
 msgstr ""
 
 #: base/widget-base.php:1043
-#: traits/list-item-advanced-trait.php:1191
-#: traits/list-item-advanced-trait.php:1655
-#: traits/list-item-advanced-trait.php:2556
+#: traits/list-item-advanced-trait.php:1193
+#: traits/list-item-advanced-trait.php:1657
+#: traits/list-item-advanced-trait.php:2558
 #: widgets/archive-description/archive-description.php:149
 #: widgets/author-box/author-box.php:472
 #: widgets/mega-menu/mega-menu.php:286
@@ -1267,8 +1267,8 @@ msgstr ""
 #: base/widget-base.php:1083
 #: base/widget-base.php:1127
 #: traits/button-trait.php:271
-#: traits/list-item-advanced-trait.php:1393
-#: traits/list-item-advanced-trait.php:1417
+#: traits/list-item-advanced-trait.php:1395
+#: traits/list-item-advanced-trait.php:1419
 #: traits/list-item-trait.php:161
 #: traits/social-trait.php:664
 #: traits/swiper-trait.php:344
@@ -1312,7 +1312,7 @@ msgstr ""
 #: base/widget-base.php:1087
 #: base/widget-base.php:1131
 #: traits/button-trait.php:275
-#: traits/list-item-advanced-trait.php:1397
+#: traits/list-item-advanced-trait.php:1399
 #: widgets/business-hour/business-hour.php:912
 #: widgets/pdf-view/pdf-view.php:454
 #: widgets/post-comments/post-comments.php:818
@@ -1325,7 +1325,7 @@ msgstr ""
 #: base/widget-base.php:1091
 #: base/widget-base.php:1135
 #: traits/button-trait.php:279
-#: traits/list-item-advanced-trait.php:1401
+#: traits/list-item-advanced-trait.php:1403
 #: widgets/business-hour/business-hour.php:916
 #: widgets/pdf-view/pdf-view.php:458
 #: widgets/post-comments/post-comments.php:822
@@ -1348,10 +1348,10 @@ msgstr ""
 #: base/widget-base.php:1194
 #: base/widget-base.php:1269
 #: base/widget-base.php:1314
-#: traits/list-item-advanced-trait.php:1208
-#: traits/list-item-advanced-trait.php:2130
-#: traits/list-item-advanced-trait.php:2573
-#: traits/list-item-advanced-trait.php:2985
+#: traits/list-item-advanced-trait.php:1210
+#: traits/list-item-advanced-trait.php:2132
+#: traits/list-item-advanced-trait.php:2575
+#: traits/list-item-advanced-trait.php:2987
 #: widgets/advance-tab/advance-tab.php:174
 #: widgets/animated-text/animated-text.php:1360
 #: widgets/archive-posts/archive-posts.php:209
@@ -1389,10 +1389,10 @@ msgstr ""
 #: base/widget-base.php:1202
 #: base/widget-base.php:1277
 #: base/widget-base.php:1318
-#: traits/list-item-advanced-trait.php:1216
-#: traits/list-item-advanced-trait.php:2138
-#: traits/list-item-advanced-trait.php:2581
-#: traits/list-item-advanced-trait.php:2993
+#: traits/list-item-advanced-trait.php:1218
+#: traits/list-item-advanced-trait.php:2140
+#: traits/list-item-advanced-trait.php:2583
+#: traits/list-item-advanced-trait.php:2995
 #: widgets/advance-tab/advance-tab.php:178
 #: widgets/animated-text/animated-text.php:1364
 #: widgets/author-box/author-box.php:94
@@ -1478,10 +1478,10 @@ msgid "Rotate"
 msgstr ""
 
 #: base/widget-base.php:1374
-#: traits/list-item-advanced-trait.php:1881
-#: traits/list-item-advanced-trait.php:2012
-#: traits/list-item-advanced-trait.php:2356
-#: traits/list-item-advanced-trait.php:2430
+#: traits/list-item-advanced-trait.php:1883
+#: traits/list-item-advanced-trait.php:2014
+#: traits/list-item-advanced-trait.php:2358
+#: traits/list-item-advanced-trait.php:2432
 msgid "Scale"
 msgstr ""
 
@@ -1569,14 +1569,14 @@ msgid "Scale Down"
 msgstr ""
 
 #: base/widget-base.php:1469
-#: traits/list-item-advanced-trait.php:1338
-#: traits/list-item-advanced-trait.php:2152
+#: traits/list-item-advanced-trait.php:1340
+#: traits/list-item-advanced-trait.php:2154
 #: widgets/image-heading/image-heading.php:607
 msgid "Z-Index"
 msgstr ""
 
 #: base/widget-base.php:1490
-#: traits/list-item-advanced-trait.php:713
+#: traits/list-item-advanced-trait.php:715
 #: widgets/advance-tab/advance-tab.php:1207
 #: widgets/animated-text/animated-text.php:1465
 #: widgets/call-to-action/call-to-action.php:1956
@@ -1589,7 +1589,7 @@ msgid "Horizontal Offset"
 msgstr ""
 
 #: base/widget-base.php:1521
-#: traits/list-item-advanced-trait.php:1593
+#: traits/list-item-advanced-trait.php:1595
 #: widgets/advance-tab/advance-tab.php:1223
 #: widgets/animated-text/animated-text.php:1489
 #: widgets/call-to-action/call-to-action.php:1985
@@ -1609,7 +1609,7 @@ msgid "Display"
 msgstr ""
 
 #: base/widget-base.php:1554
-#: traits/list-item-advanced-trait.php:1357
+#: traits/list-item-advanced-trait.php:1359
 #: traits/list-item-trait.php:46
 #: widgets/advance-heading/advance-heading.php:134
 #: widgets/advance-heading/advance-heading.php:511
@@ -1638,7 +1638,7 @@ msgid "Inline Block"
 msgstr ""
 
 #: base/widget-base.php:1556
-#: traits/list-item-advanced-trait.php:1361
+#: traits/list-item-advanced-trait.php:1363
 #: traits/list-item-trait.php:50
 #: widgets/advance-heading/advance-heading.php:515
 #: widgets/advance-tab/advance-tab.php:270
@@ -1682,7 +1682,7 @@ msgstr ""
 
 #: base/widget-base.php:1595
 #: classes/widgets-manager.php:1032
-#: traits/list-item-advanced-trait.php:538
+#: traits/list-item-advanced-trait.php:540
 #: widgets/divider/divider.php:15
 #: widgets/divider/divider.php:73
 #: widgets/divider/divider.php:162
@@ -1695,7 +1695,7 @@ msgid "Divider"
 msgstr ""
 
 #: base/widget-base.php:1596
-#: traits/list-item-advanced-trait.php:541
+#: traits/list-item-advanced-trait.php:543
 #: widgets/archive-posts/archive-posts.php:355
 #: widgets/archive-posts/archive-posts.php:403
 #: widgets/archive-posts/archive-posts.php:450
@@ -1720,7 +1720,7 @@ msgid "On"
 msgstr ""
 
 #: base/widget-base.php:1597
-#: traits/list-item-advanced-trait.php:540
+#: traits/list-item-advanced-trait.php:542
 #: widgets/archive-posts/archive-posts.php:356
 #: widgets/archive-posts/archive-posts.php:404
 #: widgets/archive-posts/archive-posts.php:451
@@ -2047,7 +2047,7 @@ msgstr ""
 #: modules/mega-menu/templates/popup.php:139
 #: traits/button-trait.php:335
 #: traits/button-trait.php:382
-#: traits/list-item-advanced-trait.php:1479
+#: traits/list-item-advanced-trait.php:1481
 #: widgets/advance-tab/advance-tab.php:639
 #: widgets/advance-tab/advance-tab.php:674
 #: widgets/advance-tab/advance-tab.php:735
@@ -2460,7 +2460,7 @@ msgid "Breaking"
 msgstr ""
 
 #: classes/widgets-manager.php:1041
-#: traits/list-item-advanced-trait.php:594
+#: traits/list-item-advanced-trait.php:596
 #: widgets/post-meta/post-meta.php:683
 #: widgets/post-navigation/post-navigation.php:556
 msgid "Dotted"
@@ -3545,7 +3545,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: templates/admin/dashboard-home.php:423
-#: traits/list-item-advanced-trait.php:589
+#: traits/list-item-advanced-trait.php:591
 #: widgets/post-meta/post-meta.php:678
 #: widgets/post-navigation/post-navigation.php:551
 msgid "Style"
@@ -3740,7 +3740,7 @@ msgid "Custom Class"
 msgstr ""
 
 #: traits/button-trait.php:162
-#: traits/list-item-advanced-trait.php:466
+#: traits/list-item-advanced-trait.php:468
 #: widgets/advance-heading/advance-heading.php:205
 #: widgets/divider/divider.php:144
 #: widgets/drop-cap/drop-cap.php:68
@@ -3759,7 +3759,7 @@ msgid "onClick Event"
 msgstr ""
 
 #: traits/button-trait.php:253
-#: traits/list-item-advanced-trait.php:1375
+#: traits/list-item-advanced-trait.php:1377
 #: widgets/business-hour/business-hour.php:891
 #: widgets/call-to-action/call-to-action.php:1637
 #: widgets/dual-button/dual-button.php:282
@@ -3772,7 +3772,7 @@ msgid "Justify Content"
 msgstr ""
 
 #: traits/button-trait.php:259
-#: traits/list-item-advanced-trait.php:1381
+#: traits/list-item-advanced-trait.php:1383
 #: traits/social-trait.php:826
 #: widgets/author-box/author-box.php:1043
 #: widgets/business-hour/business-hour.php:820
@@ -3786,7 +3786,7 @@ msgid "Start"
 msgstr ""
 
 #: traits/button-trait.php:267
-#: traits/list-item-advanced-trait.php:1389
+#: traits/list-item-advanced-trait.php:1391
 #: traits/social-trait.php:834
 #: widgets/author-box/author-box.php:1047
 #: widgets/business-hour/business-hour.php:828
@@ -3801,12 +3801,12 @@ msgstr ""
 
 #: traits/button-trait.php:375
 #: traits/button-trait.php:624
-#: traits/list-item-advanced-trait.php:805
-#: traits/list-item-advanced-trait.php:1270
-#: traits/list-item-advanced-trait.php:1920
-#: traits/list-item-advanced-trait.php:2217
-#: traits/list-item-advanced-trait.php:2380
-#: traits/list-item-advanced-trait.php:2831
+#: traits/list-item-advanced-trait.php:807
+#: traits/list-item-advanced-trait.php:1272
+#: traits/list-item-advanced-trait.php:1922
+#: traits/list-item-advanced-trait.php:2219
+#: traits/list-item-advanced-trait.php:2382
+#: traits/list-item-advanced-trait.php:2833
 #: traits/list-item-trait.php:215
 #: traits/list-item-trait.php:326
 #: traits/social-trait.php:246
@@ -4115,35 +4115,39 @@ msgstr ""
 msgid "Extra Text Position"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:376
+#: traits/list-item-advanced-trait.php:377
 msgid "Before Media"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:377
+#: traits/list-item-advanced-trait.php:378
 msgid "After Media"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:378
+#: traits/list-item-advanced-trait.php:379
 #: widgets/site-title/site-title.php:272
 msgid "Before Title"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:379
+#: traits/list-item-advanced-trait.php:380
 #: widgets/site-title/site-title.php:303
 msgid "After Title"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:388
+#: traits/list-item-advanced-trait.php:381
+msgid "After Description"
+msgstr ""
+
+#: traits/list-item-advanced-trait.php:390
 #: widgets/list-group/list-group.php:180
 msgid "Items Icon"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:400
+#: traits/list-item-advanced-trait.php:402
 msgid "Show Icon on Item Hover?"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:402
-#: traits/list-item-advanced-trait.php:552
+#: traits/list-item-advanced-trait.php:404
+#: traits/list-item-advanced-trait.php:554
 #: traits/social-trait.php:135
 #: traits/social-trait.php:162
 #: traits/swiper-trait.php:409
@@ -4186,8 +4190,8 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:403
-#: traits/list-item-advanced-trait.php:553
+#: traits/list-item-advanced-trait.php:405
+#: traits/list-item-advanced-trait.php:555
 #: traits/social-trait.php:136
 #: traits/social-trait.php:163
 #: traits/swiper-trait.php:410
@@ -4230,7 +4234,7 @@ msgstr ""
 msgid "No"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:413
+#: traits/list-item-advanced-trait.php:415
 #: traits/social-trait.php:460
 #: widgets/archive-posts/archive-posts.php:71
 #: widgets/business-hour/business-hour.php:648
@@ -4241,46 +4245,46 @@ msgstr ""
 msgid "Columns"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:416
+#: traits/list-item-advanced-trait.php:418
 #: widgets/business-hour/business-hour.php:651
 msgid "1 Column"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:417
+#: traits/list-item-advanced-trait.php:419
 #: widgets/business-hour/business-hour.php:652
 #: widgets/logo-grid/logo-grid.php:192
 msgid "2 Columns"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:418
+#: traits/list-item-advanced-trait.php:420
 #: widgets/business-hour/business-hour.php:653
 #: widgets/logo-grid/logo-grid.php:193
 msgid "3 Columns"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:419
+#: traits/list-item-advanced-trait.php:421
 #: widgets/business-hour/business-hour.php:654
 #: widgets/logo-grid/logo-grid.php:194
 msgid "4 Columns"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:420
+#: traits/list-item-advanced-trait.php:422
 #: widgets/business-hour/business-hour.php:655
 #: widgets/logo-grid/logo-grid.php:195
 msgid "5 Columns"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:421
+#: traits/list-item-advanced-trait.php:423
 #: widgets/business-hour/business-hour.php:656
 #: widgets/logo-grid/logo-grid.php:196
 msgid "6 Columns"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:438
+#: traits/list-item-advanced-trait.php:440
 msgid "Works when List Item > Width is set in the Style tab."
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:464
+#: traits/list-item-advanced-trait.php:466
 #: widgets/advance-heading/advance-heading.php:203
 #: widgets/divider/divider.php:142
 #: widgets/drop-cap/drop-cap.php:66
@@ -4294,27 +4298,27 @@ msgstr ""
 msgid "Class"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:492
+#: traits/list-item-advanced-trait.php:494
 msgid "Horizontal Space"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:510
+#: traits/list-item-advanced-trait.php:512
 msgid "Vertical Space"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:530
+#: traits/list-item-advanced-trait.php:532
 msgid "Divider Style"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:550
+#: traits/list-item-advanced-trait.php:552
 msgid "Exclude from Last Item?"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:570
+#: traits/list-item-advanced-trait.php:572
 msgid "Apply To"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:573
+#: traits/list-item-advanced-trait.php:575
 #: widgets/advance-accordion/advance-accordion.php:281
 #: widgets/advance-toggle/advance-toggle.php:283
 #: widgets/business-hour/business-hour.php:693
@@ -4323,7 +4327,7 @@ msgstr ""
 msgid "Item"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:574
+#: traits/list-item-advanced-trait.php:576
 #: widgets/advance-tab/advance-tab.php:1364
 #: widgets/call-to-action/call-to-action.php:59
 #: widgets/call-to-action/call-to-action.php:1129
@@ -4343,32 +4347,32 @@ msgstr ""
 msgid "Content"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:592
+#: traits/list-item-advanced-trait.php:594
 #: widgets/post-meta/post-meta.php:681
 #: widgets/post-navigation/post-navigation.php:554
 msgid "Solid"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:593
+#: traits/list-item-advanced-trait.php:595
 #: widgets/post-meta/post-meta.php:682
 #: widgets/post-navigation/post-navigation.php:555
 msgid "Double"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:595
+#: traits/list-item-advanced-trait.php:597
 #: widgets/post-meta/post-meta.php:684
 #: widgets/post-navigation/post-navigation.php:557
 msgid "Dashed"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:627
+#: traits/list-item-advanced-trait.php:629
 #: widgets/news-ticker/news-ticker.php:544
 #: widgets/post-meta/post-meta.php:700
 #: widgets/post-navigation/post-navigation.php:569
 msgid "Weight"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:823
+#: traits/list-item-advanced-trait.php:825
 #: widgets/call-to-action/call-to-action.php:1311
 #: widgets/call-to-action/call-to-action.php:1449
 #: widgets/featured-banner/featured-banner.php:1322
@@ -4379,11 +4383,11 @@ msgstr ""
 msgid "Title Color"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:836
+#: traits/list-item-advanced-trait.php:838
 msgid "Description BG Color"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:848
+#: traits/list-item-advanced-trait.php:850
 #: widgets/call-to-action/call-to-action.php:1339
 #: widgets/call-to-action/call-to-action.php:1477
 #: widgets/featured-banner/featured-banner.php:1350
@@ -4411,22 +4415,22 @@ msgstr ""
 msgid "Description Color"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:861
+#: traits/list-item-advanced-trait.php:863
 msgid "Extra Text BG Color"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:872
+#: traits/list-item-advanced-trait.php:874
 #: widgets/post-meta/post-meta.php:304
 msgid "Extra Text Color"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:885
+#: traits/list-item-advanced-trait.php:887
 #: widgets/news-ticker/news-ticker.php:550
 msgid "Divider Color"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:930
-#: traits/list-item-advanced-trait.php:1352
+#: traits/list-item-advanced-trait.php:932
+#: traits/list-item-advanced-trait.php:1354
 #: traits/list-item-trait.php:41
 #: widgets/advance-heading/advance-heading.php:121
 #: widgets/advance-tab/advance-tab.php:261
@@ -4438,151 +4442,151 @@ msgstr ""
 msgid "Layout"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:933
+#: traits/list-item-advanced-trait.php:935
 msgid "Content Right"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:934
+#: traits/list-item-advanced-trait.php:936
 msgid "Content Left"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:935
+#: traits/list-item-advanced-trait.php:937
 msgid "Content Top"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:936
+#: traits/list-item-advanced-trait.php:938
 msgid "Content Bottom"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:1107
+#: traits/list-item-advanced-trait.php:1109
 msgid "Hover Height"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:1204
-#: traits/list-item-advanced-trait.php:2126
-#: traits/list-item-advanced-trait.php:2569
-#: traits/list-item-advanced-trait.php:2981
+#: traits/list-item-advanced-trait.php:1206
+#: traits/list-item-advanced-trait.php:2128
+#: traits/list-item-advanced-trait.php:2571
+#: traits/list-item-advanced-trait.php:2983
 #: widgets/iconbox/iconbox.php:399
 #: widgets/iconbox/iconbox.php:649
 #: widgets/infobox/infobox.php:205
 msgid "Vertical Alignment"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:1277
-#: traits/list-item-advanced-trait.php:1927
-#: traits/list-item-advanced-trait.php:2838
+#: traits/list-item-advanced-trait.php:1279
+#: traits/list-item-advanced-trait.php:1929
+#: traits/list-item-advanced-trait.php:2840
 msgid "When hover over the Item."
-msgstr ""
-
-#: traits/list-item-advanced-trait.php:1278
-#: traits/list-item-advanced-trait.php:1928
-#: traits/list-item-advanced-trait.php:2839
-msgid "Activate the styles when hover over the item."
 msgstr ""
 
 #: traits/list-item-advanced-trait.php:1280
 #: traits/list-item-advanced-trait.php:1930
 #: traits/list-item-advanced-trait.php:2841
+msgid "Activate the styles when hover over the item."
+msgstr ""
+
+#: traits/list-item-advanced-trait.php:1282
+#: traits/list-item-advanced-trait.php:1932
+#: traits/list-item-advanced-trait.php:2843
 #: widgets/iconbox/iconbox.php:511
 msgid "ON"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:1281
-#: traits/list-item-advanced-trait.php:1931
-#: traits/list-item-advanced-trait.php:2842
+#: traits/list-item-advanced-trait.php:1283
+#: traits/list-item-advanced-trait.php:1933
+#: traits/list-item-advanced-trait.php:2844
 #: widgets/iconbox/iconbox.php:512
 msgid "OFF"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:1542
-#: traits/list-item-advanced-trait.php:1668
-#: traits/list-item-advanced-trait.php:1682
+#: traits/list-item-advanced-trait.php:1544
+#: traits/list-item-advanced-trait.php:1670
+#: traits/list-item-advanced-trait.php:1684
 msgid "Enable Underline on Hover?"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:1639
+#: traits/list-item-advanced-trait.php:1641
 #: widgets/advance-tab/advance-tab.php:580
 #: widgets/advance-tab/advance-tab.php:601
 msgid "Text Align"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:1715
+#: traits/list-item-advanced-trait.php:1717
 msgid "Number Typography"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:1828
-#: traits/list-item-advanced-trait.php:1956
+#: traits/list-item-advanced-trait.php:1830
+#: traits/list-item-advanced-trait.php:1958
 #: widgets/testimonial/testimonial.php:802
 msgid "Number Color"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:2031
+#: traits/list-item-advanced-trait.php:2033
 msgid "Transition Duration (s)"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:2101
-#: traits/list-item-advanced-trait.php:2956
+#: traits/list-item-advanced-trait.php:2103
+#: traits/list-item-advanced-trait.php:2958
 #: widgets/iconbox/iconbox.php:440
 #: widgets/team-member/team-member.php:523
 #: widgets/testimonial/testimonial.php:508
 msgid "Horizontal Alignment"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:2525
+#: traits/list-item-advanced-trait.php:2527
 msgid "Overlay Position"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:2684
+#: traits/list-item-advanced-trait.php:2686
 #: widgets/call-to-action/call-to-action.php:1926
 #: widgets/dual-button/dual-button.php:474
 #: widgets/featured-banner/featured-banner.php:1930
 msgid "Wrapper Width"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:2710
+#: traits/list-item-advanced-trait.php:2712
 msgid "Wrapper Height"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:2787
-#: traits/list-item-advanced-trait.php:2883
+#: traits/list-item-advanced-trait.php:2789
+#: traits/list-item-advanced-trait.php:2885
 msgid "Icon:"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:2809
-#: traits/list-item-advanced-trait.php:2906
+#: traits/list-item-advanced-trait.php:2811
+#: traits/list-item-advanced-trait.php:2908
 #: widgets/advance-accordion/advance-accordion.php:449
 #: widgets/advance-accordion/advance-accordion.php:485
 #: widgets/advance-accordion/advance-accordion.php:525
 msgid "Icon Background"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:2820
-#: traits/list-item-advanced-trait.php:2918
+#: traits/list-item-advanced-trait.php:2822
+#: traits/list-item-advanced-trait.php:2920
 #: widgets/iconbox/iconbox.php:557
 msgid "Icon Border"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:2944
+#: traits/list-item-advanced-trait.php:2946
 msgid "Icon Border Radius"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:3027
+#: traits/list-item-advanced-trait.php:3029
 msgid "Grid Settings"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:3040
+#: traits/list-item-advanced-trait.php:3042
 msgid "Row Start"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:3055
+#: traits/list-item-advanced-trait.php:3057
 msgid "Row End"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:3070
+#: traits/list-item-advanced-trait.php:3072
 msgid "Column Start"
 msgstr ""
 
-#: traits/list-item-advanced-trait.php:3085
+#: traits/list-item-advanced-trait.php:3087
 msgid "Column End"
 msgstr ""
 

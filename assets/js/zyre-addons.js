@@ -686,14 +686,27 @@ function haObserveTarget(target, callback) {
               }
             }
           } else if (!navMenuHasVr && mmIsFullWidth) {
+            // Full Width + Default: pin the panel to the viewport edges.
+            // left must cancel the item's viewport X — position()-offset() is wrong for
+            // non-first items (position is relative to the offset parent, not the document).
             $(window)
               .on(
                 'resize',
                 debounce(function () {
-                  var posleft = Math.floor($megaMenuItem.position().left - $megaMenuItem.offset().left);
+                  var hasMobileMenu = $scope.hasClass(mobileMenuClass);
+
+                  if (hasMobileMenu) {
+                    mmPanel.css({
+                      width: '',
+                      left: '',
+                    });
+                    return;
+                  }
+
+                  var viewportLeft = $megaMenuItem[0].getBoundingClientRect().left;
                   mmPanel.css({
                     width: $(window).width() + 'px',
-                    left: posleft + 'px',
+                    left: -Math.round(viewportLeft) + 'px',
                   });
                 }, 150),
               )

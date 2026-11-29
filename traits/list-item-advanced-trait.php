@@ -370,13 +370,15 @@ trait List_Item_Advanced_Trait {
 				$prefix . 'extra_text_position',
 				[
 					'label'       => esc_html__( 'Extra Text Position', 'zyre-elementor-addons' ),
+					'label_block' => true,
 					'type'        => Controls_Manager::SELECT,
 					'default'     => 'after_title',
 					'options'     => [
-						'before_media' => esc_html__( 'Before Media', 'zyre-elementor-addons' ),
-						'after_media'  => esc_html__( 'After Media', 'zyre-elementor-addons' ),
-						'before_title' => esc_html__( 'Before Title', 'zyre-elementor-addons' ),
-						'after_title'  => esc_html__( 'After Title', 'zyre-elementor-addons' ),
+						'before_media'      => esc_html__( 'Before Media', 'zyre-elementor-addons' ),
+						'after_media'       => esc_html__( 'After Media', 'zyre-elementor-addons' ),
+						'before_title'      => esc_html__( 'Before Title', 'zyre-elementor-addons' ),
+						'after_title'       => esc_html__( 'After Title', 'zyre-elementor-addons' ),
+						'after_description' => esc_html__( 'After Description', 'zyre-elementor-addons' ),
 					],
 					'render_type' => 'template',
 				]
@@ -2087,7 +2089,7 @@ trait List_Item_Advanced_Trait {
 			[
 				'label'      => esc_html__( 'Padding', 'zyre-elementor-addons' ),
 				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => ['px', '%', 'em'],
+				'size_units' => [ 'px', '%', 'em' ],
 				'selectors'  => [
 					"{{WRAPPER}} .zyre-{$class_base}list-item-type-wrapper:not(.zyre-image-list-item-image),
 					{{WRAPPER}} .zyre-{$class_base}list-item-type-wrapper.zyre-image-list-item-image img" => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
@@ -2253,7 +2255,7 @@ trait List_Item_Advanced_Trait {
 				],
 			]
 		);
-		
+
 		$this->add_responsive_control(
 			'media_wrapper_padding',
 			[
@@ -2467,7 +2469,7 @@ trait List_Item_Advanced_Trait {
 			[
 				'label'                                                 => esc_html__( 'Width', 'zyre-elementor-addons' ),
 				'type'                                                  => Controls_Manager::SLIDER,
-				'size_units'                                            => ['px', '%', 'custom'],
+				'size_units'                                            => [ 'px', '%', 'custom' ],
 				'selectors'                                             => [
 					"{{WRAPPER}} .zyre-{$class_base}list-item-caption-wrap" => 'width: {{SIZE}}{{UNIT}};',
 				],
@@ -2482,7 +2484,7 @@ trait List_Item_Advanced_Trait {
 			[
 				'label'                                                 => esc_html__( 'Height', 'zyre-elementor-addons' ),
 				'type'                                                  => Controls_Manager::SLIDER,
-				'size_units'                                            => ['px', '%', 'custom'],
+				'size_units'                                            => [ 'px', '%', 'custom' ],
 				'selectors'                                             => [
 					"{{WRAPPER}} .zyre-{$class_base}list-item-caption-wrap" => 'height: {{SIZE}}{{UNIT}};',
 				],
@@ -2491,7 +2493,7 @@ trait List_Item_Advanced_Trait {
 				],
 			]
 		);
-		
+
 		$this->add_responsive_control(
 			'caption_padding',
 			[
@@ -3135,7 +3137,7 @@ trait List_Item_Advanced_Trait {
 
 		$group_extra_position = 'after_title';
 		if ( 'group' === $id_base ) {
-			$group_extra_positions = [ 'before_media', 'after_media', 'before_title', 'after_title' ];
+			$group_extra_positions = [ 'before_media', 'after_media', 'before_title', 'after_title', 'after_description' ];
 			if ( ! empty( $settings[ $prefix . 'extra_text_position' ] ) ) {
 				$group_extra_position = sanitize_key( $settings[ $prefix . 'extra_text_position' ] );
 			}
@@ -3290,6 +3292,11 @@ trait List_Item_Advanced_Trait {
 							<p <?php $instance->print_render_attribute_string( $repeater_desc_setting_key ); ?>>
 								<?php echo esc_html( $item['item_description'] ); ?>
 							</p>
+							<?php
+							if ( $print_group_extra ) {
+								$print_group_extra( 'after_description' );
+							}
+							?>
 						<?php endif; ?>
 					</div>
 
