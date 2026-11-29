@@ -5,3 +5,8 @@
 .zyre-addon-subscription-form .zyre-mc-response-message:not(.mc-success):not(.mc-error) {
 	display: none;
 }
+
+.zyre-addon-subscription-form .zyre-subscription-field input {
+	box-shadow: none;
+    outline: none;
+}

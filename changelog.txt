@@ -1,3 +1,8 @@
+= 2.2.0 - 2026-11-29 =
+
+- Updated Mega Menu Module.
+- Updated List Group and Subscription Form widgets.
+
 = 2.1.9 - 2026-11-12 =
 
 - Disabled auto open of the template conditions modal.

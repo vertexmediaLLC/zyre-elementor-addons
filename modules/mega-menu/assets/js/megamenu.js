@@ -709,9 +709,9 @@ jQuery(document).ready(function ($) {
       data: payload,
       success: function (response) {
         spinner.removeClass("loading");
-		checkmark.removeClass("zypro-d-none");
+		checkmark.removeClass("zyre-d-none");
 		setTimeout(function () {
-			checkmark.addClass("zypro-d-none");
+			checkmark.addClass("zyre-d-none");
 		}, 1500);
       }
     });

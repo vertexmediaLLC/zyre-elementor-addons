@@ -662,6 +662,21 @@
 	opacity: .85;
 }
 
+/* Checkmark is toggled with zyre-d-none; admin.css is not loaded on nav-menus.
+   Keep it above the Save button — button:hover opacity creates a stacking context. */
+#zy__menu_settings_modal .zy-checkmark {
+	position: relative;
+	z-index: 1;
+	margin-left: -30px;
+	color: #fff;
+	font-size: 11px;
+	pointer-events: none;
+}
+
+#zy__menu_settings_modal .zy-checkmark.zyre-d-none {
+	display: none;
+}
+
 .menu-item-handle .item-title {
 	width: 100%;
 }
