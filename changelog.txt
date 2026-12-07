@@ -1,3 +1,8 @@
+= 2.2.1 - 2026-12-07 =
+
+- Updated Off-canvas widget.
+- Fixed Background Overlay Blend Mode not appearing when using Global Colors.
+
 = 2.2.0 - 2026-11-29 =
 
 - Updated Mega Menu Module.

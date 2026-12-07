@@ -103,6 +103,7 @@ zyre-elementor-addons/
     assets-manager.php / cache-manager.php / widgets-cache.php / assets-cache.php
     admin-dashboard.php              # Dashboard UI
     ajax-handler.php / query-manager.php / icons-manager.php
+    elementor-compatibility.php      # Elementor control UX patches (e.g. overlay Blend Mode + Global Color)
     library-manager.php / library-source.php / prestyles-manager.php
     search-handler.php / select2-handler.php / credentials-manager.php
     walker-nav-menu.php
@@ -140,6 +141,8 @@ There is no project Autoloader for `VertexMediaLLC\…`. Classes are `include_on
 
 Theme Builder and Mega Menu always boot from `include_files()` (not gated by the widgets dashboard toggle alone).
 
+`Elementor_Compatibility` (`classes/elementor-compatibility.php`) also boots from `include_files()`. It patches Elementor Container/Section Background Overlay so Blend Mode and CSS Filters show when Style → Background has an image **and** Background Overlay has a color that is either manual (`background_overlay_color`) or Global (`__globals__[background_overlay_color]`). Elementor core only checks the manual color (see Elementor #31200).
+
 ## Widgets
 
 | Piece | Rule |
@@ -168,6 +171,7 @@ Theme Builder display defaults (when `zyreladdons_display_cond` is empty): heade
 - **On-demand CSS cache** defaults on (`zyreladdons_is_on_demand_cache_enabled()`). Published pages load a combined file under uploads (`zyre-addons/css/zyre-{post_id}.css`) for widgets on that document.
 - Document widget lists live in post meta / `zyreladdons_data_cache`. An **empty array `[]` is a valid cache hit** (no Zyre widgets) — do not treat `empty( [] )` as missing cache.
 - Frontend handlers live mainly in `assets/js/zyre-addons.js`, hooked with `elementorFrontend.hooks.addAction( 'frontend/element_ready/...' )`.
+- `Assets_Manager::enqueue_initial_css()` (`wp_head` priority 1, `#zyreladdons-initial-css`) hides uninitialized Nav/Mega Menu and Off Canvas panels before widget CSS/JS run (FOUC / load-flash guard). Off Canvas becomes visible only with `.zyre-offcanvas-content-visible`. Also constrains Off Canvas toggle/close SVG icons to `1em` and hides `.zyre-offcanvas-toggle-icon-close` until `.zyre-is-active` (Elementor SVGs have no width/height attrs).
 - Edit **source** CSS/JS (non-`.min`). Run `npm run build` (Gulp) to refresh `.min` files and `assets/css/widgets-editor.css` / `.min.css`. Do not hand-edit minified output.
 
 ## Build

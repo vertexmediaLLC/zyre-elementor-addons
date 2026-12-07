@@ -1162,6 +1162,7 @@ function haObserveTarget(target, callback) {
       this.body_click_close = this.settings.body_click_close;
       this.direction = this.settings.direction;
       this.duration = 500;
+      this.isOpen = false;
       this.destroy();
       this.init();
     };
@@ -1175,11 +1176,14 @@ function haObserveTarget(target, callback) {
       transition: '',
       duration: 400,
       initialized: false,
+      isOpen: false,
       animations: ['slide', 'slide-along', 'reveal', 'push'],
       init: function init() {
         if (!this.wrap.length) {
           return;
         }
+        // Suppress transform transition while relocating the panel on boot.
+        this.content.css('transition', 'none');
         $('html').addClass('zyre-offcanvas-content-widget');
         if ($('.zyre-offcanvas-container').length === 0) {
           $('body').wrapInner('<div class="zyre-offcanvas-container" />');
@@ -1195,10 +1199,18 @@ function haObserveTarget(target, callback) {
           }
           $('body').prepend(this.wrap.find('.zyre-offcanvas-content'));
         }
+        // Force reflow, then restore CSS transitions for user-triggered open/close.
+        if (this.content.length) {
+          void this.content[0].offsetWidth;
+          this.content.css('transition', '');
+        }
         this.bindEvents();
       },
       destroy: function destroy() {
-        this.close();
+        // Avoid scheduling a close animation when the panel was never opened.
+        if (this.isOpen || $('html').hasClass('zyre-offcanvas-content-' + this.id + '-open')) {
+          this.close();
+        }
         this.animations.forEach(function (animation) {
           if ($('html').hasClass('zyre-offcanvas-content-' + animation)) {
             $('html').removeClass('zyre-offcanvas-content-' + animation);
@@ -1242,6 +1254,7 @@ function haObserveTarget(target, callback) {
         this._resize();
       },
       show: function show() {
+        this.isOpen = true;
         $('.zyre-offcanvas-content-' + this.id).addClass('zyre-offcanvas-content-visible');
         // init animation class.
         $('html').addClass('zyre-offcanvas-content-' + this.transition);
@@ -1253,6 +1266,7 @@ function haObserveTarget(target, callback) {
         this._resize();
       },
       close: function close() {
+        this.isOpen = false;
         $('html').removeClass('zyre-offcanvas-content-open');
         $('html').removeClass('zyre-offcanvas-content-' + this.id + '-open');
         setTimeout(
