@@ -54,6 +54,32 @@ class Assets_Manager {
 			.zyre-mega-menu:not(.initialized) {
 				display: none
 			}
+			/* Hide Off Canvas before widget CSS/JS run (avoids load flash). */
+			.zyre-offcanvas-content {
+				visibility: hidden !important
+			}
+			.zyre-offcanvas-content.zyre-offcanvas-content-visible {
+				visibility: visible !important
+			}
+			/*
+			 * Constrain Off Canvas icon SVGs early. Elementor SVGs ship without
+			 * width/height attrs (large viewBox), so they FOUC as huge black icons
+			 * until global/widget CSS loads. Also hide the close toggle until open.
+			 */
+			.zyre-offcanvas-toggle-icon svg,
+			.zyre-offcanvas-close-bar-icon svg {
+				width: 1em !important;
+				height: 1em !important
+			}
+			.zyre-offcanvas-toggle-icon-close {
+				display: none !important
+			}
+			.zyre-offcanvas-toggle.zyre-is-active .zyre-offcanvas-toggle-icon-close {
+				display: inline-flex !important
+			}
+			.zyre-offcanvas-toggle.zyre-is-active .zyre-offcanvas-toggle-icon-open {
+				display: none !important
+			}
 		</style>
 		<?php
 	}

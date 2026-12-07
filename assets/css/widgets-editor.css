@@ -3311,8 +3311,15 @@ body.rtl .zyre-addon-news-ticker .zyre-swiper-button-next {
 	width: 300px;
 	height: 100%;
 	background: #fff;
-	-webkit-transition: all .5s;
-	transition: all .5s
+	/* Transform only — animating visibility caused a show-then-hide flash on load. */
+	-webkit-transition: -webkit-transform .5s;
+	transition: transform .5s;
+	transition: transform .5s, -webkit-transform .5s
+}
+
+/* Keep panel paintable during the close slide; removed after the JS timeout. */
+.zyre-offcanvas-content.zyre-offcanvas-content-visible {
+	visibility: visible
 }
 
 .zyre-offcanvas-body {
@@ -3377,7 +3384,8 @@ body.rtl .zyre-offcanvas-header {
 	display: inline-flex;
 }
 
-.zyre-offcanvas-close-bar-icon svg {
+.zyre-offcanvas-close-bar-icon svg,
+.zyre-offcanvas-toggle-icon svg {
 	width: 1em;
 	height: 1em;
 }
@@ -3447,7 +3455,6 @@ body.rtl .zyre-offcanvas-header {
 }
 
 .zyre-offcanvas-content-slide.zyre-offcanvas-content-open .zyre-offcanvas-content.zyre-offcanvas-content-visible {
-	visibility: visible;
 	-webkit-transform: translate3d(0, 0, 0);
 	transform: translate3d(0, 0, 0)
 }
@@ -3473,7 +3480,6 @@ body.rtl .zyre-offcanvas-header {
 }
 
 .zyre-offcanvas-content-push.zyre-offcanvas-content-open .zyre-offcanvas-content.zyre-offcanvas-content-visible {
-	visibility: visible;
 	-webkit-transition: -webkit-transform .5s;
 	transition: transform .5s;
 	transition: transform .5s, -webkit-transform .5s
@@ -3519,7 +3525,6 @@ body.rtl .zyre-offcanvas-header {
 }
 
 .zyre-offcanvas-content-reveal.zyre-offcanvas-content-open .zyre-offcanvas-content.zyre-offcanvas-content-visible {
-	visibility: visible;
 	-webkit-transition: -webkit-transform .5s;
 	transition: transform .5s;
 	transition: transform .5s, -webkit-transform .5s
@@ -3580,7 +3585,6 @@ body.rtl .zyre-offcanvas-header {
 }
 
 .zyre-offcanvas-content-slide-along.zyre-offcanvas-content-open .zyre-offcanvas-content.zyre-offcanvas-content-visible {
-	visibility: visible;
 	-webkit-transition: -webkit-transform .5s;
 	transition: transform .5s;
 	transition: transform .5s, -webkit-transform .5s;
