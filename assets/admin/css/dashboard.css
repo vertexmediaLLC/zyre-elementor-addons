@@ -28,12 +28,13 @@ body.zyreladdons-dashboard {
 	color: #000;
 }
 
-body.zyreladdons-dashboard i {
-    font-size: 1em;
+/* Scope to dashboard UI only — body-level i/svg rules shrink WP admin menu icons. */
+.zyre-dashboard-wrapper i {
+	font-size: 1em;
 }
 
-body.zyreladdons-dashboard svg {
-    width: 1em;
+.zyre-dashboard-wrapper svg {
+	width: 1em;
 	height: 1em;
 	display: block;
 }

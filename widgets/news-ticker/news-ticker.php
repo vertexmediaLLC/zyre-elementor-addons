@@ -524,18 +524,18 @@ class News_Ticker extends Base {
 		$this->start_controls_section(
 			'section_post_divider_style',
 			[
-				'label' => esc_html__( 'Divider', 'zyre-elementor-addons' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
-				'condition' => [
-					'slides_per_view!' => '1',
-				],
+				'label'      => esc_html__( 'Divider', 'zyre-elementor-addons' ),
+				'tab'        => Controls_Manager::TAB_STYLE,
+				// Responsive slides_per_view: show when ANY device SPV is > 1.
+				'conditions' => $this->get_multi_slides_per_view_conditions(),
 			]
 		);
 
 		$this->set_style_controls(
 			'post_item',
 			[
-				'selector' => '{{WRAPPER}} .zyre-news-ticker-item:not(:last-child) .zyre-news-ticker-item-container:after',
+				// JS adds .zyre-slide-has-divider only between currently visible slides.
+				'selector' => '{{WRAPPER}} .zyre-news-ticker-item.zyre-slide-has-divider .zyre-news-ticker-item-container:after',
 				'controls' => [
 					'divider'      => [
 						'default' => 'yes',
@@ -932,7 +932,7 @@ class News_Ticker extends Base {
 				</ul>
 
 				<!-- arrows -->
-				<?php if ( 'arrows' === $settings['navigation'] ) : ?>
+				<?php if ( $this->should_render_news_ticker_arrows( $settings, (int) $the_query->post_count ) ) : ?>
 					<div class="zyre-swiper-button zyre-swiper-button-prev zy-h-100 zy-c-pointer zy-inline-flex zy-align-center zy-justify-center zy-transition zy-fs-1 zy-index-1 zy-absolute zy-top-0">
 						<?php $this->render_swiper_button( 'previous' ); ?>
 					</div>
@@ -945,6 +945,124 @@ class News_Ticker extends Base {
 			<!-- End Loop -->
 		</div>
 		<?php
+	}
+
+	/**
+	 * Editor conditions: Divider (and similar) when any device SPV is greater than 1.
+	 *
+	 * Desktop uses `slides_per_view`. Each active breakpoint uses
+	 * `slides_per_view_{breakpoint}` only when explicitly set (not inherited empty).
+	 *
+	 * @return array
+	 */
+	private function get_multi_slides_per_view_conditions() {
+		$terms = [
+			[
+				'name'     => 'slides_per_view',
+				'operator' => '!=',
+				'value'    => '1',
+			],
+		];
+
+		$breakpoint_names = [ 'tablet', 'mobile' ];
+		$elementor        = function_exists( 'zyreladdons_elementor' ) ? zyreladdons_elementor() : null;
+
+		if ( $elementor && isset( $elementor->breakpoints ) ) {
+			$active = $elementor->breakpoints->get_active_breakpoints();
+			if ( is_array( $active ) && ! empty( $active ) ) {
+				$breakpoint_names = array_keys( $active );
+			}
+		}
+
+		foreach ( $breakpoint_names as $breakpoint_name ) {
+			$control_name = 'slides_per_view_' . $breakpoint_name;
+
+			$terms[] = [
+				'relation' => 'and',
+				'terms'    => [
+					[
+						'name'     => $control_name,
+						'operator' => '!=',
+						'value'    => '',
+					],
+					[
+						'name'     => $control_name,
+						'operator' => '!=',
+						'value'    => '1',
+					],
+				],
+			];
+		}
+
+		return [
+			'relation' => 'or',
+			'terms'    => $terms,
+		];
+	}
+
+	/**
+	 * Whether navigation arrows should be printed in markup.
+	 *
+	 * Uses each active Elementor breakpoint's Slides Per View value from settings
+	 * (desktop / tablet / mobile / custom). Markup is kept if any breakpoint could
+	 * need arrows; JS toggles visibility for the current device.
+	 *
+	 * @param array $settings   Widget settings.
+	 * @param int   $post_count Queried post count.
+	 * @return bool
+	 */
+	private function should_render_news_ticker_arrows( $settings, $post_count ) {
+		if ( 'arrows' !== ( $settings['navigation'] ?? '' ) ) {
+			return false;
+		}
+
+		$post_count = absint( $post_count );
+		if ( $post_count <= 1 ) {
+			return false;
+		}
+
+		$spv_values   = array();
+		$spv_desktop  = $this->get_slides_per_view_setting_value( $settings, 'slides_per_view', 1 );
+		$spv_values[] = $spv_desktop;
+
+		$elementor = function_exists( 'zyreladdons_elementor' ) ? zyreladdons_elementor() : null;
+		if ( $elementor && isset( $elementor->breakpoints ) ) {
+			$breakpoints = $elementor->breakpoints->get_active_breakpoints();
+			if ( is_array( $breakpoints ) ) {
+				foreach ( array_keys( $breakpoints ) as $breakpoint_name ) {
+					$spv_values[] = $this->get_slides_per_view_setting_value(
+						$settings,
+						'slides_per_view_' . $breakpoint_name,
+						$spv_desktop
+					);
+				}
+			}
+		} else {
+			$spv_values[] = $this->get_slides_per_view_setting_value( $settings, 'slides_per_view_tablet', $spv_desktop );
+			$spv_values[] = $this->get_slides_per_view_setting_value( $settings, 'slides_per_view_mobile', $spv_desktop );
+		}
+
+		$min_spv = min( array_map( 'absint', $spv_values ) );
+
+		return $post_count > $min_spv;
+	}
+
+	/**
+	 * Resolve a Slides Per View setting key to a positive int.
+	 *
+	 * Empty / default values fall back to $fallback (inheritance).
+	 *
+	 * @param array  $settings Widget settings.
+	 * @param string $key      Setting key.
+	 * @param int    $fallback Fallback when unset or empty.
+	 * @return int
+	 */
+	private function get_slides_per_view_setting_value( $settings, $key, $fallback = 1 ) {
+		if ( ! isset( $settings[ $key ] ) || '' === $settings[ $key ] ) {
+			return max( 1, absint( $fallback ) );
+		}
+
+		return max( 1, absint( $settings[ $key ] ) );
 	}
 
 	private function render_swiper_button( $type ) {

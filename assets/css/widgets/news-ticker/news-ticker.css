@@ -1,3 +1,13 @@
+/* Override theme :where(.wp-site-blocks :focus) outline inside this widget. */
+.zyre-addon-news-ticker :focus {
+	outline: none;
+}
+
+/* Hide arrows when slide count <= current-device slides_per_view (JS toggles class). */
+.zyre-addon-news-ticker .zyre-swiper-button.zyre-swiper-button-hidden {
+	display: none !important;
+}
+
 .zyre-addon-news-ticker .zyre-news-ticker-label-arrow {
 	--border-width: 10px;
 	width: 0;
@@ -20,7 +30,19 @@ body.rtl .zyre-addon-news-ticker .zyre-news-ticker-label-arrow {
 	border-right-color: #007bff;
 }
 
-.zyre-addon-news-ticker  .zyre-news-ticker-item:not(:last-child) .zyre-news-ticker-item-container::after {
+/*
+ * Dividers only between currently visible slides (.zyre-slide-has-divider from JS).
+ * Kill legacy :not(:last-child) Elementor CSS so hidden/trailing slides stay clean.
+ */
+.zyre-addon-news-ticker .zyre-news-ticker-item:not(.zyre-slide-has-divider) .zyre-news-ticker-item-container::after {
+	content: none !important;
+	border-inline-start-width: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	width: 0 !important;
+}
+
+.zyre-addon-news-ticker .zyre-news-ticker-item.zyre-slide-has-divider .zyre-news-ticker-item-container::after {
 	border-style: solid;
 	border-width: 0;
 	border-inline-start-width: 1px;

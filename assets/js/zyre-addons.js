@@ -838,6 +838,214 @@ function haObserveTarget(target, callback) {
         return settings;
       }
 
+      /**
+       * Rendered slide count in this widget (Number of Post / manual query result),
+       * not the site-wide post total.
+       */
+      getSlideCount() {
+        return this.elements.$slides.length;
+      }
+
+      /**
+       * Current-device slides_per_view from Elementor responsive settings.
+       */
+      getCurrentSlidesPerView() {
+        const settings = this.getElementSettings();
+        const device = elementorFrontend.getCurrentDeviceMode();
+        const responsiveValue = elementorFrontend.utils.controls.getResponsiveControlValue(
+          settings,
+          'slides_per_view',
+          '',
+          device
+        );
+
+        return Math.max(1, Number(responsiveValue) || Number(settings.slides_per_view) || 1);
+      }
+
+      /**
+       * Current-device slides_to_scroll from Elementor responsive settings.
+       */
+      getCurrentSlidesToScroll() {
+        const settings = this.getElementSettings();
+        const device = elementorFrontend.getCurrentDeviceMode();
+        const responsiveValue = elementorFrontend.utils.controls.getResponsiveControlValue(
+          settings,
+          'slides_to_scroll',
+          '',
+          device
+        );
+
+        return Math.max(1, Number(responsiveValue) || Number(settings.slides_to_scroll) || 1);
+      }
+
+      shouldShowNavigation() {
+        const slideCount = this.getSlideCount();
+
+        if (slideCount <= 1) {
+          return false;
+        }
+
+        return slideCount > this.getCurrentSlidesPerView();
+      }
+
+      /**
+       * Keep Swiper slidesPerView / group in sync with Elementor device mode.
+       * Also force slide effect when multiple slides must be visible.
+       */
+      applyCurrentSlidesPerView() {
+        if (!this.swiper) {
+          return;
+        }
+
+        const spv = this.getCurrentSlidesPerView();
+        const slidesToScroll = this.getCurrentSlidesToScroll();
+        let needsUpdate = false;
+
+        if (Number(this.swiper.params.slidesPerView) !== spv) {
+          this.swiper.params.slidesPerView = spv;
+          needsUpdate = true;
+        }
+
+        if (Number(this.swiper.params.slidesPerGroup) !== slidesToScroll) {
+          this.swiper.params.slidesPerGroup = slidesToScroll;
+          needsUpdate = true;
+        }
+
+        if (spv > 1 && 'fade' === this.swiper.params.effect) {
+          this.swiper.params.effect = 'slide';
+          needsUpdate = true;
+        }
+
+        if (needsUpdate) {
+          this.swiper.update();
+        }
+      }
+
+      toggleNavigationVisibility() {
+        const $buttons = this.$element.find('.zyre-swiper-button');
+
+        if (!$buttons.length) {
+          return;
+        }
+
+        const show = this.shouldShowNavigation();
+
+        $buttons.toggleClass('zyre-swiper-button-hidden', !show);
+        $buttons.attr('aria-hidden', show ? 'false' : 'true');
+      }
+
+      isNewsTicker() {
+        return (
+          this.$element.hasClass('zyre-addon-news-ticker') ||
+          this.$element.hasClass('elementor-widget-zyre-news-ticker') ||
+          0 < this.$element.find('.zyre-news-ticker').length
+        );
+      }
+
+      /**
+       * News Ticker: put dividers only between currently visible slides.
+       * SPV === 1 → no divider. SPV === 2 with 2+ visible → divider only between them.
+       */
+      updateNewsTickerDividers() {
+        if (!this.isNewsTicker()) {
+          return;
+        }
+
+        const $slides = this.$element.find('.zyre-news-ticker-item');
+
+        $slides.removeClass('zyre-slide-has-divider');
+
+        if (1 >= this.getCurrentSlidesPerView() || 1 >= $slides.length) {
+          return;
+        }
+
+        let $visible = $();
+
+        if (this.swiper) {
+          $visible = $slides.filter('.swiper-slide-visible');
+
+          if (!$visible.length) {
+            const start = this.swiper.activeIndex || 0;
+            const spv = this.getCurrentSlidesPerView();
+            $visible = $slides.slice(start, start + spv);
+          }
+        } else {
+          const limit = Math.min(this.getCurrentSlidesPerView(), $slides.length);
+          $visible = $slides.slice(0, limit);
+        }
+
+        $visible.each(function (index) {
+          if (index < $visible.length - 1) {
+            jQuery(this).addClass('zyre-slide-has-divider');
+          }
+        });
+      }
+
+      bindNavigationVisibilityEvents() {
+        if (this.__zyreNavEventsBound) {
+          return;
+        }
+
+        this.__zyreNavEventsBound = true;
+
+        const self = this;
+        const syncAll = function () {
+          self.syncCarouselState();
+        };
+
+        this.__zyreNavResizeHandler = debounce(syncAll, 50);
+        elementorFrontend.elements.$window.on('resize', this.__zyreNavResizeHandler);
+
+        if (this.swiper) {
+          this.swiper.on('breakpoint', syncAll);
+          this.swiper.on('resize', syncAll);
+          this.swiper.on('lock', syncAll);
+          this.swiper.on('unlock', syncAll);
+          this.swiper.on('slideChange', function () {
+            self.updateNewsTickerDividers();
+          });
+          this.swiper.on('slideChangeTransitionEnd', function () {
+            self.updateNewsTickerDividers();
+          });
+        }
+      }
+
+      /**
+       * Apply current-device SPV, then show/hide arrows from rendered slide count.
+       */
+      syncCarouselState() {
+        this.applyCurrentSlidesPerView();
+        this.toggleNavigationVisibility();
+        this.bindNavigationVisibilityEvents();
+
+        const self = this;
+        // Wait a frame so Swiper can refresh .swiper-slide-visible classes.
+        requestAnimationFrame(function () {
+          self.updateNewsTickerDividers();
+        });
+      }
+
+      onInit(...args) {
+        const self = this;
+        const parentResult = super.onInit(...args);
+
+        // CarouselBase.onInit is async; sync after it settles, plus a macrotask
+        // fallback (Elementor skips Swiper when slide count < 2).
+        Promise.resolve(parentResult)
+          .then(function () {
+            self.syncCarouselState();
+          })
+          .catch(function () {
+            self.syncCarouselState();
+          });
+
+        setTimeout(function () {
+          self.syncCarouselState();
+        }, 0);
+
+        return parentResult;
+      }
+
       getSwiperSettings() {
         const baseSettings = super.getSwiperSettings(),
           settings = this.getElementSettings(),
@@ -846,6 +1054,7 @@ function haObserveTarget(target, callback) {
         baseSettings.slidesPerView = +settings.slides_per_view || baseSettings.slidesPerView;
         baseSettings.speed = settings.speed || baseSettings.speed;
         baseSettings.loop = 'yes' === settings.loop;
+        baseSettings.watchOverflow = true;
 
         const isSingleSlide = 1 === baseSettings.slidesPerView,
           defaultSlidesToShowMap = {
@@ -857,6 +1066,7 @@ function haObserveTarget(target, callback) {
         baseSettings.breakpoints = {};
 
         let lastBreakpointSlidesToShowValue = baseSettings.slidesPerView;
+        const spvValues = [baseSettings.slidesPerView];
 
         Object.keys(elementorBreakpoints)
           .reverse()
@@ -866,12 +1076,15 @@ function haObserveTarget(target, callback) {
               ? defaultSlidesToShowMap[breakpointName]
               : lastBreakpointSlidesToShowValue;
 
+            const breakpointSpv = +settings['slides_per_view_' + breakpointName] || defaultSlidesToShow;
+
             baseSettings.breakpoints[elementorBreakpoints[breakpointName].value] = {
-              slidesPerView: +settings['slides_per_view_' + breakpointName] || defaultSlidesToShow,
+              slidesPerView: breakpointSpv,
               slidesPerGroup: +settings['slides_to_scroll_' + breakpointName] || 1,
             };
 
-            lastBreakpointSlidesToShowValue = +settings['slides_per_view_' + breakpointName] || defaultSlidesToShow;
+            spvValues.push(breakpointSpv);
+            lastBreakpointSlidesToShowValue = breakpointSpv;
           });
 
         // Autoplay
@@ -884,14 +1097,20 @@ function haObserveTarget(target, callback) {
               }
             : false;
 
-        // Effect
-        if (isSingleSlide) {
+        // Fade only works for single-slide layouts. If any device SPV > 1, use slide.
+        const allowsMultiSlide = spvValues.some(function (value) {
+          return value > 1;
+        });
+
+        if (isSingleSlide && !allowsMultiSlide) {
           baseSettings.effect = settings.effect ?? 'slide';
 
           if ('fade' === settings.effect) {
             baseSettings.fadeEffect = { crossFade: true };
           }
         } else {
+          baseSettings.effect = 'slide';
+          delete baseSettings.fadeEffect;
           baseSettings.slidesPerGroup = +settings.slides_to_scroll || 1;
         }
 
