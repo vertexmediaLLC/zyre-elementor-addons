@@ -2,9 +2,9 @@
 Contributors: vertexmediallc, trainershujon, abraj366
 Tags: elementor, elementor addons, elementor widgets, theme builder, mega menu
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.2.1
+Stable tag: 2.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -245,6 +245,10 @@ https://www.youtube.com/watch?v=k3P1I9MRAEs
 
 == Changelog ==
 
+= 2.2.2 - 12 December 2026 =
+
+- Updated News ticker widget.
+
 = 2.2.1 - 07 December 2026 =
 
 - Updated Off-canvas widget.
@@ -297,52 +301,3 @@ https://www.youtube.com/watch?v=k3P1I9MRAEs
 - Updated Advanced Heading widget.
 - Added Box Shadow & Padding to Image Carousel & Logo Carousel.
 - Fixed Menu & Mega Menu style broken issues during loading.
-
-= 2.0.9 - 30 June 2026 =
-
-- Updated Advanced Heading widget.
-- Fixed Mega Menu widget responsive issue.
-
-= 2.0.8 - 17 June 2026 =
-
-- Updated Advanced Heading widget.
-
-= 2.0.7 - 08 June 2026 =
-
-- Update Image Grid widget.
-
-= 2.0.6 - 26 May 2026 =
-
-- Improved the plugin loading speed.
-
-= 2.0.5 - 19 May 2026 =
-
-- Removed the button parts from Toggle widget.
-- Added a new widget: Advanced Tab
-
-= 2.0.4 - 06 May 2026 =
-
-- Released version 2.0.4 due to an update issue with version 2.0.3.
-- Fixed: the Post Content widget for appearing CSS in editor mode.
-- Fixed: Theme Builder compatibility issues for showing header, footer template.
-
-= 2.0.3 - 06 May 2026 =
-
-- Fixed: the Post Content widget for appearing CSS in editor mode.
-- Fixed: Theme Builder compatibility issues for showing header, footer template.
-
-= 2.0.2 - 21 April 2026 =
-
-- Fixed Theme Builder conditions for Front Page.
-- Fixed page layout issues in Editor for Theme Builder.
-- Updated the Theme Builder conditions.
-- Updated the Mega Menu widget a bit.
-- Updated the Off-Canvas widget a bit.
-
-= 2.0.1 - 06 April 2026 =
-
-- Updated Toggle and Off-Canvas Widgets.
-
-= 2.0.0 - 04 April 2026 =
-
-- Mega Menu, Off-Canvas, and Search Box widgets included.
