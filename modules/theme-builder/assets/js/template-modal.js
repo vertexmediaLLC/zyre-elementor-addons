@@ -88,6 +88,19 @@ function _checkIfArray(r) {
   var postId = 0;
   var newConditions = [];
   var oldConditionCache = "";
+  // Later templates of a type stay empty. wp_localize_script casts false to "".
+  var skipDefaultPrefill = false;
+  if (
+    typeof zyreTemplateInfo !== "undefined" &&
+    Object.prototype.hasOwnProperty.call(
+      zyreTemplateInfo,
+      "applyDefaultCondition",
+    ) &&
+    !zyreTemplateInfo.hasDisplayConditions &&
+    !zyreTemplateInfo.applyDefaultCondition
+  ) {
+    skipDefaultPrefill = true;
+  }
   if (typeof elementor !== "undefined") {
     elementor.on("panel:init", function ($e) {
       postId = elementor.config.document.id;
@@ -166,8 +179,8 @@ function _checkIfArray(r) {
       if (conditionContainer.html() == "") {
         if (oldConditionCache) {
           conditionContainer.append(oldConditionCache);
-        } else {
-          // Fallback when meta is still empty and AJAX cache missed — match PHP defaults.
+        } else if (!skipDefaultPrefill) {
+          // First template of this type. Later templates stay empty.
           prefillDefaultConditionRow(conditionContainer);
         }
         conditionContainer.find("select").trigger("change");
@@ -217,7 +230,7 @@ function _checkIfArray(r) {
 
   /**
    * Default condition strings — must match Conditions_Manager::get_default_condition().
-   * Empty lists are not kept; defaults are re-applied so templates remain usable.
+   * Used only for the first template of a type. Later templates stay empty.
    */
   function getDefaultConditionName() {
     var type =
@@ -419,8 +432,20 @@ function _checkIfArray(r) {
         template_id: id,
       },
       success: function success(response) {
-        if (response && response.data) {
+        if (
+          response &&
+          response.success &&
+          response.data &&
+          typeof response.data === "object" &&
+          response.data.empty
+        ) {
+          oldConditionCache = "";
+          skipDefaultPrefill = true;
+          return;
+        }
+        if (response && response.success && response.data) {
           oldConditionCache = response.data;
+          skipDefaultPrefill = false;
         }
       },
     });

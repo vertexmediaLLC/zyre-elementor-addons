@@ -406,10 +406,13 @@ class Module {
 				true
 			);
 
+			$conditions_manager = Conditions_Manager::instance();
 			wp_localize_script('zyreladdons-template-modal', 'zyreTemplateInfo', [
 				'postType' => self::POST_TYPE,
 				'templateType' => get_post_meta( get_the_ID(), 'zyreladdons_library_type', true ),
 				'postId' => get_the_ID(),
+				'hasDisplayConditions' => $conditions_manager->template_has_display_conditions( get_the_ID() ),
+				'applyDefaultCondition' => $conditions_manager->should_apply_default_condition( get_the_ID() ),
 			]);
 
 			wp_enqueue_script(

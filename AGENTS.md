@@ -163,7 +163,7 @@ Adding a widget requires: map entry, widget PHP, CSS under `assets/css/widgets/�
 | Theme Builder | `zyreladdons_library` | Header/Footer/Single/Archive templates, conditions (`zyreladdons_theme_builder_conditions` + post meta `zyreladdons_display_cond`), theme compatibility classes under `modules/theme-builder/compatibility/` |
 | Mega Menu | `zyreladdons_mm` | Mega menu content posts, nav-menus UI, walker; rewrite flush once per version via `zyreladdons_mm_rewrite_version` |
 
-Theme Builder display defaults (when `zyreladdons_display_cond` is empty): header/footer → `include/general`; archive → `include/archive`; single → `include/singular`. Applied silently on Elementor `document/after_save` and when an empty list is saved from the conditions modal; never overwrite non-empty custom conditions; `loop-template` is excluded. Conflict with another same-type template fails soft (leave empty / show modal notice).
+Theme Builder display defaults (when `zyreladdons_display_cond` is empty): header/footer → `include/general`; archive → `include/archive`; single → `include/singular`. Applied only for the first template of that type — when no other header/footer/single/archive of the same type already has display conditions — on Elementor `document/after_save` and when an empty list is saved from the conditions modal. Later templates of the same type stay empty until the user sets conditions. Never overwrite non-empty custom conditions; `loop-template` is excluded. Same-template duplicate locations (including include and exclude of one location) are rejected. The same full condition string cannot be saved on two templates of the same type; include on one template and exclude of that location on another is allowed.
 
 ## Assets and cache
 

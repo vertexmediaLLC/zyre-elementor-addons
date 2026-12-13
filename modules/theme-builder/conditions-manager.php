@@ -35,8 +35,10 @@ class Conditions_Manager {
 	/**
 	 * Default display-condition string for a Theme Builder template type.
 	 *
-	 * Empty condition lists are not kept for header/footer/archive/single: document save
-	 * and an empty modal Save & Close re-apply these so templates remain usable.
+	 * Applied only for the first template of a type (no other header, footer, single,
+	 * or archive of that type already has display conditions). Later templates stay
+	 * empty until the user sets conditions, so the default is not stamped again.
+	 * An empty save on the sole template of a type still restores that default.
 	 * Existing non-empty conditions are never overwritten. loop-template is excluded.
 	 *
 	 * @param string $template_type Template type from zyreladdons_library_type.
@@ -91,7 +93,8 @@ class Conditions_Manager {
 	}
 
 	/**
-	 * Persist default conditions when meta is empty. Fails soft on conflicts.
+	 * Persist default conditions when meta is empty and this is the first
+	 * template of its type. Later templates are left empty. Fails soft on conflicts.
 	 *
 	 * @param int $template_id Template post ID.
 	 * @return bool True when defaults were written.
@@ -124,10 +127,14 @@ class Conditions_Manager {
 			return false;
 		}
 
+		if ( ! $this->should_apply_default_condition( $template_id ) ) {
+			return false;
+		}
+
 		$request_conditions = [ $default ];
 
-		if ( $this->would_duplicate_conditions( $template_type, $request_conditions, $existing ) ) {
-			// Conflict with another template of the same type — leave empty rather than force a bad state.
+		if ( $this->would_duplicate_conditions( $template_type, $request_conditions, $template_id ) ) {
+			// Same condition already saved on another template of this type.
 			return false;
 		}
 
@@ -138,38 +145,195 @@ class Conditions_Manager {
 	}
 
 	/**
-	 * Duplicate/conflict check shared by AJAX update and silent defaults.
+	 * Whether an empty condition list should receive the type default.
 	 *
-	 * @param string      $template_type       Template type.
-	 * @param array       $request_conditions  Incoming conditions.
-	 * @param array|mixed $existing_conditions Current meta (may be empty).
-	 * @return bool True when a conflicting condition exists.
+	 * True only when this template has no conditions yet and no other template
+	 * of the same type already has display conditions.
+	 *
+	 * @param int $template_id Template post ID.
+	 * @return bool
 	 */
-	private function would_duplicate_conditions( $template_type, $request_conditions, $existing_conditions ) {
-		$merged_conditions = ! empty( $existing_conditions ) && is_array( $existing_conditions )
-			? array_diff( $request_conditions, $existing_conditions )
-			: $request_conditions;
+	public function should_apply_default_condition( $template_id ) {
+		$template_id = absint( $template_id );
 
-		$all_existing_conditions = $this->get_all_conditions();
-
-		if ( isset( $all_existing_conditions[ $template_type ] ) && ! empty( $existing_conditions ) && is_array( $existing_conditions ) ) {
-			$current_template_conditions = array_map(
-				static function ( $value ) {
-					return substr( strstr( $value, '/' ), strlen( '/' ) );
-				},
-				$existing_conditions
-			);
-
-			$all_existing_conditions[ $template_type ] = array_filter(
-				$all_existing_conditions[ $template_type ],
-				static function ( $value ) use ( $current_template_conditions ) {
-					$normalized = substr( strstr( $value, '/' ), strlen( '/' ) );
-					return ! in_array( $normalized, $current_template_conditions, true );
-				}
-			);
+		if ( ! $template_id || Module::POST_TYPE !== get_post_type( $template_id ) ) {
+			return false;
 		}
 
-		return $this->check_template_conditions( $template_type, $request_conditions, $merged_conditions, $all_existing_conditions );
+		$template_type = get_post_meta( $template_id, 'zyreladdons_library_type', true );
+
+		if ( ! self::get_default_condition( $template_type ) ) {
+			return false;
+		}
+
+		if ( $this->template_has_display_conditions( $template_id ) ) {
+			return false;
+		}
+
+		return ! $this->sibling_has_saved_conditions( $template_id, $template_type );
+	}
+
+	/**
+	 * Whether this template already has display conditions saved.
+	 *
+	 * @param int $template_id Template post ID.
+	 * @return bool
+	 */
+	public function template_has_display_conditions( $template_id ) {
+		$template_id = absint( $template_id );
+
+		if ( ! $template_id ) {
+			return false;
+		}
+
+		return ! $this->conditions_are_empty( get_post_meta( $template_id, 'zyreladdons_display_cond', true ) );
+	}
+
+	/**
+	 * Whether another template of this type already has display conditions.
+	 *
+	 * @param int    $template_id   Template to exclude.
+	 * @param string $template_type Library type (header, footer, single, archive).
+	 * @return bool
+	 */
+	private function sibling_has_saved_conditions( $template_id, $template_type ) {
+		$query = new \WP_Query(
+			[
+				'post_type'              => Module::POST_TYPE,
+				'post_status'            => 'any',
+				'posts_per_page'         => -1,
+				'post__not_in'           => [ absint( $template_id ) ],
+				'fields'                 => 'ids',
+				'no_found_rows'          => true,
+				'update_post_meta_cache' => false,
+				'update_post_term_cache' => false,
+				'meta_query'             => [
+					[
+						'key'   => 'zyreladdons_library_type',
+						'value' => $template_type,
+					],
+				],
+			]
+		);
+
+		if ( empty( $query->posts ) ) {
+			return false;
+		}
+
+		foreach ( $query->posts as $post_id ) {
+			$saved = get_post_meta( $post_id, 'zyreladdons_display_cond', true );
+			if ( ! $this->conditions_are_empty( $saved ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Conflict check shared by AJAX update and silent defaults.
+	 *
+	 * Same template: one location cannot be listed twice, including include
+	 * and exclude of that same location. Other templates of this type: the
+	 * full condition string must be unique, so include/singular/front_page
+	 * does not conflict with exclude/singular/front_page.
+	 *
+	 * @param string $template_type      Template type.
+	 * @param array  $request_conditions Incoming conditions.
+	 * @param int    $template_id        Template being saved. Omitted from the cross-template check.
+	 * @return string|false `internal`, `duplicate`, or false when save may proceed.
+	 */
+	private function would_duplicate_conditions( $template_type, $request_conditions, $template_id = 0 ) {
+		if ( $this->request_conditions_conflict( $request_conditions ) ) {
+			return 'internal';
+		}
+
+		if ( $this->request_conflicts_with_other_templates( $template_type, $request_conditions, $template_id ) ) {
+			return 'duplicate';
+		}
+
+		return false;
+	}
+
+	/**
+	 * Location key without the include/exclude prefix.
+	 *
+	 * @param string $condition Condition string.
+	 * @return string
+	 */
+	private function condition_location_key( $condition ) {
+		if ( ! is_string( $condition ) || '' === $condition ) {
+			return '';
+		}
+
+		$slash = strstr( $condition, '/' );
+		if ( false === $slash ) {
+			return $condition;
+		}
+
+		return substr( $slash, strlen( '/' ) );
+	}
+
+	/**
+	 * Whether this request lists the same location more than once.
+	 *
+	 * @param array $request_conditions Incoming conditions.
+	 * @return bool
+	 */
+	private function request_conditions_conflict( $request_conditions ) {
+		if ( ! is_array( $request_conditions ) ) {
+			return false;
+		}
+
+		$seen = [];
+
+		foreach ( $request_conditions as $condition ) {
+			$key = $this->condition_location_key( $condition );
+			if ( '' === $key ) {
+				continue;
+			}
+
+			if ( isset( $seen[ $key ] ) ) {
+				return true;
+			}
+
+			$seen[ $key ] = true;
+		}
+
+		return false;
+	}
+
+	/**
+	 * Whether another template of this type already stores one of these conditions.
+	 *
+	 * @param string $template_type      Template type.
+	 * @param array  $request_conditions Incoming conditions.
+	 * @param int    $template_id        Template being saved.
+	 * @return bool
+	 */
+	private function request_conflicts_with_other_templates( $template_type, $request_conditions, $template_id ) {
+		if ( ! is_array( $request_conditions ) || ! $template_type ) {
+			return false;
+		}
+
+		$all_existing = $this->get_all_conditions( $template_id );
+		$existing     = isset( $all_existing[ $template_type ] ) ? $all_existing[ $template_type ] : [];
+
+		if ( empty( $existing ) ) {
+			return false;
+		}
+
+		foreach ( $request_conditions as $condition ) {
+			if ( ! is_string( $condition ) || '' === $condition ) {
+				continue;
+			}
+
+			if ( in_array( $condition, $existing, true ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	protected function parse_condition( $condition ) {
@@ -670,8 +834,9 @@ class Conditions_Manager {
 		return $out;
 	}
 
-	public function get_all_conditions() {
-		$conditions = [];
+	public function get_all_conditions( $exclude_template_id = 0 ) {
+		$exclude_template_id = absint( $exclude_template_id );
+		$conditions          = [];
 
 		// WP_Query arguments
 		$args = array(
@@ -696,6 +861,10 @@ class Conditions_Manager {
 			while ( $query->have_posts() ) {
 				$query->the_post();
 
+				if ( $exclude_template_id && (int) get_the_ID() === $exclude_template_id ) {
+					continue;
+				}
+
 				$saved_conditions = get_post_meta( get_the_ID(), 'zyreladdons_display_cond', true );
 				$tpl_type = get_post_meta( get_the_ID(), 'zyreladdons_library_type', true );
 
@@ -711,43 +880,6 @@ class Conditions_Manager {
 		wp_reset_postdata();
 
 		return $conditions;
-	}
-
-	private function check_template_conditions( $template_type = '', $request_conditions = [], $merged_conditions = [], $exits_conditions = [] ) {
-		$result = false;
-		if ( ! $template_type && ! $request_conditions && ! $merged_conditions && ! $exits_conditions ) {
-			return $result;
-		}
-
-		$new_requests = [];
-		foreach ( $request_conditions as $val ) {
-			$new_requests[] = substr( strstr( $val, '/' ), strlen( '/' ) );
-		}
-
-		if ( count( $new_requests ) !== count( array_unique( $new_requests ) ) ) {
-			$result = true;
-			return $result;
-		}
-
-		$generated_conditions = [];
-		foreach ( $merged_conditions as $key => $value ) {
-			$generated_conditions[] = substr( strstr( $value, '/' ), strlen( '/' ) );
-		}
-
-		$filtered_conditions = [];
-		$existing_type_condition = isset( $exits_conditions[ $template_type ] ) ? $exits_conditions[ $template_type ] : [];
-		foreach ( $existing_type_condition as $key => $value ) {
-			$filtered_conditions[] = substr( strstr( $value, '/' ), strlen( '/' ) );
-		}
-
-		foreach ( $generated_conditions as $key => $value ) {
-			if ( in_array( $value, $filtered_conditions, true ) ) {
-				$result = true;
-				break;
-			}
-		}
-
-		return $result;
 	}
 
 	public function condition_update() {
@@ -772,19 +904,25 @@ class Conditions_Manager {
 			if ( $template_id ) {
 				$template_type = get_post_meta( $template_id, 'zyreladdons_library_type', true );
 
-				// Empty lists are not persisted — re-apply type defaults (see get_default_condition()).
-				if ( $this->conditions_are_empty( $request_conditions ) ) {
+				// Empty list on the sole template of a type restores the default.
+				// A later template of that type keeps the empty list.
+				if ( $this->conditions_are_empty( $request_conditions ) && $this->should_apply_default_condition( $template_id ) ) {
 					$default = self::get_default_condition( $template_type );
 					if ( $default ) {
 						$request_conditions = [ $default ];
 					}
 				}
 
-				$exits_conditions = get_post_meta( $template_id, 'zyreladdons_display_cond', true );
-				$duplicate        = $this->would_duplicate_conditions( $template_type, $request_conditions, $exits_conditions );
+				if ( $this->conditions_are_empty( $request_conditions ) ) {
+					update_post_meta( $template_id, 'zyreladdons_display_cond', [] );
+					$this->cache->regenerate();
+					wp_send_json_success( [] );
+				}
 
-				if ( ! $duplicate ) {
-					$cond = update_post_meta( $template_id, 'zyreladdons_display_cond', array_unique( $request_conditions ) );
+				$conflict = $this->would_duplicate_conditions( $template_type, $request_conditions, $template_id );
+
+				if ( ! $conflict ) {
+					$cond    = update_post_meta( $template_id, 'zyreladdons_display_cond', array_unique( $request_conditions ) );
 					$updates = get_post_meta( $template_id, 'zyreladdons_display_cond' );
 
 					if ( null !== $cond ) {
@@ -794,7 +932,12 @@ class Conditions_Manager {
 						wp_send_json_error();
 					}
 				} else {
-					wp_send_json_error( [ 'msg' => esc_html__( 'Unable to save, as conflicting include and exclude conditions were detected. Please adjust the conditions accordingly.', 'zyre-elementor-addons' ) ] );
+					if ( 'internal' === $conflict ) {
+						$message = esc_html__( 'Unable to save, as conflicting include and exclude conditions were detected. Please adjust the conditions accordingly.', 'zyre-elementor-addons' );
+					} else {
+						$message = esc_html__( 'Unable to save, as another template of this type already uses the same condition. Please adjust the conditions accordingly.', 'zyre-elementor-addons' );
+					}
+					wp_send_json_error( [ 'msg' => $message ] );
 				}
 			} else {
 				wp_send_json_error();
@@ -828,11 +971,20 @@ class Conditions_Manager {
 			if ( $template_id ) {
 				$cond = get_post_meta( $template_id, 'zyreladdons_display_cond', true );
 
-				// Prefill modal UI with type defaults when nothing is saved yet.
+				// Prefill the modal only for the first template of this type.
 				if ( $this->conditions_are_empty( $cond ) ) {
-					$template_type = get_post_meta( $template_id, 'zyreladdons_library_type', true );
-					$default       = self::get_default_condition( $template_type );
-					$cond          = $default ? [ $default ] : [];
+					if ( $this->should_apply_default_condition( $template_id ) ) {
+						$template_type = get_post_meta( $template_id, 'zyreladdons_library_type', true );
+						$default       = self::get_default_condition( $template_type );
+						$cond          = $default ? [ $default ] : [];
+					} else {
+						wp_send_json_success(
+							[
+								'empty' => true,
+								'html'  => '',
+							]
+						);
+					}
 				}
 
 				if ( ! empty( $cond ) ) {
