@@ -141,7 +141,7 @@ There is no project Autoloader for `VertexMediaLLC\…`. Classes are `include_on
 
 Theme Builder and Mega Menu always boot from `include_files()` (not gated by the widgets dashboard toggle alone).
 
-`Elementor_Compatibility` (`classes/elementor-compatibility.php`) also boots from `include_files()`. It patches Elementor Container/Section Background Overlay so Blend Mode and CSS Filters show when Style → Background has an image **and** Background Overlay has a color that is either manual (`background_overlay_color`) or Global (`__globals__[background_overlay_color]`). Elementor core only checks the manual color (see Elementor #31200).
+`Elementor_Compatibility` (`classes/elementor-compatibility.php`) also boots from `include_files()`. In **Elementor edit mode only**, it patches Container/Section Background Overlay control visibility so Blend Mode and CSS Filters show when Style → Background has an image **and** Background Overlay has a color that is either manual (`background_overlay_color`) or Global (`__globals__[background_overlay_color]`). Elementor core only checks the manual color (see Elementor #31200). The patch must not run on the frontend: its plural `conditions` make `Elementor\Conditions::check()` read missing `__globals__` / color keys without isset and spam PHP warnings.
 
 ## Widgets
 
