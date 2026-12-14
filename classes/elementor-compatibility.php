@@ -46,11 +46,20 @@ class Elementor_Compatibility {
 	 * Elementor gates these on `background_overlay_color !== ''` only, but Global
 	 * Colors live under `__globals__` and leave that control empty.
 	 *
+	 * Runs in Elementor edit mode only (panel UX). Plural `conditions` that name
+	 * `__globals__` / `background_overlay_color` make Elementor\Conditions::check()
+	 * read missing keys without isset, which floods PHP warnings on the frontend.
+	 *
 	 * @since 2.2.0
 	 * @param \Elementor\Controls_Stack $element Element stack (container or section).
 	 * @return void
 	 */
 	public static function patch_background_overlay_controls( $element ) {
+		// Panel UX only — do not replace frontend control conditions.
+		if ( ! zyreladdons_elementor()->editor->is_edit_mode() ) {
+			return;
+		}
+
 		if ( ! is_object( $element ) || ! method_exists( $element, 'update_control' ) ) {
 			return;
 		}
