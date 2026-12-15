@@ -47,7 +47,7 @@ class Image_Grid extends Base {
 
 		// Pre-styles
 		$this->set_prestyle_controls();
-	
+
 		$repeater = new Repeater();
 
 		$repeater->add_control(
@@ -113,7 +113,7 @@ class Image_Grid extends Base {
 				'max'            => 12,
 				'default'        => 1,
 				'tablet_default' => 1,
-        		'mobile_default' => 1,
+				'mobile_default' => 1,
 				'selectors'      => [
 					'{{WRAPPER}} {{CURRENT_ITEM}}.zyre-image-grid-item' => 'width: calc((100% / var(--image-grid-column)) * {{VALUE}});',
 				],
@@ -126,13 +126,13 @@ class Image_Grid extends Base {
 			'height',
 			[
 				'label'          => esc_html__( 'Span Height', 'zyre-elementor-addons' ),
-				'description'	 => esc_html__( 'Works if “Content Display” is set to “Overlay”', 'zyre-elementor-addons' ),
+				'description'    => esc_html__( 'Works if “Content Display” is set to “Overlay”', 'zyre-elementor-addons' ),
 				'type'           => Controls_Manager::NUMBER,
 				'min'            => 1,
 				'max'            => 12,
 				'default'        => 1,
 				'tablet_default' => 1,
-        		'mobile_default' => 1,
+				'mobile_default' => 1,
 				'selectors'      => [
 					'{{WRAPPER}}.zyre-image-grid-content-display--overlay {{CURRENT_ITEM}}.zyre-image-grid-item' => '--item-span-height: {{VALUE}};',
 				],
@@ -185,6 +185,23 @@ class Image_Grid extends Base {
 				'default'   => 'medium_large',
 				'separator' => 'before',
 				'exclude'   => [ 'custom' ],
+			]
+		);
+
+		$this->add_control(
+			'title_tag',
+			[
+				'label'   => esc_html__( 'Title HTML Tag', 'zyre-elementor-addons' ),
+				'type'    => Controls_Manager::SELECT,
+				'options' => [
+					'h2' => 'H2',
+					'h3' => 'H3',
+					'h4' => 'H4',
+					'h5' => 'H5',
+					'h6' => 'H6',
+					'p'  => 'p',
+				],
+				'default' => 'h3',
 			]
 		);
 
@@ -1164,6 +1181,7 @@ class Image_Grid extends Base {
 		$view_text = ! empty( $settings['view_button_text'] ) ? $settings['view_button_text'] : '';
 		$lb_button_text = ! empty( $settings['lightbox_button_text'] ) ? $settings['lightbox_button_text'] : '';
 		$display_category = ( 'yes' === $settings['category_display'] );
+		$title_tag = ! empty( $settings['title_tag'] ) ? $settings['title_tag'] : 'h3';
 
 		$this->add_render_attribute( 'items_wrap', 'class', 'zyre-image-grid-items zyre-isotope' );
 
@@ -1183,7 +1201,7 @@ class Image_Grid extends Base {
 			foreach ( $settings['all_items'] as $index => $item ) {
 				if ( ! empty( $item['category'] ) ) {
 					$formatted_category = $this->format_category( $item['category'] );
-					$filter_tabs[$formatted_category] = [
+					$filter_tabs[ $formatted_category ] = [
 						'item_cat' => $item['category'],
 						'item_id'  => $item['_id'],
 					];
@@ -1247,7 +1265,7 @@ class Image_Grid extends Base {
 				$items_total = count( $settings['all_items'] );
 
 				foreach ( $settings['all_items'] as $index => $item ) :
-					
+
 					$key = 'item_' . $index;
 					$key_inner = 'item_inner_' . $index;
 
@@ -1279,7 +1297,7 @@ class Image_Grid extends Base {
 					$image_link_key = 'image_' . $link_key;
 					$lb_button_key = 'button_' . $link_key;
 					$content_link_key = 'content_' . $link_key;
-	
+
 					$this->add_link_attributes( $link_key, $item['link'] );
 
 					$img_src = $image['url'] ? $image['url'] : Utils::get_placeholder_image_src();
@@ -1355,13 +1373,13 @@ class Image_Grid extends Base {
 								?>
 							</<?php Utils::print_validated_html_tag( $image_wrapper_tag ); ?>>
 
-							<?php 
-							$title       = $item['title']       ?? '';
-							$category    = $item['category']    ?? '';
+							<?php
+							$title = $item['title'] ?? '';
+							$category = $item['category'] ?? '';
 							$description = $item['description'] ?? '';
 
 							$content_tag = 'div';
-			
+
 							if ( 'content' === $link_switch && ! empty( $item['link']['url'] ) ) {
 								$content_tag = 'a';
 								$this->add_render_attribute(
@@ -1373,7 +1391,7 @@ class Image_Grid extends Base {
 							if ( $title || ( $display_category && $category ) || $description || ( $is_enable_lightbox && $open_lightbox_on ) || ( 'button' === $link_switch && ! empty( $item['link']['url'] ) ) ) : ?>
 								<<?php Utils::print_validated_html_tag( $content_tag ); ?> <?php $this->print_render_attribute_string( $content_link_key ); ?> class="<?php echo esc_attr( $content_class ); ?>">
 									<?php if ( $title ) : ?>
-										<h3 class="zyre-image-grid-item-title zy-m-0 zy-w-100">
+										<<?php Utils::print_validated_html_tag( $title_tag ); ?> class="zyre-image-grid-item-title zy-m-0 zy-w-100">
 											<?php
 											if ( ( 'title' === $link_switch || 'image_title' === $link_switch ) && ! empty( $item['link']['url'] ) ) {
 												printf( '<a href="%s" %s>%s</a>',
@@ -1385,7 +1403,7 @@ class Image_Grid extends Base {
 												echo esc_html( $item['title'] );
 											}
 											?>
-										</h3>
+										</<?php Utils::print_validated_html_tag( $title_tag ); ?>>
 									<?php endif; ?>
 
 									<?php if ( $display_category && $category ) : ?>
@@ -1411,7 +1429,7 @@ class Image_Grid extends Base {
 												?>
 												<a class="zyre-image-grid-zoom-button zy-transition" <?php $this->print_render_attribute_string( $lb_button_key ); ?>><?php echo esc_html( $lb_button_text ); ?></a>
 											<?php endif;
-											
+
 											if ( 'button' === $link_switch && ! empty( $item['link']['url'] ) ) : ?>
 												<a class="zyre-image-grid-view-button zy-transition" <?php $this->print_render_attribute_string( $link_key ); ?>><?php echo esc_html( $view_text ); ?></a>
 											<?php endif; ?>
