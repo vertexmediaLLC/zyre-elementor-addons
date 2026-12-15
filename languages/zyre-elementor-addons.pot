@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-13T06:40:55+00:00\n"
+"POT-Creation-Date: 2026-12-15T11:20:21+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: zyre-elementor-addons\n"
@@ -87,7 +87,7 @@ msgstr ""
 #: widgets/featured-banner/featured-banner.php:182
 #: widgets/featured-banner/featured-banner.php:203
 #: widgets/featured-banner/featured-banner.php:1947
-#: widgets/image-grid/image-grid.php:277
+#: widgets/image-grid/image-grid.php:294
 #: widgets/image-heading/image-heading.php:391
 #: widgets/news-ticker/news-ticker.php:381
 #: widgets/page-title/page-title.php:54
@@ -306,10 +306,10 @@ msgstr ""
 #: widgets/iconbox/iconbox.php:476
 #: widgets/iconbox/iconbox.php:812
 #: widgets/image-carousel/image-carousel.php:172
-#: widgets/image-grid/image-grid.php:520
-#: widgets/image-grid/image-grid.php:734
-#: widgets/image-grid/image-grid.php:969
-#: widgets/image-grid/image-grid.php:1068
+#: widgets/image-grid/image-grid.php:537
+#: widgets/image-grid/image-grid.php:751
+#: widgets/image-grid/image-grid.php:986
+#: widgets/image-grid/image-grid.php:1085
 #: widgets/image-heading/image-heading.php:648
 #: widgets/infobox/infobox.php:418
 #: widgets/logo-carousel/logo-carousel.php:181
@@ -925,7 +925,7 @@ msgstr ""
 #: widgets/iconbox/iconbox.php:367
 #: widgets/iconbox/iconbox.php:444
 #: widgets/image-carousel/image-carousel.php:345
-#: widgets/image-grid/image-grid.php:341
+#: widgets/image-grid/image-grid.php:358
 #: widgets/image-heading/image-heading.php:400
 #: widgets/infobox/infobox.php:168
 #: widgets/infobox/infobox.php:570
@@ -1187,7 +1187,7 @@ msgstr ""
 #: widgets/iconbox/iconbox.php:375
 #: widgets/iconbox/iconbox.php:452
 #: widgets/image-carousel/image-carousel.php:353
-#: widgets/image-grid/image-grid.php:345
+#: widgets/image-grid/image-grid.php:362
 #: widgets/image-heading/image-heading.php:401
 #: widgets/infobox/infobox.php:176
 #: widgets/infobox/infobox.php:578
@@ -1707,9 +1707,9 @@ msgstr ""
 #: widgets/flipbox/flipbox.php:236
 #: widgets/fun-fact/fun-fact.php:262
 #: widgets/fun-fact/fun-fact.php:594
-#: widgets/image-grid/image-grid.php:249
-#: widgets/image-grid/image-grid.php:290
-#: widgets/image-grid/image-grid.php:326
+#: widgets/image-grid/image-grid.php:266
+#: widgets/image-grid/image-grid.php:307
+#: widgets/image-grid/image-grid.php:343
 #: widgets/post-comments/post-comments.php:157
 #: widgets/post-grid/post-grid.php:85
 #: widgets/post-meta/post-meta.php:333
@@ -1732,9 +1732,9 @@ msgstr ""
 #: widgets/flipbox/flipbox.php:237
 #: widgets/fun-fact/fun-fact.php:263
 #: widgets/fun-fact/fun-fact.php:595
-#: widgets/image-grid/image-grid.php:250
-#: widgets/image-grid/image-grid.php:291
-#: widgets/image-grid/image-grid.php:327
+#: widgets/image-grid/image-grid.php:267
+#: widgets/image-grid/image-grid.php:308
+#: widgets/image-grid/image-grid.php:344
 #: widgets/post-comments/post-comments.php:158
 #: widgets/post-comments/post-comments.php:711
 #: widgets/post-comments/post-comments.php:755
@@ -2135,7 +2135,7 @@ msgstr ""
 #: widgets/cf7/cf7.php:609
 #: widgets/featured-banner/featured-banner.php:479
 #: widgets/iconbox/iconbox.php:859
-#: widgets/image-grid/image-grid.php:227
+#: widgets/image-grid/image-grid.php:244
 #: widgets/infobox/infobox.php:361
 #: widgets/infobox/infobox.php:824
 #: widgets/off-canvas/off-canvas.php:183
@@ -2339,7 +2339,7 @@ msgstr ""
 #: traits/list-item-advanced-trait.php:360
 #: widgets/featured-banner/featured-banner.php:894
 #: widgets/flipbox/flipbox.php:562
-#: widgets/image-grid/image-grid.php:278
+#: widgets/image-grid/image-grid.php:295
 #: widgets/off-canvas/off-canvas.php:616
 msgid "Overlay"
 msgstr ""
@@ -3174,7 +3174,7 @@ msgid "Archive"
 msgstr ""
 
 #: modules/theme-builder/module.php:576
-#: widgets/image-grid/image-grid.php:300
+#: widgets/image-grid/image-grid.php:317
 msgid "All"
 msgstr ""
 
@@ -3203,7 +3203,7 @@ msgstr ""
 #: widgets/advance-toggle/advance-toggle.php:453
 #: widgets/advance-toggle/advance-toggle.php:571
 #: widgets/cf7/cf7.php:302
-#: widgets/image-grid/image-grid.php:566
+#: widgets/image-grid/image-grid.php:583
 #: widgets/mega-menu/mega-menu.php:534
 #: widgets/mega-menu/mega-menu.php:1023
 #: widgets/mega-menu/mega-menu.php:1378
@@ -3845,10 +3845,10 @@ msgstr ""
 #: widgets/iconbox/iconbox.php:502
 #: widgets/iconbox/iconbox.php:833
 #: widgets/image-carousel/image-carousel.php:194
-#: widgets/image-grid/image-grid.php:542
-#: widgets/image-grid/image-grid.php:775
-#: widgets/image-grid/image-grid.php:996
-#: widgets/image-grid/image-grid.php:1095
+#: widgets/image-grid/image-grid.php:559
+#: widgets/image-grid/image-grid.php:792
+#: widgets/image-grid/image-grid.php:1013
+#: widgets/image-grid/image-grid.php:1112
 #: widgets/image-heading/image-heading.php:674
 #: widgets/infobox/infobox.php:446
 #: widgets/logo-carousel/logo-carousel.php:203
@@ -3940,7 +3940,7 @@ msgstr ""
 #: widgets/fun-fact/fun-fact.php:62
 #: widgets/fun-fact/fun-fact.php:75
 #: widgets/image-carousel/image-carousel.php:547
-#: widgets/image-grid/image-grid.php:661
+#: widgets/image-grid/image-grid.php:678
 #: widgets/infobox/infobox.php:97
 #: widgets/infobox/infobox.php:124
 #: widgets/pdf-view/pdf-view.php:152
@@ -3992,7 +3992,7 @@ msgstr ""
 #: widgets/iconbox/iconbox.php:721
 #: widgets/image-carousel/image-carousel.php:514
 #: widgets/image-grid/image-grid.php:68
-#: widgets/image-grid/image-grid.php:834
+#: widgets/image-grid/image-grid.php:851
 #: widgets/image-list/image-list.php:122
 #: widgets/infobox/infobox.php:263
 #: widgets/infobox/infobox.php:722
@@ -4031,6 +4031,7 @@ msgstr ""
 #: widgets/gradient-heading/gradient-heading.php:82
 #: widgets/heading/heading.php:85
 #: widgets/iconbox/iconbox.php:86
+#: widgets/image-grid/image-grid.php:194
 #: widgets/image-heading/image-heading.php:79
 #: widgets/infobox/infobox.php:277
 #: widgets/post-grid/post-grid.php:728
@@ -4054,7 +4055,7 @@ msgstr ""
 #: widgets/iconbox/iconbox.php:136
 #: widgets/iconbox/iconbox.php:761
 #: widgets/image-grid/image-grid.php:89
-#: widgets/image-grid/image-grid.php:873
+#: widgets/image-grid/image-grid.php:890
 #: widgets/image-list/image-list.php:142
 #: widgets/infobox/infobox.php:316
 #: widgets/infobox/infobox.php:742
@@ -4242,7 +4243,7 @@ msgstr ""
 #: traits/social-trait.php:460
 #: widgets/archive-posts/archive-posts.php:71
 #: widgets/business-hour/business-hour.php:648
-#: widgets/image-grid/image-grid.php:194
+#: widgets/image-grid/image-grid.php:211
 #: widgets/logo-grid/logo-grid.php:188
 #: widgets/post-grid/post-grid.php:59
 #: widgets/social-share/social-share.php:591
@@ -4342,8 +4343,8 @@ msgstr ""
 #: widgets/fun-fact/fun-fact.php:523
 #: widgets/iconbox/iconbox.php:625
 #: widgets/image-carousel/image-carousel.php:476
-#: widgets/image-grid/image-grid.php:225
-#: widgets/image-grid/image-grid.php:702
+#: widgets/image-grid/image-grid.php:242
+#: widgets/image-grid/image-grid.php:719
 #: widgets/infobox/infobox.php:690
 #: widgets/off-canvas/off-canvas.php:635
 #: widgets/testimonial/testimonial.php:197
@@ -4381,8 +4382,8 @@ msgstr ""
 #: widgets/call-to-action/call-to-action.php:1449
 #: widgets/featured-banner/featured-banner.php:1322
 #: widgets/featured-banner/featured-banner.php:1447
-#: widgets/image-grid/image-grid.php:747
-#: widgets/image-grid/image-grid.php:790
+#: widgets/image-grid/image-grid.php:764
+#: widgets/image-grid/image-grid.php:807
 #: widgets/post-comments/post-comments.php:2377
 msgid "Title Color"
 msgstr ""
@@ -4396,8 +4397,8 @@ msgstr ""
 #: widgets/call-to-action/call-to-action.php:1477
 #: widgets/featured-banner/featured-banner.php:1350
 #: widgets/featured-banner/featured-banner.php:1475
-#: widgets/image-grid/image-grid.php:755
-#: widgets/image-grid/image-grid.php:806
+#: widgets/image-grid/image-grid.php:772
+#: widgets/image-grid/image-grid.php:823
 #: widgets/mega-menu/mega-menu.php:454
 #: widgets/mega-menu/mega-menu.php:510
 #: widgets/mega-menu/mega-menu.php:566
@@ -5022,7 +5023,7 @@ msgstr ""
 #: widgets/advance-toggle/advance-toggle.php:294
 #: widgets/archive-posts/archive-posts.php:996
 #: widgets/archive-posts/archive-posts.php:1293
-#: widgets/image-grid/image-grid.php:435
+#: widgets/image-grid/image-grid.php:452
 #: widgets/news-ticker/news-ticker.php:721
 #: widgets/post-grid/post-grid.php:1332
 #: widgets/post-grid/post-grid.php:1503
@@ -6033,7 +6034,7 @@ msgid "Show Separator"
 msgstr ""
 
 #: widgets/archive-description/archive-description.php:60
-#: widgets/image-grid/image-grid.php:337
+#: widgets/image-grid/image-grid.php:354
 msgid "Separator Position"
 msgstr ""
 
@@ -6074,37 +6075,37 @@ msgid "This is placeholder text. To display the real description for the archive
 msgstr ""
 
 #: widgets/archive-posts/archive-posts.php:77
-#: widgets/image-grid/image-grid.php:197
+#: widgets/image-grid/image-grid.php:214
 #: widgets/post-grid/post-grid.php:62
 msgid "Column - 1"
 msgstr ""
 
 #: widgets/archive-posts/archive-posts.php:78
-#: widgets/image-grid/image-grid.php:198
+#: widgets/image-grid/image-grid.php:215
 #: widgets/post-grid/post-grid.php:63
 msgid "Columns - 2"
 msgstr ""
 
 #: widgets/archive-posts/archive-posts.php:79
-#: widgets/image-grid/image-grid.php:199
+#: widgets/image-grid/image-grid.php:216
 #: widgets/post-grid/post-grid.php:64
 msgid "Columns - 3"
 msgstr ""
 
 #: widgets/archive-posts/archive-posts.php:80
-#: widgets/image-grid/image-grid.php:200
+#: widgets/image-grid/image-grid.php:217
 #: widgets/post-grid/post-grid.php:65
 msgid "Columns - 4"
 msgstr ""
 
 #: widgets/archive-posts/archive-posts.php:81
-#: widgets/image-grid/image-grid.php:201
+#: widgets/image-grid/image-grid.php:218
 #: widgets/post-grid/post-grid.php:66
 msgid "Columns - 5"
 msgstr ""
 
 #: widgets/archive-posts/archive-posts.php:82
-#: widgets/image-grid/image-grid.php:202
+#: widgets/image-grid/image-grid.php:219
 #: widgets/post-grid/post-grid.php:67
 msgid "Columns - 6"
 msgstr ""
@@ -6212,7 +6213,7 @@ msgstr ""
 
 #: widgets/archive-posts/archive-posts.php:365
 #: widgets/image-grid/image-grid.php:78
-#: widgets/image-grid/image-grid.php:853
+#: widgets/image-grid/image-grid.php:870
 #: widgets/post-grid/post-grid.php:886
 #: widgets/post-meta/post-meta.php:63
 msgid "Category"
@@ -6809,7 +6810,7 @@ msgid "Label Color"
 msgstr ""
 
 #: widgets/author-box/author-box.php:1000
-#: widgets/image-grid/image-grid.php:237
+#: widgets/image-grid/image-grid.php:254
 #: widgets/social-share/social-share.php:574
 msgid "View"
 msgstr ""
@@ -7782,7 +7783,7 @@ msgid "Get now"
 msgstr ""
 
 #: widgets/flipbox/flipbox.php:99
-#: widgets/image-grid/image-grid.php:388
+#: widgets/image-grid/image-grid.php:405
 #: widgets/off-canvas/off-canvas.php:278
 #: widgets/post-comments/post-comments.php:719
 #: widgets/search-box/search-box.php:263
@@ -8083,7 +8084,7 @@ msgid "Set Link To"
 msgstr ""
 
 #: widgets/iconbox/iconbox.php:165
-#: widgets/image-grid/image-grid.php:224
+#: widgets/image-grid/image-grid.php:241
 msgid "Title Only"
 msgstr ""
 
@@ -8218,138 +8219,138 @@ msgstr ""
 msgid "Works if “Content Display” is set to “Overlay”"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:218
+#: widgets/image-grid/image-grid.php:235
 msgid "Set Link to"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:219
+#: widgets/image-grid/image-grid.php:236
 msgid "Ensure items have links and the lightbox is disabled for \"Image Only\" / \"Both Title & Image\"."
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:223
+#: widgets/image-grid/image-grid.php:240
 msgid "Image Only"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:226
+#: widgets/image-grid/image-grid.php:243
 msgid "Both Title & Image"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:235
+#: widgets/image-grid/image-grid.php:252
 msgid "View Button Text"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:247
+#: widgets/image-grid/image-grid.php:264
 msgid "Display Category"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:257
+#: widgets/image-grid/image-grid.php:274
 msgid "Category Order"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:273
+#: widgets/image-grid/image-grid.php:290
 msgid "Content Display"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:288
-#: widgets/image-grid/image-grid.php:486
+#: widgets/image-grid/image-grid.php:305
+#: widgets/image-grid/image-grid.php:503
 msgid "Filter Tabs"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:299
+#: widgets/image-grid/image-grid.php:316
 msgid "Filter All Label"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:311
+#: widgets/image-grid/image-grid.php:328
 msgid "Active Tab"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:324
-#: widgets/image-grid/image-grid.php:457
+#: widgets/image-grid/image-grid.php:341
+#: widgets/image-grid/image-grid.php:474
 msgid "Tabs Separator"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:359
+#: widgets/image-grid/image-grid.php:376
 msgid "Enable Lightbox"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:370
+#: widgets/image-grid/image-grid.php:387
 msgid "Open Lightbox on"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:371
+#: widgets/image-grid/image-grid.php:388
 msgid "Image click won’t work with Content 'Overlay' display."
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:375
+#: widgets/image-grid/image-grid.php:392
 msgid "Icon Click"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:376
+#: widgets/image-grid/image-grid.php:393
 msgid "Image Click"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:377
+#: widgets/image-grid/image-grid.php:394
 msgid "Button Click"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:390
+#: widgets/image-grid/image-grid.php:407
 msgid "Zoom"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:417
+#: widgets/image-grid/image-grid.php:434
 msgid "Tabs Wrapper"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:595
+#: widgets/image-grid/image-grid.php:612
 msgid "Grid Wrap"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:622
+#: widgets/image-grid/image-grid.php:639
 msgid "Grid Item"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:644
+#: widgets/image-grid/image-grid.php:661
 msgid "Hover Box Shadow"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:673
+#: widgets/image-grid/image-grid.php:690
 msgid "Image Fit"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:751
-#: widgets/image-grid/image-grid.php:798
+#: widgets/image-grid/image-grid.php:768
+#: widgets/image-grid/image-grid.php:815
 msgid "Category Color"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:794
+#: widgets/image-grid/image-grid.php:811
 msgid "Title Border Color"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:802
+#: widgets/image-grid/image-grid.php:819
 msgid "Category Border Color"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:810
+#: widgets/image-grid/image-grid.php:827
 msgid "Description Border Color"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:891
+#: widgets/image-grid/image-grid.php:908
 msgid "Buttons"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:928
+#: widgets/image-grid/image-grid.php:945
 msgid "Buttons Padding"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:931
+#: widgets/image-grid/image-grid.php:948
 msgid "Buttons Radius"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:947
+#: widgets/image-grid/image-grid.php:964
 msgid "View Button"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:1028
+#: widgets/image-grid/image-grid.php:1045
 msgid "Lightbox Button"
 msgstr ""
 
