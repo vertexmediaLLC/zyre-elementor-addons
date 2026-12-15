@@ -1,3 +1,7 @@
+= 2.2.4 - 2026-12-15 =
+
+- Updated Image Grid widget, now you can choose HTML tag for Title.
+
 = 2.2.3 - 2026-12-13 =
 
 - Fixed Template Condition Conflicts.
