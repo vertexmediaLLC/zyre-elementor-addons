@@ -98,12 +98,14 @@ zyre-elementor-addons/
     helpers.php                      # loaded before Elementor version check
     functions.php
     filterable-functions.php         # e.g. zyreladdons_is_on_demand_cache_enabled()
+    data/google-fonts.php            # plain list of Google family names used by Google_Fonts
   classes/
     widgets-manager.php              # widget map + register
     assets-manager.php / cache-manager.php / widgets-cache.php / assets-cache.php
     admin-dashboard.php              # Dashboard UI
     ajax-handler.php / query-manager.php / icons-manager.php
     elementor-compatibility.php      # Elementor control UX patches (e.g. overlay Blend Mode + Global Color)
+    google-fonts.php                 # Google_Fonts: adds Google families missing from Elementor's font list
     library-manager.php / library-source.php / prestyles-manager.php
     search-handler.php / select2-handler.php / credentials-manager.php
     walker-nav-menu.php
@@ -142,6 +144,8 @@ There is no project Autoloader for `VertexMediaLLC\…`. Classes are `include_on
 Theme Builder and Mega Menu always boot from `include_files()` (not gated by the widgets dashboard toggle alone).
 
 `Elementor_Compatibility` (`classes/elementor-compatibility.php`) also boots from `include_files()`. In **Elementor edit mode only**, it patches Container/Section Background Overlay control visibility so Blend Mode and CSS Filters show when Style → Background has an image **and** Background Overlay has a color that is either manual (`background_overlay_color`) or Global (`__globals__[background_overlay_color]`). Elementor core only checks the manual color (see Elementor #31200). The patch must not run on the frontend: its plural `conditions` make `Elementor\Conditions::check()` read missing `__globals__` / color keys without isset and spam PHP warnings.
+
+`Google_Fonts` (`classes/google-fonts.php`) also boots from `include_files()`. It only hooks `elementor/fonts/additional_fonts`; the family list in `includes/data/google-fonts.php` is loaded inside the callback (Elementor runs it once per request). Families are typed `Elementor\Fonts::GOOGLE`, so Elementor handles editor preview, CDN / local Google Fonts and `font-display`. Rules: add nothing when Elementor's Google Fonts setting is off; merge with `+` so existing keys (Elementor Pro Custom Fonts, other add-ons) are never overridden; same family names as Elementor's native list collapse into one key (no duplicates). The list is the Google Fonts catalog minus Elementor's native list — when regenerating, drop names Elementor has since added and keep exact Google family names. Filter `zyreladdons_google_fonts` (return `[]` to disable).
 
 ## Widgets
 
