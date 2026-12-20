@@ -51,8 +51,15 @@ class PreStyles_Manager {
 			}
 		}
 
-		// Got the widget prestyle
-		wp_send_json_success( $styles, 200 );
+		// Got the widget prestyle. `saved` tells the editor whether the widget already exists in saved data.
+		wp_send_json(
+			[
+				'success' => true,
+				'data'    => $styles,
+				'saved'   => ! empty( $elementor_data ),
+			],
+			200
+		);
 	}
 
 	protected static function get_prestyles( $widget_name ) {
@@ -71,7 +78,7 @@ class PreStyles_Manager {
 	public static function get_elementor_data( $post_id, $widget_id ) {
 		$document = zyreladdons_elementor()->documents->get( $post_id );
 
-		if ( ! $document->is_built_with_elementor() ) {
+		if ( ! $document || ! $document->is_built_with_elementor() ) {
 			return [];
 		}
 

@@ -455,6 +455,14 @@ class Assets_Manager {
 			true
 		);
 
+		wp_enqueue_script(
+			'zyreladdons-editor-requests',
+			ZYRELADDONS_ASSETS . 'admin/js/editor-requests' . self::$suffix . 'js',
+			array( 'jquery', 'underscore', 'media-models', 'elementor-editor' ),
+			ZYRELADDONS_VERSION,
+			true
+		);
+
 		Library_Manager::enqueue_scripts();
 
 		// Ensures that the dark stylesheet is enqueued at the end otherwise it may not work.

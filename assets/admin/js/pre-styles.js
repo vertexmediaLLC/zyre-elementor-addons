@@ -11,7 +11,8 @@
 			
             // Check if styles have already been fetched for this widget
             if (!window.zyrePreStylesInitialized[this.getWidgetID()]) {
-                this.fetchStyles(this.isDuplicated() ? false : true);
+				// The initial preset is only applied when the server reports the widget is not saved yet (newly added).
+                this.fetchStyles(this.isDuplicated() ? false : 'unsaved');
 
                 // Mark the styles as fetched for this widget
                 window.zyrePreStylesInitialized[this.getWidgetID()] = true;
@@ -107,7 +108,7 @@
                 return;
             }
 
-			var postId = elementor.config.initial_document.id;
+			var postId = this.container.document && this.container.document.id ? this.container.document.id : elementor.config.initial_document.id;
 
 			// Prepare the AJAX request data
 			var requestData = {
@@ -128,8 +129,8 @@
                     // Parse and set the styles
                     self.setStyles(response.data);
 
-					// Apply initial design if `applyInitial` is true
-                    if (applyInitial) {
+					// Apply initial design if `applyInitial` is true ('unsaved': only for widgets not in saved data)
+                    if (applyInitial === true || (applyInitial === 'unsaved' && !response.saved)) {
 						var selectedValue = self.ui.select.val() || 'one';
 						var styles = self.getStyles();
 						
@@ -230,12 +231,29 @@
                 }
             });
 
-            // Update the settings and trigger a preview refresh
-            this.getElementSettingsModel().setExternalChange(updates);
-
-            // Manually trigger a re-render of the widget
-            this.container.render();
+            this.commitUpdates(updates);
         },
+
+		commitUpdates: function (updates) {
+			var settings = this.getElementSettingsModel();
+			var changed = {};
+
+			_.each(updates, function (value, controlName) {
+				if (!_.isEqual(settings.get(controlName), value)) {
+					changed[controlName] = value;
+				}
+			});
+
+			if (_.isEmpty(changed)) {
+				return;
+			}
+
+			// Update the settings and trigger a preview refresh
+			settings.setExternalChange(changed);
+
+			// Manually trigger a re-render of the widget
+			this.container.render();
+		},
 
 		clearStyle: function (styleData) {
 
@@ -261,11 +279,7 @@
                 }
             });
 
-            // Update the settings and trigger a preview refresh
-            this.getElementSettingsModel().setExternalChange(updates);
-
-            // Manually trigger a re-render of the widget
-            this.container.render();
+            this.commitUpdates(updates);
         },
 
 		resetStyle: function (styleData) {
@@ -292,11 +306,7 @@
 				}
             });
 
-            // Update the settings and trigger a preview refresh
-            this.getElementSettingsModel().setExternalChange(updates);
-
-            // Manually trigger a re-render of the widget
-            this.container.render();
+            this.commitUpdates(updates);
         }
     });
 

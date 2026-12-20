@@ -1,3 +1,7 @@
+= 3.1.0 - 2026-12-20 =
+
+- Fixed widget's preset requests.
+
 = 3.0.0 - 2026-12-17 =
 
 - Added 334 missing Google Fonts to the Typography control.
