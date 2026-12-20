@@ -178,6 +178,20 @@ Theme Builder display defaults (when `zyreladdons_display_cond` is empty): heade
 - `Assets_Manager::enqueue_initial_css()` (`wp_head` priority 1, `#zyreladdons-initial-css`) hides uninitialized Nav/Mega Menu and Off Canvas panels before widget CSS/JS run (FOUC / load-flash guard). Off Canvas becomes visible only with `.zyre-offcanvas-content-visible`. Also constrains Off Canvas toggle/close SVG icons to `1em` and hides `.zyre-offcanvas-toggle-icon-close` until `.zyre-is-active` (Elementor SVGs have no width/height attrs).
 - Edit **source** CSS/JS (non-`.min`). Run `npm run build` (Gulp) to refresh `.min` files and `assets/css/widgets-editor.css` / `.min.css`. Do not hand-edit minified output.
 
+## Editor pre-styles and admin-ajax load
+
+Opening a widget panel must not flood admin-ajax (a burst of requests on weak hosts returns "Error establishing a database connection", which leaves widgets stuck faded with `elementor-loading`).
+
+- **Pre-styles** (`classes/prestyles-manager.php` + `assets/admin/js/pre-styles.js`, control `zyreladdons_style_select`). The first panel open of each widget per session calls `zyreladdons_widget_set_prestyle` once (needed for the style select, Sync and Clear). For a widget found in saved data, the response merges that widget's saved settings over its current preset key, and the top-level `saved` flag is `true`.
+  - The initial preset is applied **only when `saved` is false** (newly added / pasted, not yet saved) and the widget is not a duplicate (history action `duplicate`). Opening an existing widget never applies a preset or forces a render.
+  - The request sends the widget's own document id (`container.document.id`), so widgets in nested documents (e.g. a header edited in place) are found.
+  - `commitUpdates()` only sends controls whose value actually changed. No change means no `setExternalChange` and no `container.render()`. Repeater controls are never touched by apply / clear / reset.
+- **`assets/admin/js/editor-requests.js`** (handle `zyreladdons-editor-requests`, enqueued in `Assets_Manager::elementor_editor_enqueue()`, editor only, depends on `media-models` + `elementor-editor`):
+  - Wraps `wp.media.model.Attachment.prototype.sync( 'read' )`. Reads queued within 40 ms go out as one `query-attachments` request (`post__in`, `orderby: post__in`, chunks of 100). A single ID, a failed batch, or IDs missing from the response fall back to the original `get-attachment`. Each caller still gets `wp_prepare_attachment_for_js()` data, so Elementor's alt / image-optimization hints work.
+  - IDs already read in the session are served from the model's current attributes (0 requests on re-open). An ID drops from the cache when its model changes (modal edit, upload, library refresh), on update / delete sync, or when it is added to a media frame selection.
+  - `render_widget` safety net: on a 5xx or invalid JSON response (`parsererror`), the widget is re-rendered once after 1 s. A second failure removes `elementor-loading` and logs a console warning. Aborts (status 0) are ignored, and it never loops.
+- No new AJAX endpoint: batching uses core `query-attachments` (core `upload_files` check).
+
 ## Build
 
 ```bash
