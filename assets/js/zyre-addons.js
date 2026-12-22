@@ -1191,10 +1191,24 @@ function haObserveTarget(target, callback) {
       runFilter: function runFilter() {
         var self = this;
         initFilterNav(this.$element, function (filter) {
+          if (!self.elements.$container.length) {
+            var $shown = self.findElement('.zyre-image-grid-item').hide().filter(filter).show();
+
+            if (self.isFilterFxReady && $shown.closest('.zyre-image-grid-items--filter-fx').length) {
+              $shown.removeClass('zyre-filter-in');
+              // Force a reflow so the animation restarts on every filter click.
+              void self.$element[0].offsetWidth;
+              $shown.addClass('zyre-filter-in');
+            }
+            return;
+          }
+
           self.elements.$container.isotope({
             filter: filter,
           });
         });
+        // Set after the default filter that initFilterNav() applies on load, so only user clicks animate.
+        this.isFilterFxReady = true;
       },
       onElementChange: function onElementChange(changedProp) {
         if (

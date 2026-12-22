@@ -156,7 +156,7 @@ Theme Builder and Mega Menu always boot from `include_files()` (not gated by the
 | Class | `VertexMediaLLC\ZyreElementorAddons\Widget\{Name}` where `{key}` hyphens become underscores (`call-to-action` → `Call_To_Action`). Single-token keys use StudlyCase (`infobox` → `InfoBox`). PHP class matching is case-insensitive; keep existing spellings. |
 | Elementor name | `zyre-{key}` from `Widget\Base` |
 | Base | Extend `Widget\Base` (`base/widget-base.php`) |
-| Styles / scripts | Prefer map-driven `get_style_depends()` / `get_script_depends()` on Base (performance work in 2.1.7+). Overrides must **merge** base handles when needed (Menu, Mega Menu, carousels, News Ticker already do). |
+| Styles / scripts | Prefer map-driven `get_style_depends()` / `get_script_depends()` on Base (performance work in 2.1.7+). Overrides must **merge** base handles when needed (Menu, Mega Menu, carousels, News Ticker already do). Map `libs` are also enqueued per widget **type** by the on-demand cache (`Assets_Cache::enqueue_libraries()`), ignoring settings. A lib that depends on a control value must stay out of the map and be added in the widget's `get_script_depends()`, always in editor/preview (Image Grid adds Isotope + imagesLoaded only when `enable_masonry` is on, and `e-swiper` only when `enable_lightbox` is on). Never call `get_settings()` there on a type instance (`is_type_instance()`): it fatals in preview. |
 
 Adding a widget requires: map entry, widget PHP, CSS under `assets/css/widgets/…`, optional JS/libs, optional `assets/pre-styles/{key}/`, then `npm run build` so minified + `widgets-editor` bundles update.
 

@@ -691,10 +691,6 @@ class Widgets_Manager {
 					],
 				],
 				'js'        => [],
-				'libs'      => [
-					'css'   => [ 'e-swiper' ],
-					'js'    => [ 'zyreladdons-isotope', 'imagesloaded' ],
-				],
 			],
 			'logo-grid'  => [
 				'cat'       => 'general',
