@@ -36,6 +36,54 @@ class Image_Grid extends Base {
 		return $this->set_help_url();
 	}
 
+	/**
+	 * Isotope, imagesLoaded and e-swiper are not in the widgets map `libs`, because
+	 * the on-demand cache enqueues map libs per widget type, ignoring settings.
+	 *
+	 * @return string[]
+	 */
+	public function get_script_depends() {
+		$depends = parent::get_script_depends();
+
+		if ( $this->needs_setting_assets( 'enable_masonry' ) ) {
+			$depends[] = 'zyreladdons-isotope';
+			$depends[] = 'imagesloaded';
+		}
+
+		return $depends;
+	}
+
+	/**
+	 * e-swiper styles the Elementor lightbox slideshow (arrows, pagination).
+	 *
+	 * @return string[]
+	 */
+	public function get_style_depends() {
+		$depends = parent::get_style_depends();
+
+		if ( $this->needs_setting_assets( 'enable_lightbox' ) ) {
+			$depends[] = 'e-swiper';
+		}
+
+		return $depends;
+	}
+
+	/**
+	 * Editor and preview always load setting-based assets so switchers can be toggled live.
+	 *
+	 * @param string $setting Switcher control ID.
+	 * @return bool
+	 */
+	protected function needs_setting_assets( $setting ) {
+		// Type instances have no settings data; get_settings() would fatal on them.
+		return (
+			$this->is_type_instance() ||
+			\Elementor\Plugin::$instance->editor->is_edit_mode() ||
+			\Elementor\Plugin::$instance->preview->is_preview_mode() ||
+			'yes' === $this->get_settings( $setting )
+		);
+	}
+
 	protected function register_content_controls() {
 		$this->start_controls_section(
 			'section_content_general',
@@ -412,6 +460,20 @@ class Image_Grid extends Base {
 			]
 		);
 
+		$this->add_control(
+			'enable_masonry',
+			[
+				'label'        => esc_html__( 'Enable Masonry', 'zyre-elementor-addons' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'On', 'zyre-elementor-addons' ),
+				'label_off'    => esc_html__( 'Off', 'zyre-elementor-addons' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+				'separator'    => 'before',
+				'render_type'  => 'template',
+			]
+		);
+
 		$this->end_controls_section();
 	}
 
@@ -737,6 +799,7 @@ class Image_Grid extends Base {
 						],
 					],
 					'align'         => [],
+					'z_index'       => [],
 				],
 			]
 		);
@@ -1183,10 +1246,19 @@ class Image_Grid extends Base {
 		$display_category = ( 'yes' === $settings['category_display'] );
 		$title_tag = ! empty( $settings['title_tag'] ) ? $settings['title_tag'] : 'h3';
 
-		$this->add_render_attribute( 'items_wrap', 'class', 'zyre-image-grid-items zyre-isotope' );
+		$is_masonry = ( 'yes' === ( $settings['enable_masonry'] ?? 'yes' ) );
+		$is_edit_mode = \Elementor\Plugin::$instance->editor->is_edit_mode();
 
-		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
-			$this->add_render_attribute( 'items_wrap', 'class', 'zyre-isotope-' . esc_attr( $this->get_id() ) );
+		$this->add_render_attribute( 'items_wrap', 'class', 'zyre-image-grid-items' );
+
+		if ( $is_masonry ) {
+			$this->add_render_attribute( 'items_wrap', 'class', 'zyre-isotope' );
+
+			if ( $is_edit_mode ) {
+				$this->add_render_attribute( 'items_wrap', 'class', 'zyre-isotope-' . esc_attr( $this->get_id() ) );
+			}
+		} elseif ( 'yes' === $show_filter_tabs ) {
+			$this->add_render_attribute( 'items_wrap', 'class', 'zyre-image-grid-items--filter-fx' );
 		}
 
 		$content_display = $settings['content_display'] ?? '';
@@ -1444,15 +1516,15 @@ class Image_Grid extends Base {
 				?>
 			</div>
 		</div>
-		
+
 		<?php
-		 /**
+		/**
 		 * Zyre Isotope adjustment.
 		 *
 		 * This code may look unnecessary,
 		 * but it resolves a critical issue.
 		 */
-		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) :
+		if ( $is_masonry && $is_edit_mode ) :
 			printf( '<script>jQuery(".zyre-isotope-%s").isotope();</script>', esc_html( $this->get_id() ) );
 		endif;
 	}

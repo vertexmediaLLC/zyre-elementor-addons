@@ -2369,6 +2369,31 @@ body.rtl .zyre-drop-cap-yes .zyre-dropcap::first-letter {
     width: calc(100% / var(--image-grid-column));
 }
 
+.zyre-addon-image-grid .zyre-image-grid-items:not(.zyre-isotope) {
+	display: flow-root;
+}
+
+.zyre-image-grid-items--filter-fx .zyre-image-grid-item.zyre-filter-in {
+	animation: zyre-image-grid-filter-in 0.4s ease backwards;
+}
+
+@keyframes zyre-image-grid-filter-in {
+	from {
+		opacity: 0;
+		transform: scale(0.92);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zyre-image-grid-items--filter-fx .zyre-image-grid-item.zyre-filter-in {
+		animation: none;
+	}
+}
+
 .zyre-image-grid-content-display--overlay .zyre-image-grid-item-inner {
 	--height: 356px;
 	height: calc(var(--height) * var(--item-span-height, 1));

@@ -1,3 +1,7 @@
+= 3.1.1 - 2026-12-22 =
+
+- Updated Image Grid widget.
+
 = 3.1.0 - 2026-12-20 =
 
 - Fixed widget's preset requests.
