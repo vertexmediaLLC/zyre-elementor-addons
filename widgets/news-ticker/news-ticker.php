@@ -121,12 +121,24 @@ class News_Ticker extends Base {
 				'type' => Controls_Manager::SELECT2,
 				'label_block' => true,
 				'multiple' => true,
+				'zyreladdons_sortable' => true,
+				'zyreladdons_sorted_marker' => 'choose_posts_sorted',
 				'placeholder' => esc_html__( 'Search Post', 'zyre-elementor-addons' ),
 				'options' => Query_Manager::get_query_post_list( 'post' ),
 				'condition' => [
 					'query_source' => 'post',
 					'query_selection' => 'manual',
 				],
+			]
+		);
+
+		// Set from the editor once the selection is edited. Widgets saved before
+		// sorting existed keep this empty and keep their previous order.
+		$this->add_control(
+			'choose_posts_sorted',
+			[
+				'type' => Controls_Manager::HIDDEN,
+				'default' => '',
 			]
 		);
 
@@ -137,12 +149,23 @@ class News_Ticker extends Base {
 				'type' => Controls_Manager::SELECT2,
 				'label_block' => true,
 				'multiple' => true,
+				'zyreladdons_sortable' => true,
+				'zyreladdons_sorted_marker' => 'choose_pages_sorted',
 				'placeholder' => esc_html__( 'Search Page', 'zyre-elementor-addons' ),
 				'options' => Query_Manager::get_query_post_list( 'page' ),
 				'condition' => [
 					'query_source' => 'page',
 					'query_selection' => 'manual',
 				],
+			]
+		);
+
+		// Same purpose as choose_posts_sorted, for the page order.
+		$this->add_control(
+			'choose_pages_sorted',
+			[
+				'type' => Controls_Manager::HIDDEN,
+				'default' => '',
 			]
 		);
 
@@ -385,6 +408,7 @@ class News_Ticker extends Base {
 				'selectors'   => [
 					'{{WRAPPER}} .zyre-news-ticker-item' => 'width: {{VALUE}} !important;',
 				],
+				'frontend_available' => true,
 			]
 		);
 
@@ -876,6 +900,18 @@ class News_Ticker extends Base {
 			$query_args['posts_per_page'] = (int) $settings['query_posts'];
 		}
 
+		if ( 'manual' === $settings['query_selection'] ) {
+			// Show the selected items only, and all of them. WP_Query ignores an
+			// empty post__in, so use 0 to match nothing when none is selected.
+			$query_args['post__in']       = ! empty( $post_ids ) ? $post_ids : [ 0 ];
+			$query_args['posts_per_page'] = -1;
+
+			$sorted_marker = 'page' === $settings['query_source'] ? 'choose_pages_sorted' : 'choose_posts_sorted';
+			if ( ! empty( $settings[ $sorted_marker ] ) ) {
+				$query_args['orderby'] = 'post__in';
+			}
+		}
+
 		$the_query = new \WP_Query( $query_args );
 
 		$this->add_render_attribute(
@@ -1021,7 +1057,14 @@ class News_Ticker extends Base {
 			return false;
 		}
 
-		$spv_values   = array();
+		// Auto width items do not depend on Slides Per View.
+		foreach ( $settings as $key => $value ) {
+			if ( 'auto' === $value && 0 === strpos( $key, 'item_width' ) ) {
+				return true;
+			}
+		}
+
+		$spv_values   = [];
 		$spv_desktop  = $this->get_slides_per_view_setting_value( $settings, 'slides_per_view', 1 );
 		$spv_values[] = $spv_desktop;
 

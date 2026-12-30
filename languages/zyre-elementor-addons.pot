@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Zyre Elementor Addons 3.1.0\n"
+"Project-Id-Version: Zyre Elementor Addons 3.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/zyre-elementor-addons\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T09:35:29+00:00\n"
+"POT-Creation-Date: 2026-12-30T09:22:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: zyre-elementor-addons\n"
@@ -89,7 +89,7 @@ msgstr ""
 #: widgets/featured-banner/featured-banner.php:1947
 #: widgets/image-grid/image-grid.php:342
 #: widgets/image-heading/image-heading.php:391
-#: widgets/news-ticker/news-ticker.php:381
+#: widgets/news-ticker/news-ticker.php:404
 #: widgets/page-title/page-title.php:54
 #: widgets/post-comments/post-comments.php:1055
 #: widgets/post-content/post-content.php:582
@@ -132,8 +132,8 @@ msgstr ""
 #: widgets/archive-title/archive-title.php:303
 #: widgets/business-hour/business-hour.php:736
 #: widgets/call-to-action/call-to-action.php:236
-#: widgets/cf7/cf7.php:226
-#: widgets/cf7/cf7.php:581
+#: widgets/cf7/cf7.php:238
+#: widgets/cf7/cf7.php:593
 #: widgets/divider/divider.php:50
 #: widgets/featured-banner/featured-banner.php:253
 #: widgets/flipbox/flipbox.php:399
@@ -149,7 +149,7 @@ msgstr ""
 #: widgets/menu/menu.php:305
 #: widgets/menu/menu.php:671
 #: widgets/menu/menu.php:1063
-#: widgets/news-ticker/news-ticker.php:274
+#: widgets/news-ticker/news-ticker.php:297
 #: widgets/page-title/page-title.php:53
 #: widgets/page-title/page-title.php:165
 #: widgets/post-content/post-content.php:583
@@ -284,18 +284,18 @@ msgstr ""
 #: widgets/advance-toggle/advance-toggle.php:410
 #: widgets/advance-toggle/advance-toggle.php:528
 #: widgets/alert/alert.php:311
-#: widgets/archive-posts/archive-posts.php:1020
-#: widgets/archive-posts/archive-posts.php:1096
-#: widgets/archive-posts/archive-posts.php:1225
-#: widgets/archive-posts/archive-posts.php:1334
-#: widgets/archive-posts/archive-posts.php:1453
+#: widgets/archive-posts/archive-posts.php:1022
+#: widgets/archive-posts/archive-posts.php:1098
+#: widgets/archive-posts/archive-posts.php:1227
+#: widgets/archive-posts/archive-posts.php:1336
+#: widgets/archive-posts/archive-posts.php:1455
 #: widgets/author-box/author-box.php:830
 #: widgets/call-to-action/call-to-action.php:885
 #: widgets/call-to-action/call-to-action.php:914
 #: widgets/call-to-action/call-to-action.php:1232
-#: widgets/cf7/cf7.php:282
-#: widgets/cf7/cf7.php:418
-#: widgets/cf7/cf7.php:625
+#: widgets/cf7/cf7.php:294
+#: widgets/cf7/cf7.php:430
+#: widgets/cf7/cf7.php:637
 #: widgets/dual-color-heading/dual-color-heading.php:263
 #: widgets/featured-banner/featured-banner.php:912
 #: widgets/featured-banner/featured-banner.php:940
@@ -307,9 +307,9 @@ msgstr ""
 #: widgets/iconbox/iconbox.php:812
 #: widgets/image-carousel/image-carousel.php:172
 #: widgets/image-grid/image-grid.php:599
-#: widgets/image-grid/image-grid.php:814
-#: widgets/image-grid/image-grid.php:1049
-#: widgets/image-grid/image-grid.php:1148
+#: widgets/image-grid/image-grid.php:816
+#: widgets/image-grid/image-grid.php:1051
+#: widgets/image-grid/image-grid.php:1150
 #: widgets/image-heading/image-heading.php:648
 #: widgets/infobox/infobox.php:418
 #: widgets/logo-carousel/logo-carousel.php:181
@@ -324,8 +324,8 @@ msgstr ""
 #: widgets/menu/menu.php:701
 #: widgets/menu/menu.php:1081
 #: widgets/menu/menu.php:1238
-#: widgets/news-ticker/news-ticker.php:657
-#: widgets/news-ticker/news-ticker.php:774
+#: widgets/news-ticker/news-ticker.php:681
+#: widgets/news-ticker/news-ticker.php:798
 #: widgets/off-canvas/off-canvas.php:727
 #: widgets/off-canvas/off-canvas.php:847
 #: widgets/off-canvas/off-canvas.php:996
@@ -340,9 +340,9 @@ msgstr ""
 #: widgets/post-content/post-content.php:295
 #: widgets/post-content/post-content.php:656
 #: widgets/post-excerpt/post-excerpt.php:310
-#: widgets/post-grid/post-grid.php:686
-#: widgets/post-grid/post-grid.php:1796
-#: widgets/post-grid/post-grid.php:2153
+#: widgets/post-grid/post-grid.php:710
+#: widgets/post-grid/post-grid.php:1821
+#: widgets/post-grid/post-grid.php:2178
 #: widgets/post-meta/post-meta.php:589
 #: widgets/post-navigation/post-navigation.php:257
 #: widgets/post-navigation/post-navigation.php:397
@@ -679,7 +679,7 @@ msgstr ""
 #: widgets/post-comments/post-comments.php:1648
 #: widgets/post-comments/post-comments.php:1811
 #: widgets/post-comments/post-comments.php:2036
-#: widgets/post-grid/post-grid.php:551
+#: widgets/post-grid/post-grid.php:574
 #: widgets/post-title/post-title.php:214
 #: widgets/social-share/social-share.php:815
 #: widgets/team-member/team-member.php:463
@@ -702,7 +702,7 @@ msgstr ""
 #: widgets/featured-banner/featured-banner.php:799
 #: widgets/featured-banner/featured-banner.php:1026
 #: widgets/lottie-animation/lottie-animation.php:264
-#: widgets/news-ticker/news-ticker.php:377
+#: widgets/news-ticker/news-ticker.php:400
 #: widgets/pdf-view/pdf-view.php:273
 #: widgets/post-comments/post-comments.php:2865
 #: widgets/post-meta/post-meta.php:725
@@ -802,7 +802,7 @@ msgstr ""
 #: widgets/advance-tab/advance-tab.php:1011
 #: widgets/animated-text/animated-text.php:182
 #: widgets/archive-description/archive-description.php:133
-#: widgets/archive-posts/archive-posts.php:837
+#: widgets/archive-posts/archive-posts.php:839
 #: widgets/archive-title/archive-title.php:100
 #: widgets/author-box/author-box.php:456
 #: widgets/author-box/author-box.php:764
@@ -818,7 +818,7 @@ msgstr ""
 #: widgets/mega-menu/mega-menu.php:1105
 #: widgets/menu/menu.php:209
 #: widgets/menu/menu.php:893
-#: widgets/news-ticker/news-ticker.php:459
+#: widgets/news-ticker/news-ticker.php:483
 #: widgets/page-title/page-title.php:119
 #: widgets/post-comments/post-comments.php:893
 #: widgets/post-comments/post-comments.php:943
@@ -826,7 +826,7 @@ msgstr ""
 #: widgets/post-comments/post-comments.php:1822
 #: widgets/post-comments/post-comments.php:2521
 #: widgets/post-excerpt/post-excerpt.php:92
-#: widgets/post-grid/post-grid.php:1128
+#: widgets/post-grid/post-grid.php:1153
 #: widgets/post-meta/post-meta.php:474
 #: widgets/post-thumbnail/post-thumbnail.php:126
 #: widgets/post-title/post-title.php:119
@@ -874,9 +874,9 @@ msgstr ""
 #: widgets/animated-text/animated-text.php:1330
 #: widgets/archive-description/archive-description.php:64
 #: widgets/archive-description/archive-description.php:137
-#: widgets/archive-posts/archive-posts.php:213
-#: widgets/archive-posts/archive-posts.php:841
-#: widgets/archive-posts/archive-posts.php:1171
+#: widgets/archive-posts/archive-posts.php:214
+#: widgets/archive-posts/archive-posts.php:843
+#: widgets/archive-posts/archive-posts.php:1173
 #: widgets/archive-title/archive-title.php:105
 #: widgets/author-box/author-box.php:162
 #: widgets/author-box/author-box.php:460
@@ -895,8 +895,8 @@ msgstr ""
 #: widgets/call-to-action/call-to-action.php:1180
 #: widgets/call-to-action/call-to-action.php:1669
 #: widgets/call-to-action/call-to-action.php:1897
-#: widgets/cf7/cf7.php:227
-#: widgets/cf7/cf7.php:582
+#: widgets/cf7/cf7.php:239
+#: widgets/cf7/cf7.php:594
 #: widgets/divider/divider.php:190
 #: widgets/divider/divider.php:351
 #: widgets/divider/divider.php:420
@@ -935,8 +935,8 @@ msgstr ""
 #: widgets/mega-menu/mega-menu.php:1109
 #: widgets/menu/menu.php:213
 #: widgets/menu/menu.php:897
-#: widgets/news-ticker/news-ticker.php:399
-#: widgets/news-ticker/news-ticker.php:462
+#: widgets/news-ticker/news-ticker.php:423
+#: widgets/news-ticker/news-ticker.php:486
 #: widgets/off-canvas/off-canvas.php:440
 #: widgets/off-canvas/off-canvas.php:480
 #: widgets/off-canvas/off-canvas.php:802
@@ -950,9 +950,9 @@ msgstr ""
 #: widgets/post-comments/post-comments.php:2525
 #: widgets/post-comments/post-comments.php:2897
 #: widgets/post-excerpt/post-excerpt.php:96
-#: widgets/post-grid/post-grid.php:513
-#: widgets/post-grid/post-grid.php:1132
-#: widgets/post-grid/post-grid.php:1923
+#: widgets/post-grid/post-grid.php:536
+#: widgets/post-grid/post-grid.php:1157
+#: widgets/post-grid/post-grid.php:1948
 #: widgets/post-meta/post-meta.php:478
 #: widgets/post-navigation/post-navigation.php:474
 #: widgets/post-navigation/post-navigation.php:501
@@ -1014,8 +1014,8 @@ msgstr ""
 #: widgets/animated-text/animated-text.php:190
 #: widgets/animated-text/animated-text.php:464
 #: widgets/archive-description/archive-description.php:141
-#: widgets/archive-posts/archive-posts.php:845
-#: widgets/archive-posts/archive-posts.php:1175
+#: widgets/archive-posts/archive-posts.php:847
+#: widgets/archive-posts/archive-posts.php:1177
 #: widgets/archive-title/archive-title.php:109
 #: widgets/author-box/author-box.php:209
 #: widgets/author-box/author-box.php:464
@@ -1064,8 +1064,8 @@ msgstr ""
 #: widgets/mega-menu/mega-menu.php:1113
 #: widgets/menu/menu.php:217
 #: widgets/menu/menu.php:901
-#: widgets/news-ticker/news-ticker.php:403
-#: widgets/news-ticker/news-ticker.php:466
+#: widgets/news-ticker/news-ticker.php:427
+#: widgets/news-ticker/news-ticker.php:490
 #: widgets/off-canvas/off-canvas.php:444
 #: widgets/off-canvas/off-canvas.php:806
 #: widgets/page-title/page-title.php:127
@@ -1079,8 +1079,8 @@ msgstr ""
 #: widgets/post-comments/post-comments.php:2529
 #: widgets/post-comments/post-comments.php:2901
 #: widgets/post-excerpt/post-excerpt.php:100
-#: widgets/post-grid/post-grid.php:1136
-#: widgets/post-grid/post-grid.php:1927
+#: widgets/post-grid/post-grid.php:1161
+#: widgets/post-grid/post-grid.php:1952
 #: widgets/post-meta/post-meta.php:482
 #: widgets/post-navigation/post-navigation.php:478
 #: widgets/post-navigation/post-navigation.php:505
@@ -1136,9 +1136,9 @@ msgstr ""
 #: widgets/animated-text/animated-text.php:1334
 #: widgets/archive-description/archive-description.php:63
 #: widgets/archive-description/archive-description.php:145
-#: widgets/archive-posts/archive-posts.php:217
-#: widgets/archive-posts/archive-posts.php:849
-#: widgets/archive-posts/archive-posts.php:1179
+#: widgets/archive-posts/archive-posts.php:218
+#: widgets/archive-posts/archive-posts.php:851
+#: widgets/archive-posts/archive-posts.php:1181
 #: widgets/archive-title/archive-title.php:113
 #: widgets/author-box/author-box.php:166
 #: widgets/author-box/author-box.php:468
@@ -1157,8 +1157,8 @@ msgstr ""
 #: widgets/call-to-action/call-to-action.php:1188
 #: widgets/call-to-action/call-to-action.php:1677
 #: widgets/call-to-action/call-to-action.php:1905
-#: widgets/cf7/cf7.php:228
-#: widgets/cf7/cf7.php:583
+#: widgets/cf7/cf7.php:240
+#: widgets/cf7/cf7.php:595
 #: widgets/divider/divider.php:198
 #: widgets/divider/divider.php:359
 #: widgets/divider/divider.php:428
@@ -1197,8 +1197,8 @@ msgstr ""
 #: widgets/mega-menu/mega-menu.php:1117
 #: widgets/menu/menu.php:221
 #: widgets/menu/menu.php:905
-#: widgets/news-ticker/news-ticker.php:407
-#: widgets/news-ticker/news-ticker.php:470
+#: widgets/news-ticker/news-ticker.php:431
+#: widgets/news-ticker/news-ticker.php:494
 #: widgets/off-canvas/off-canvas.php:448
 #: widgets/off-canvas/off-canvas.php:484
 #: widgets/off-canvas/off-canvas.php:810
@@ -1211,9 +1211,9 @@ msgstr ""
 #: widgets/post-comments/post-comments.php:2533
 #: widgets/post-comments/post-comments.php:2905
 #: widgets/post-excerpt/post-excerpt.php:104
-#: widgets/post-grid/post-grid.php:521
-#: widgets/post-grid/post-grid.php:1140
-#: widgets/post-grid/post-grid.php:1931
+#: widgets/post-grid/post-grid.php:544
+#: widgets/post-grid/post-grid.php:1165
+#: widgets/post-grid/post-grid.php:1956
 #: widgets/post-meta/post-meta.php:486
 #: widgets/post-navigation/post-navigation.php:482
 #: widgets/post-navigation/post-navigation.php:509
@@ -1276,14 +1276,14 @@ msgstr ""
 #: widgets/advance-tab/advance-tab.php:426
 #: widgets/advance-tab/advance-tab.php:555
 #: widgets/advance-tab/advance-tab.php:577
-#: widgets/archive-posts/archive-posts.php:240
+#: widgets/archive-posts/archive-posts.php:241
 #: widgets/business-hour/business-hour.php:673
 #: widgets/business-hour/business-hour.php:723
 #: widgets/business-hour/business-hour.php:863
 #: widgets/business-hour/business-hour.php:908
 #: widgets/business-hour/business-hour.php:988
 #: widgets/infobox/infobox.php:400
-#: widgets/news-ticker/news-ticker.php:755
+#: widgets/news-ticker/news-ticker.php:779
 #: widgets/off-canvas/off-canvas.php:826
 #: widgets/off-canvas/off-canvas.php:975
 #: widgets/pdf-view/pdf-view.php:450
@@ -1299,7 +1299,7 @@ msgstr ""
 #: widgets/post-comments/post-comments.php:2706
 #: widgets/post-content/post-content.php:566
 #: widgets/post-content/post-content.php:630
-#: widgets/post-grid/post-grid.php:1850
+#: widgets/post-grid/post-grid.php:1875
 #: widgets/post-meta/post-meta.php:531
 #: widgets/search-box/search-box.php:203
 #: widgets/search-box/search-box.php:582
@@ -1354,7 +1354,7 @@ msgstr ""
 #: traits/list-item-advanced-trait.php:2987
 #: widgets/advance-tab/advance-tab.php:174
 #: widgets/animated-text/animated-text.php:1360
-#: widgets/archive-posts/archive-posts.php:209
+#: widgets/archive-posts/archive-posts.php:210
 #: widgets/author-box/author-box.php:86
 #: widgets/author-box/author-box.php:170
 #: widgets/author-box/author-box.php:205
@@ -1377,7 +1377,7 @@ msgstr ""
 #: widgets/off-canvas/off-canvas.php:488
 #: widgets/post-comments/post-comments.php:354
 #: widgets/post-comments/post-comments.php:2551
-#: widgets/post-grid/post-grid.php:517
+#: widgets/post-grid/post-grid.php:540
 #: widgets/team-member/team-member.php:553
 #: widgets/team-member/team-member.php:615
 #: widgets/testimonial/testimonial.php:538
@@ -1416,7 +1416,7 @@ msgstr ""
 #: widgets/pdf-view/pdf-view.php:118
 #: widgets/post-comments/post-comments.php:355
 #: widgets/post-comments/post-comments.php:2559
-#: widgets/post-grid/post-grid.php:525
+#: widgets/post-grid/post-grid.php:548
 #: widgets/team-member/team-member.php:561
 #: widgets/team-member/team-member.php:623
 #: widgets/testimonial/testimonial.php:546
@@ -1461,7 +1461,7 @@ msgstr ""
 #: widgets/logo-carousel/logo-carousel.php:154
 #: widgets/off-canvas/off-canvas.php:194
 #: widgets/post-comments/post-comments.php:1052
-#: widgets/post-grid/post-grid.php:509
+#: widgets/post-grid/post-grid.php:532
 #: widgets/team-member/team-member.php:93
 #: widgets/team-member/team-member.php:319
 #: widgets/testimonial/testimonial.php:86
@@ -1488,42 +1488,42 @@ msgstr ""
 #: base/widget-base.php:1397
 #: widgets/image-carousel/image-carousel.php:108
 #: widgets/logo-carousel/logo-carousel.php:117
-#: widgets/news-ticker/news-ticker.php:342
+#: widgets/news-ticker/news-ticker.php:365
 msgid "Transition Effect"
 msgstr ""
 
 #: base/widget-base.php:1401
 #: widgets/image-carousel/image-carousel.php:112
 #: widgets/logo-carousel/logo-carousel.php:121
-#: widgets/news-ticker/news-ticker.php:346
+#: widgets/news-ticker/news-ticker.php:369
 msgid "ease"
 msgstr ""
 
 #: base/widget-base.php:1402
 #: widgets/image-carousel/image-carousel.php:113
 #: widgets/logo-carousel/logo-carousel.php:122
-#: widgets/news-ticker/news-ticker.php:347
+#: widgets/news-ticker/news-ticker.php:370
 msgid "linear"
 msgstr ""
 
 #: base/widget-base.php:1403
 #: widgets/image-carousel/image-carousel.php:114
 #: widgets/logo-carousel/logo-carousel.php:123
-#: widgets/news-ticker/news-ticker.php:348
+#: widgets/news-ticker/news-ticker.php:371
 msgid "ease-in"
 msgstr ""
 
 #: base/widget-base.php:1404
 #: widgets/image-carousel/image-carousel.php:115
 #: widgets/logo-carousel/logo-carousel.php:124
-#: widgets/news-ticker/news-ticker.php:349
+#: widgets/news-ticker/news-ticker.php:372
 msgid "ease-out"
 msgstr ""
 
 #: base/widget-base.php:1405
 #: widgets/image-carousel/image-carousel.php:116
 #: widgets/logo-carousel/logo-carousel.php:125
-#: widgets/news-ticker/news-ticker.php:350
+#: widgets/news-ticker/news-ticker.php:373
 msgid "ease-in-out"
 msgstr ""
 
@@ -1621,7 +1621,7 @@ msgstr ""
 #: widgets/featured-banner/featured-banner.php:2049
 #: widgets/heading/heading.php:694
 #: widgets/image-heading/image-heading.php:284
-#: widgets/post-grid/post-grid.php:1585
+#: widgets/post-grid/post-grid.php:1610
 #: widgets/search-box/search-box.php:102
 #: widgets/testimonial/testimonial.php:1048
 msgid "Block"
@@ -1649,7 +1649,7 @@ msgstr ""
 #: widgets/featured-banner/featured-banner.php:2051
 #: widgets/image-heading/image-heading.php:282
 #: widgets/off-canvas/off-canvas.php:198
-#: widgets/post-grid/post-grid.php:1589
+#: widgets/post-grid/post-grid.php:1614
 #: widgets/search-box/search-box.php:98
 #: widgets/testimonial/testimonial.php:1050
 msgid "Inline"
@@ -1687,7 +1687,7 @@ msgstr ""
 #: widgets/divider/divider.php:73
 #: widgets/divider/divider.php:162
 #: widgets/fun-fact/fun-fact.php:694
-#: widgets/news-ticker/news-ticker.php:527
+#: widgets/news-ticker/news-ticker.php:551
 #: widgets/post-meta/post-meta.php:635
 #: widgets/post-meta/post-meta.php:643
 #: widgets/post-navigation/post-navigation.php:529
@@ -1696,13 +1696,13 @@ msgstr ""
 
 #: base/widget-base.php:1596
 #: traits/list-item-advanced-trait.php:543
-#: widgets/archive-posts/archive-posts.php:355
-#: widgets/archive-posts/archive-posts.php:403
-#: widgets/archive-posts/archive-posts.php:450
-#: widgets/archive-posts/archive-posts.php:497
-#: widgets/archive-posts/archive-posts.php:543
-#: widgets/archive-posts/archive-posts.php:589
-#: widgets/archive-posts/archive-posts.php:635
+#: widgets/archive-posts/archive-posts.php:357
+#: widgets/archive-posts/archive-posts.php:405
+#: widgets/archive-posts/archive-posts.php:452
+#: widgets/archive-posts/archive-posts.php:499
+#: widgets/archive-posts/archive-posts.php:545
+#: widgets/archive-posts/archive-posts.php:591
+#: widgets/archive-posts/archive-posts.php:637
 #: widgets/drop-cap/drop-cap.php:55
 #: widgets/flipbox/flipbox.php:236
 #: widgets/fun-fact/fun-fact.php:262
@@ -1722,13 +1722,13 @@ msgstr ""
 
 #: base/widget-base.php:1597
 #: traits/list-item-advanced-trait.php:542
-#: widgets/archive-posts/archive-posts.php:356
-#: widgets/archive-posts/archive-posts.php:404
-#: widgets/archive-posts/archive-posts.php:451
-#: widgets/archive-posts/archive-posts.php:498
-#: widgets/archive-posts/archive-posts.php:544
-#: widgets/archive-posts/archive-posts.php:590
-#: widgets/archive-posts/archive-posts.php:636
+#: widgets/archive-posts/archive-posts.php:358
+#: widgets/archive-posts/archive-posts.php:406
+#: widgets/archive-posts/archive-posts.php:453
+#: widgets/archive-posts/archive-posts.php:500
+#: widgets/archive-posts/archive-posts.php:546
+#: widgets/archive-posts/archive-posts.php:592
+#: widgets/archive-posts/archive-posts.php:638
 #: widgets/drop-cap/drop-cap.php:56
 #: widgets/flipbox/flipbox.php:237
 #: widgets/fun-fact/fun-fact.php:263
@@ -2134,7 +2134,7 @@ msgstr ""
 #: classes/widgets-manager.php:268
 #: widgets/button/button.php:21
 #: widgets/call-to-action/call-to-action.php:462
-#: widgets/cf7/cf7.php:609
+#: widgets/cf7/cf7.php:621
 #: widgets/featured-banner/featured-banner.php:479
 #: widgets/iconbox/iconbox.php:859
 #: widgets/image-grid/image-grid.php:292
@@ -2565,9 +2565,9 @@ msgid "Advance-2"
 msgstr ""
 
 #: classes/widgets-manager.php:1280
-#: widgets/archive-posts/archive-posts.php:282
-#: widgets/archive-posts/archive-posts.php:1070
-#: widgets/news-ticker/news-ticker.php:636
+#: widgets/archive-posts/archive-posts.php:284
+#: widgets/archive-posts/archive-posts.php:1072
+#: widgets/news-ticker/news-ticker.php:660
 #: widgets/post-title/post-title.php:13
 msgid "Post Title"
 msgstr ""
@@ -2578,8 +2578,8 @@ msgid "Page Title"
 msgstr ""
 
 #: classes/widgets-manager.php:1316
-#: widgets/archive-posts/archive-posts.php:718
-#: widgets/archive-posts/archive-posts.php:1277
+#: widgets/archive-posts/archive-posts.php:720
+#: widgets/archive-posts/archive-posts.php:1279
 #: widgets/post-excerpt/post-excerpt.php:13
 msgid "Post Excerpt"
 msgstr ""
@@ -2591,18 +2591,18 @@ msgid "Post Content"
 msgstr ""
 
 #: classes/widgets-manager.php:1348
-#: widgets/archive-posts/archive-posts.php:176
-#: widgets/archive-posts/archive-posts.php:945
+#: widgets/archive-posts/archive-posts.php:177
+#: widgets/archive-posts/archive-posts.php:947
 #: widgets/post-thumbnail/post-thumbnail.php:14
 #: widgets/post-thumbnail/post-thumbnail.php:40
 msgid "Post Thumbnail"
 msgstr ""
 
 #: classes/widgets-manager.php:1364
-#: widgets/archive-posts/archive-posts.php:262
-#: widgets/archive-posts/archive-posts.php:346
-#: widgets/archive-posts/archive-posts.php:1144
-#: widgets/news-ticker/news-ticker.php:705
+#: widgets/archive-posts/archive-posts.php:264
+#: widgets/archive-posts/archive-posts.php:348
+#: widgets/archive-posts/archive-posts.php:1146
+#: widgets/news-ticker/news-ticker.php:729
 #: widgets/post-meta/post-meta.php:14
 #: widgets/post-meta/post-meta.php:40
 msgid "Post Meta"
@@ -2765,8 +2765,8 @@ msgid "Add New Item"
 msgstr ""
 
 #: modules/mega-menu/cpt.php:34
-#: modules/theme-builder/module.php:450
-#: modules/theme-builder/module.php:547
+#: modules/theme-builder/module.php:562
+#: modules/theme-builder/module.php:659
 msgid "Add New"
 msgstr ""
 
@@ -2795,32 +2795,32 @@ msgid "Search Item"
 msgstr ""
 
 #: modules/mega-menu/cpt.php:41
-#: modules/theme-builder/module.php:457
+#: modules/theme-builder/module.php:569
 msgid "Not found"
 msgstr ""
 
 #: modules/mega-menu/cpt.php:42
-#: modules/theme-builder/module.php:458
+#: modules/theme-builder/module.php:570
 msgid "Not found in Trash"
 msgstr ""
 
 #: modules/mega-menu/cpt.php:43
-#: modules/theme-builder/module.php:459
+#: modules/theme-builder/module.php:571
 msgid "Featured Image"
 msgstr ""
 
 #: modules/mega-menu/cpt.php:44
-#: modules/theme-builder/module.php:460
+#: modules/theme-builder/module.php:572
 msgid "Set featured image"
 msgstr ""
 
 #: modules/mega-menu/cpt.php:45
-#: modules/theme-builder/module.php:461
+#: modules/theme-builder/module.php:573
 msgid "Remove featured image"
 msgstr ""
 
 #: modules/mega-menu/cpt.php:46
-#: modules/theme-builder/module.php:462
+#: modules/theme-builder/module.php:574
 msgid "Use as featured image"
 msgstr ""
 
@@ -3065,122 +3065,122 @@ msgstr ""
 msgid "Remove this item"
 msgstr ""
 
-#: modules/theme-builder/module.php:319
-#: modules/theme-builder/module.php:320
-#: modules/theme-builder/module.php:471
-#: modules/theme-builder/module.php:544
+#: modules/theme-builder/module.php:431
+#: modules/theme-builder/module.php:432
+#: modules/theme-builder/module.php:583
+#: modules/theme-builder/module.php:656
 msgid "Theme Builder"
 msgstr ""
 
-#: modules/theme-builder/module.php:441
+#: modules/theme-builder/module.php:553
 msgctxt "Post Type General Name"
 msgid "Theme Builder"
 msgstr ""
 
-#: modules/theme-builder/module.php:442
+#: modules/theme-builder/module.php:554
 msgctxt "Post Type Singular Name"
 msgid "Theme Builder"
 msgstr ""
 
-#: modules/theme-builder/module.php:443
+#: modules/theme-builder/module.php:555
 msgctxt "Admin Menu text"
 msgid "Theme Builder"
 msgstr ""
 
-#: modules/theme-builder/module.php:444
+#: modules/theme-builder/module.php:556
 msgctxt "Add New on Toolbar"
 msgid "Theme Builder"
 msgstr ""
 
-#: modules/theme-builder/module.php:445
+#: modules/theme-builder/module.php:557
 msgid "Theme Builder Archives"
 msgstr ""
 
-#: modules/theme-builder/module.php:446
+#: modules/theme-builder/module.php:558
 msgid "Theme Builder Attributes"
 msgstr ""
 
-#: modules/theme-builder/module.php:447
+#: modules/theme-builder/module.php:559
 msgid "Parent Theme Builder:"
 msgstr ""
 
-#: modules/theme-builder/module.php:448
+#: modules/theme-builder/module.php:560
 msgid "All Theme Builder"
 msgstr ""
 
-#: modules/theme-builder/module.php:449
+#: modules/theme-builder/module.php:561
 msgid "Add New Theme Builder"
 msgstr ""
 
-#: modules/theme-builder/module.php:451
+#: modules/theme-builder/module.php:563
 msgid "New Theme Builder"
 msgstr ""
 
-#: modules/theme-builder/module.php:452
+#: modules/theme-builder/module.php:564
 msgid "Edit Theme Builder"
 msgstr ""
 
-#: modules/theme-builder/module.php:453
+#: modules/theme-builder/module.php:565
 msgid "Update Theme Builder"
 msgstr ""
 
-#: modules/theme-builder/module.php:454
-#: modules/theme-builder/module.php:455
+#: modules/theme-builder/module.php:566
+#: modules/theme-builder/module.php:567
 msgid "View Theme Builder"
 msgstr ""
 
-#: modules/theme-builder/module.php:456
+#: modules/theme-builder/module.php:568
 msgid "Search Theme Builder"
 msgstr ""
 
-#: modules/theme-builder/module.php:463
+#: modules/theme-builder/module.php:575
 msgid "Insert into Theme Builder"
 msgstr ""
 
-#: modules/theme-builder/module.php:464
+#: modules/theme-builder/module.php:576
 msgid "Uploaded to this Theme Builder"
 msgstr ""
 
-#: modules/theme-builder/module.php:465
+#: modules/theme-builder/module.php:577
 msgid "Theme Builder list"
 msgstr ""
 
-#: modules/theme-builder/module.php:466
+#: modules/theme-builder/module.php:578
 msgid "Theme Builder list navigation"
 msgstr ""
 
-#: modules/theme-builder/module.php:467
+#: modules/theme-builder/module.php:579
 msgid "Filter Theme Builder list"
 msgstr ""
 
-#: modules/theme-builder/module.php:472
+#: modules/theme-builder/module.php:584
 msgid "Build your website header, footer, single page/post template and more."
 msgstr ""
 
-#: modules/theme-builder/module.php:556
+#: modules/theme-builder/module.php:668
 #: widgets/business-hour/business-hour.php:458
 msgid "Header"
 msgstr ""
 
-#: modules/theme-builder/module.php:557
+#: modules/theme-builder/module.php:669
 msgid "Footer"
 msgstr ""
 
-#: modules/theme-builder/module.php:558
+#: modules/theme-builder/module.php:670
 #: widgets/animated-text/animated-text.php:68
 msgid "Single"
 msgstr ""
 
-#: modules/theme-builder/module.php:559
+#: modules/theme-builder/module.php:671
 msgid "Archive"
 msgstr ""
 
-#: modules/theme-builder/module.php:576
+#: modules/theme-builder/module.php:688
 #: widgets/image-grid/image-grid.php:365
 msgid "All"
 msgstr ""
 
-#: modules/theme-builder/module.php:626
+#: modules/theme-builder/module.php:738
 #: traits/list-item-advanced-trait.php:100
 #: widgets/advance-tab/advance-tab.php:71
 #: widgets/alert/alert.php:44
@@ -3188,11 +3188,11 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
-#: modules/theme-builder/module.php:627
+#: modules/theme-builder/module.php:739
 msgid "Conditions"
 msgstr ""
 
-#: modules/theme-builder/module.php:645
+#: modules/theme-builder/module.php:757
 #: templates/admin/dashboard-home.php:508
 #: widgets/advance-accordion/advance-accordion.php:355
 #: widgets/advance-accordion/advance-accordion.php:502
@@ -3204,7 +3204,7 @@ msgstr ""
 #: widgets/advance-toggle/advance-toggle.php:355
 #: widgets/advance-toggle/advance-toggle.php:453
 #: widgets/advance-toggle/advance-toggle.php:571
-#: widgets/cf7/cf7.php:302
+#: widgets/cf7/cf7.php:314
 #: widgets/image-grid/image-grid.php:645
 #: widgets/mega-menu/mega-menu.php:534
 #: widgets/mega-menu/mega-menu.php:1023
@@ -3223,52 +3223,52 @@ msgid "Active"
 msgstr ""
 
 #. translators: 1: included conditions, 2: excluded conditions
-#: modules/theme-builder/module.php:682
+#: modules/theme-builder/module.php:794
 #, php-format
 msgid "<b>Include : </b> %1$s<br/><b>Exclude : </b> %2$s"
 msgstr ""
 
-#: modules/theme-builder/module.php:692
+#: modules/theme-builder/module.php:804
 msgid "Not Applicable"
 msgstr ""
 
-#: modules/theme-builder/module.php:760
+#: modules/theme-builder/module.php:872
 #: zyre-elementor-addons.php:123
 #: zyre-elementor-addons.php:136
 #: zyre-elementor-addons.php:158
 msgid "Elementor"
 msgstr ""
 
-#: modules/theme-builder/module.php:806
+#: modules/theme-builder/module.php:918
 msgid "Header Settings"
 msgstr ""
 
-#: modules/theme-builder/module.php:810
+#: modules/theme-builder/module.php:922
 msgid "Footer Settings"
 msgstr ""
 
-#: modules/theme-builder/module.php:814
+#: modules/theme-builder/module.php:926
 #: widgets/animated-text/animated-text.php:490
 msgid "Single Settings"
 msgstr ""
 
-#: modules/theme-builder/module.php:818
+#: modules/theme-builder/module.php:930
 msgid "Archive Settings"
 msgstr ""
 
-#: modules/theme-builder/module.php:822
+#: modules/theme-builder/module.php:934
 msgid "Loop Template"
 msgstr ""
 
-#: modules/theme-builder/module.php:850
+#: modules/theme-builder/module.php:962
 msgid "Invalid post type."
 msgstr ""
 
-#: modules/theme-builder/module.php:854
+#: modules/theme-builder/module.php:966
 msgid "Permission denied."
 msgstr ""
 
-#: modules/theme-builder/module.php:1027
+#: modules/theme-builder/module.php:1139
 msgid "Zyre Theme Builder"
 msgstr ""
 
@@ -3346,7 +3346,7 @@ msgstr ""
 #: widgets/advance-tab/advance-tab.php:35
 #: widgets/animated-text/animated-text.php:54
 #: widgets/archive-posts/archive-posts.php:61
-#: widgets/archive-posts/archive-posts.php:889
+#: widgets/archive-posts/archive-posts.php:891
 #: widgets/cf7/cf7.php:157
 #: widgets/countdown/countdown.php:170
 #: widgets/dual-button/dual-button.php:256
@@ -3363,7 +3363,7 @@ msgstr ""
 #: widgets/off-canvas/off-canvas.php:558
 #: widgets/post-content/post-content.php:102
 #: widgets/post-grid/post-grid.php:49
-#: widgets/post-grid/post-grid.php:1186
+#: widgets/post-grid/post-grid.php:1211
 #: widgets/post-meta/post-meta.php:516
 #: widgets/post-navigation/post-navigation.php:170
 #: widgets/search-box/search-box.php:37
@@ -3719,7 +3719,7 @@ msgstr ""
 #: traits/button-trait.php:114
 #: widgets/pdf-view/pdf-view.php:672
 #: widgets/post-excerpt/post-excerpt.php:178
-#: widgets/post-grid/post-grid.php:1894
+#: widgets/post-grid/post-grid.php:1919
 #: widgets/site-tagline/site-tagline.php:143
 #: widgets/site-title/site-title.php:145
 msgid "Icon Spacing"
@@ -3829,16 +3829,16 @@ msgstr ""
 #: widgets/advance-toggle/advance-toggle.php:431
 #: widgets/advance-toggle/advance-toggle.php:549
 #: widgets/alert/alert.php:333
-#: widgets/archive-posts/archive-posts.php:1040
-#: widgets/archive-posts/archive-posts.php:1116
-#: widgets/archive-posts/archive-posts.php:1247
-#: widgets/archive-posts/archive-posts.php:1355
-#: widgets/archive-posts/archive-posts.php:1474
+#: widgets/archive-posts/archive-posts.php:1042
+#: widgets/archive-posts/archive-posts.php:1118
+#: widgets/archive-posts/archive-posts.php:1249
+#: widgets/archive-posts/archive-posts.php:1357
+#: widgets/archive-posts/archive-posts.php:1476
 #: widgets/author-box/author-box.php:850
 #: widgets/call-to-action/call-to-action.php:939
 #: widgets/call-to-action/call-to-action.php:1370
-#: widgets/cf7/cf7.php:439
-#: widgets/cf7/cf7.php:649
+#: widgets/cf7/cf7.php:451
+#: widgets/cf7/cf7.php:661
 #: widgets/dual-color-heading/dual-color-heading.php:291
 #: widgets/featured-banner/featured-banner.php:965
 #: widgets/featured-banner/featured-banner.php:1381
@@ -3848,9 +3848,9 @@ msgstr ""
 #: widgets/iconbox/iconbox.php:833
 #: widgets/image-carousel/image-carousel.php:194
 #: widgets/image-grid/image-grid.php:621
-#: widgets/image-grid/image-grid.php:855
-#: widgets/image-grid/image-grid.php:1076
-#: widgets/image-grid/image-grid.php:1175
+#: widgets/image-grid/image-grid.php:857
+#: widgets/image-grid/image-grid.php:1078
+#: widgets/image-grid/image-grid.php:1177
 #: widgets/image-heading/image-heading.php:674
 #: widgets/infobox/infobox.php:446
 #: widgets/logo-carousel/logo-carousel.php:203
@@ -3864,8 +3864,8 @@ msgstr ""
 #: widgets/menu/menu.php:389
 #: widgets/menu/menu.php:755
 #: widgets/menu/menu.php:1123
-#: widgets/news-ticker/news-ticker.php:677
-#: widgets/news-ticker/news-ticker.php:795
+#: widgets/news-ticker/news-ticker.php:701
+#: widgets/news-ticker/news-ticker.php:819
 #: widgets/off-canvas/off-canvas.php:754
 #: widgets/off-canvas/off-canvas.php:881
 #: widgets/off-canvas/off-canvas.php:1030
@@ -3880,8 +3880,8 @@ msgstr ""
 #: widgets/post-content/post-content.php:316
 #: widgets/post-content/post-content.php:678
 #: widgets/post-excerpt/post-excerpt.php:338
-#: widgets/post-grid/post-grid.php:1817
-#: widgets/post-grid/post-grid.php:2174
+#: widgets/post-grid/post-grid.php:1842
+#: widgets/post-grid/post-grid.php:2199
 #: widgets/post-meta/post-meta.php:609
 #: widgets/post-navigation/post-navigation.php:277
 #: widgets/post-navigation/post-navigation.php:431
@@ -3972,8 +3972,8 @@ msgstr ""
 #: widgets/advance-toggle/advance-toggle.php:385
 #: widgets/alert/alert.php:74
 #: widgets/alert/alert.php:246
-#: widgets/archive-posts/archive-posts.php:261
-#: widgets/archive-posts/archive-posts.php:289
+#: widgets/archive-posts/archive-posts.php:263
+#: widgets/archive-posts/archive-posts.php:291
 #: widgets/archive-title/archive-title.php:537
 #: widgets/business-hour/business-hour.php:57
 #: widgets/call-to-action/call-to-action.php:388
@@ -3994,22 +3994,22 @@ msgstr ""
 #: widgets/iconbox/iconbox.php:721
 #: widgets/image-carousel/image-carousel.php:514
 #: widgets/image-grid/image-grid.php:116
-#: widgets/image-grid/image-grid.php:914
+#: widgets/image-grid/image-grid.php:916
 #: widgets/image-list/image-list.php:122
 #: widgets/infobox/infobox.php:263
 #: widgets/infobox/infobox.php:722
 #: widgets/list-group/list-group.php:107
-#: widgets/news-ticker/news-ticker.php:202
+#: widgets/news-ticker/news-ticker.php:225
 #: widgets/numeric-list/numeric-list.php:106
 #: widgets/off-canvas/off-canvas.php:137
 #: widgets/off-canvas/off-canvas.php:140
 #: widgets/off-canvas/off-canvas.php:664
 #: widgets/page-title/page-title.php:366
 #: widgets/pdf-view/pdf-view.php:575
-#: widgets/post-grid/post-grid.php:312
-#: widgets/post-grid/post-grid.php:413
-#: widgets/post-grid/post-grid.php:575
-#: widgets/post-grid/post-grid.php:1615
+#: widgets/post-grid/post-grid.php:335
+#: widgets/post-grid/post-grid.php:436
+#: widgets/post-grid/post-grid.php:599
+#: widgets/post-grid/post-grid.php:1640
 #: widgets/post-title/post-title.php:356
 #: widgets/site-title/site-title.php:289
 #: widgets/toggle/toggle.php:48
@@ -4036,7 +4036,7 @@ msgstr ""
 #: widgets/image-grid/image-grid.php:242
 #: widgets/image-heading/image-heading.php:79
 #: widgets/infobox/infobox.php:277
-#: widgets/post-grid/post-grid.php:728
+#: widgets/post-grid/post-grid.php:752
 msgid "Title HTML Tag"
 msgstr ""
 
@@ -4057,7 +4057,7 @@ msgstr ""
 #: widgets/iconbox/iconbox.php:136
 #: widgets/iconbox/iconbox.php:761
 #: widgets/image-grid/image-grid.php:137
-#: widgets/image-grid/image-grid.php:953
+#: widgets/image-grid/image-grid.php:955
 #: widgets/image-list/image-list.php:142
 #: widgets/infobox/infobox.php:316
 #: widgets/infobox/infobox.php:742
@@ -4163,7 +4163,7 @@ msgstr ""
 #: widgets/cf7/cf7.php:100
 #: widgets/fun-fact/fun-fact.php:414
 #: widgets/image-heading/image-heading.php:197
-#: widgets/news-ticker/news-ticker.php:218
+#: widgets/news-ticker/news-ticker.php:241
 #: widgets/off-canvas/off-canvas.php:369
 #: widgets/off-canvas/off-canvas.php:523
 #: widgets/off-canvas/off-canvas.php:535
@@ -4178,12 +4178,12 @@ msgstr ""
 #: widgets/post-comments/post-comments.php:2183
 #: widgets/post-comments/post-comments.php:2246
 #: widgets/post-comments/post-comments.php:2984
-#: widgets/post-grid/post-grid.php:202
-#: widgets/post-grid/post-grid.php:220
-#: widgets/post-grid/post-grid.php:644
-#: widgets/post-grid/post-grid.php:718
-#: widgets/post-grid/post-grid.php:769
-#: widgets/post-grid/post-grid.php:2049
+#: widgets/post-grid/post-grid.php:225
+#: widgets/post-grid/post-grid.php:243
+#: widgets/post-grid/post-grid.php:668
+#: widgets/post-grid/post-grid.php:742
+#: widgets/post-grid/post-grid.php:793
+#: widgets/post-grid/post-grid.php:2074
 #: widgets/skill-bar/skill-bar.php:96
 #: widgets/skill-bar/skill-bar.php:304
 #: widgets/skill-bar/skill-bar.php:486
@@ -4207,7 +4207,7 @@ msgstr ""
 #: widgets/cf7/cf7.php:101
 #: widgets/fun-fact/fun-fact.php:415
 #: widgets/image-heading/image-heading.php:198
-#: widgets/news-ticker/news-ticker.php:219
+#: widgets/news-ticker/news-ticker.php:242
 #: widgets/off-canvas/off-canvas.php:370
 #: widgets/off-canvas/off-canvas.php:524
 #: widgets/off-canvas/off-canvas.php:536
@@ -4220,14 +4220,14 @@ msgstr ""
 #: widgets/post-comments/post-comments.php:2184
 #: widgets/post-comments/post-comments.php:2247
 #: widgets/post-comments/post-comments.php:2985
-#: widgets/post-grid/post-grid.php:203
-#: widgets/post-grid/post-grid.php:221
-#: widgets/post-grid/post-grid.php:473
-#: widgets/post-grid/post-grid.php:497
-#: widgets/post-grid/post-grid.php:645
-#: widgets/post-grid/post-grid.php:719
-#: widgets/post-grid/post-grid.php:770
-#: widgets/post-grid/post-grid.php:2050
+#: widgets/post-grid/post-grid.php:226
+#: widgets/post-grid/post-grid.php:244
+#: widgets/post-grid/post-grid.php:496
+#: widgets/post-grid/post-grid.php:520
+#: widgets/post-grid/post-grid.php:669
+#: widgets/post-grid/post-grid.php:743
+#: widgets/post-grid/post-grid.php:794
+#: widgets/post-grid/post-grid.php:2075
 #: widgets/skill-bar/skill-bar.php:97
 #: widgets/skill-bar/skill-bar.php:305
 #: widgets/skill-bar/skill-bar.php:487
@@ -4373,7 +4373,7 @@ msgid "Dashed"
 msgstr ""
 
 #: traits/list-item-advanced-trait.php:629
-#: widgets/news-ticker/news-ticker.php:544
+#: widgets/news-ticker/news-ticker.php:568
 #: widgets/post-meta/post-meta.php:700
 #: widgets/post-navigation/post-navigation.php:569
 msgid "Weight"
@@ -4384,8 +4384,8 @@ msgstr ""
 #: widgets/call-to-action/call-to-action.php:1449
 #: widgets/featured-banner/featured-banner.php:1322
 #: widgets/featured-banner/featured-banner.php:1447
-#: widgets/image-grid/image-grid.php:827
-#: widgets/image-grid/image-grid.php:870
+#: widgets/image-grid/image-grid.php:829
+#: widgets/image-grid/image-grid.php:872
 #: widgets/post-comments/post-comments.php:2377
 msgid "Title Color"
 msgstr ""
@@ -4399,8 +4399,8 @@ msgstr ""
 #: widgets/call-to-action/call-to-action.php:1477
 #: widgets/featured-banner/featured-banner.php:1350
 #: widgets/featured-banner/featured-banner.php:1475
-#: widgets/image-grid/image-grid.php:835
-#: widgets/image-grid/image-grid.php:886
+#: widgets/image-grid/image-grid.php:837
+#: widgets/image-grid/image-grid.php:888
 #: widgets/mega-menu/mega-menu.php:454
 #: widgets/mega-menu/mega-menu.php:510
 #: widgets/mega-menu/mega-menu.php:566
@@ -4432,7 +4432,7 @@ msgid "Extra Text Color"
 msgstr ""
 
 #: traits/list-item-advanced-trait.php:887
-#: widgets/news-ticker/news-ticker.php:550
+#: widgets/news-ticker/news-ticker.php:574
 msgid "Divider Color"
 msgstr ""
 
@@ -4644,7 +4644,7 @@ msgstr ""
 #: traits/social-trait.php:294
 #: traits/social-trait.php:592
 #: traits/social-trait.php:649
-#: widgets/archive-posts/archive-posts.php:1209
+#: widgets/archive-posts/archive-posts.php:1211
 #: widgets/social-share/social-share.php:419
 #: widgets/social-share/social-share.php:485
 #: widgets/social-share/social-share.php:747
@@ -4672,7 +4672,7 @@ msgstr ""
 #: widgets/call-to-action/call-to-action.php:181
 #: widgets/featured-banner/featured-banner.php:183
 #: widgets/news-ticker/news-ticker.php:111
-#: widgets/news-ticker/news-ticker.php:382
+#: widgets/news-ticker/news-ticker.php:405
 #: widgets/off-canvas/off-canvas.php:601
 #: widgets/social-share/social-share.php:595
 msgid "Auto"
@@ -4753,20 +4753,20 @@ msgid "Arrows & Pagination"
 msgstr ""
 
 #: traits/swiper-trait.php:209
-#: widgets/news-ticker/news-ticker.php:273
+#: widgets/news-ticker/news-ticker.php:296
 #: widgets/post-navigation/post-navigation.php:333
 msgid "Arrows"
 msgstr ""
 
 #: traits/swiper-trait.php:210
 #: traits/swiper-trait.php:234
-#: widgets/archive-posts/archive-posts.php:795
-#: widgets/archive-posts/archive-posts.php:1404
+#: widgets/archive-posts/archive-posts.php:797
+#: widgets/archive-posts/archive-posts.php:1406
 #: widgets/image-carousel/image-carousel.php:274
 #: widgets/logo-carousel/logo-carousel.php:283
 #: widgets/post-comments/post-comments.php:368
-#: widgets/post-grid/post-grid.php:1086
-#: widgets/post-grid/post-grid.php:2104
+#: widgets/post-grid/post-grid.php:1111
+#: widgets/post-grid/post-grid.php:2129
 msgid "Pagination"
 msgstr ""
 
@@ -4802,13 +4802,13 @@ msgstr ""
 
 #: traits/swiper-trait.php:301
 #: widgets/animated-text/animated-text.php:262
-#: widgets/news-ticker/news-ticker.php:280
+#: widgets/news-ticker/news-ticker.php:303
 #: widgets/off-canvas/off-canvas.php:507
 msgid "Slide"
 msgstr ""
 
 #: traits/swiper-trait.php:302
-#: widgets/news-ticker/news-ticker.php:281
+#: widgets/news-ticker/news-ticker.php:304
 msgid "Fade"
 msgstr ""
 
@@ -4868,7 +4868,7 @@ msgid "Lazy Load"
 msgstr ""
 
 #: traits/swiper-trait.php:490
-#: widgets/news-ticker/news-ticker.php:887
+#: widgets/news-ticker/news-ticker.php:923
 msgid "Carousel"
 msgstr ""
 
@@ -5023,14 +5023,14 @@ msgstr ""
 
 #: widgets/advance-accordion/advance-accordion.php:292
 #: widgets/advance-toggle/advance-toggle.php:294
-#: widgets/archive-posts/archive-posts.php:996
-#: widgets/archive-posts/archive-posts.php:1293
+#: widgets/archive-posts/archive-posts.php:998
+#: widgets/archive-posts/archive-posts.php:1295
 #: widgets/image-grid/image-grid.php:514
-#: widgets/news-ticker/news-ticker.php:721
-#: widgets/post-grid/post-grid.php:1332
-#: widgets/post-grid/post-grid.php:1503
-#: widgets/post-grid/post-grid.php:1633
-#: widgets/post-grid/post-grid.php:1728
+#: widgets/news-ticker/news-ticker.php:745
+#: widgets/post-grid/post-grid.php:1357
+#: widgets/post-grid/post-grid.php:1528
+#: widgets/post-grid/post-grid.php:1658
+#: widgets/post-grid/post-grid.php:1753
 msgid "Margin Bottom"
 msgstr ""
 
@@ -5102,7 +5102,7 @@ msgstr ""
 
 #: widgets/advance-heading/advance-heading.php:89
 #: widgets/archive-description/archive-description.php:99
-#: widgets/archive-posts/archive-posts.php:304
+#: widgets/archive-posts/archive-posts.php:306
 #: widgets/archive-title/archive-title.php:68
 #: widgets/author-box/author-box.php:277
 #: widgets/dual-color-heading/dual-color-heading.php:77
@@ -5127,7 +5127,7 @@ msgstr ""
 
 #: widgets/advance-heading/advance-heading.php:93
 #: widgets/archive-description/archive-description.php:102
-#: widgets/archive-posts/archive-posts.php:308
+#: widgets/archive-posts/archive-posts.php:310
 #: widgets/archive-title/archive-title.php:72
 #: widgets/author-box/author-box.php:281
 #: widgets/dual-color-heading/dual-color-heading.php:81
@@ -5152,7 +5152,7 @@ msgstr ""
 
 #: widgets/advance-heading/advance-heading.php:97
 #: widgets/archive-description/archive-description.php:105
-#: widgets/archive-posts/archive-posts.php:312
+#: widgets/archive-posts/archive-posts.php:314
 #: widgets/archive-title/archive-title.php:76
 #: widgets/author-box/author-box.php:285
 #: widgets/dual-color-heading/dual-color-heading.php:85
@@ -5177,7 +5177,7 @@ msgstr ""
 
 #: widgets/advance-heading/advance-heading.php:101
 #: widgets/archive-description/archive-description.php:108
-#: widgets/archive-posts/archive-posts.php:316
+#: widgets/archive-posts/archive-posts.php:318
 #: widgets/archive-title/archive-title.php:80
 #: widgets/author-box/author-box.php:289
 #: widgets/dual-color-heading/dual-color-heading.php:89
@@ -5202,7 +5202,7 @@ msgstr ""
 
 #: widgets/advance-heading/advance-heading.php:105
 #: widgets/archive-description/archive-description.php:111
-#: widgets/archive-posts/archive-posts.php:320
+#: widgets/archive-posts/archive-posts.php:322
 #: widgets/archive-title/archive-title.php:84
 #: widgets/author-box/author-box.php:293
 #: widgets/dual-color-heading/dual-color-heading.php:93
@@ -5227,7 +5227,7 @@ msgstr ""
 
 #: widgets/advance-heading/advance-heading.php:109
 #: widgets/archive-description/archive-description.php:114
-#: widgets/archive-posts/archive-posts.php:324
+#: widgets/archive-posts/archive-posts.php:326
 #: widgets/archive-title/archive-title.php:88
 #: widgets/author-box/author-box.php:297
 #: widgets/dual-color-heading/dual-color-heading.php:97
@@ -5552,15 +5552,15 @@ msgstr ""
 #: widgets/alert/alert.php:128
 #: widgets/archive-description/archive-description.php:51
 #: widgets/archive-description/archive-description.php:86
-#: widgets/archive-posts/archive-posts.php:145
-#: widgets/archive-posts/archive-posts.php:185
-#: widgets/archive-posts/archive-posts.php:291
-#: widgets/archive-posts/archive-posts.php:389
-#: widgets/archive-posts/archive-posts.php:436
-#: widgets/archive-posts/archive-posts.php:483
-#: widgets/archive-posts/archive-posts.php:727
-#: widgets/archive-posts/archive-posts.php:765
-#: widgets/archive-posts/archive-posts.php:804
+#: widgets/archive-posts/archive-posts.php:146
+#: widgets/archive-posts/archive-posts.php:186
+#: widgets/archive-posts/archive-posts.php:293
+#: widgets/archive-posts/archive-posts.php:391
+#: widgets/archive-posts/archive-posts.php:438
+#: widgets/archive-posts/archive-posts.php:485
+#: widgets/archive-posts/archive-posts.php:729
+#: widgets/archive-posts/archive-posts.php:767
+#: widgets/archive-posts/archive-posts.php:806
 #: widgets/archive-title/archive-title.php:52
 #: widgets/archive-title/archive-title.php:165
 #: widgets/business-hour/business-hour.php:47
@@ -5568,8 +5568,8 @@ msgstr ""
 #: widgets/dual-button/dual-button.php:112
 #: widgets/featured-banner/featured-banner.php:620
 #: widgets/fun-fact/fun-fact.php:400
-#: widgets/news-ticker/news-ticker.php:233
-#: widgets/news-ticker/news-ticker.php:245
+#: widgets/news-ticker/news-ticker.php:256
+#: widgets/news-ticker/news-ticker.php:268
 #: widgets/post-comments/post-comments.php:112
 #: widgets/post-comments/post-comments.php:487
 #: widgets/post-comments/post-comments.php:513
@@ -5577,15 +5577,15 @@ msgstr ""
 #: widgets/post-comments/post-comments.php:552
 #: widgets/post-comments/post-comments.php:638
 #: widgets/post-excerpt/post-excerpt.php:124
-#: widgets/post-grid/post-grid.php:264
-#: widgets/post-grid/post-grid.php:626
-#: widgets/post-grid/post-grid.php:767
-#: widgets/post-grid/post-grid.php:811
-#: widgets/post-grid/post-grid.php:829
-#: widgets/post-grid/post-grid.php:847
-#: widgets/post-grid/post-grid.php:952
-#: widgets/post-grid/post-grid.php:968
-#: widgets/post-grid/post-grid.php:1095
+#: widgets/post-grid/post-grid.php:287
+#: widgets/post-grid/post-grid.php:650
+#: widgets/post-grid/post-grid.php:791
+#: widgets/post-grid/post-grid.php:835
+#: widgets/post-grid/post-grid.php:853
+#: widgets/post-grid/post-grid.php:871
+#: widgets/post-grid/post-grid.php:977
+#: widgets/post-grid/post-grid.php:993
+#: widgets/post-grid/post-grid.php:1120
 #: widgets/post-navigation/post-navigation.php:51
 #: widgets/post-navigation/post-navigation.php:87
 #: widgets/post-navigation/post-navigation.php:130
@@ -5601,15 +5601,15 @@ msgstr ""
 #: widgets/alert/alert.php:129
 #: widgets/archive-description/archive-description.php:52
 #: widgets/archive-description/archive-description.php:87
-#: widgets/archive-posts/archive-posts.php:146
-#: widgets/archive-posts/archive-posts.php:186
-#: widgets/archive-posts/archive-posts.php:292
-#: widgets/archive-posts/archive-posts.php:390
-#: widgets/archive-posts/archive-posts.php:437
-#: widgets/archive-posts/archive-posts.php:484
-#: widgets/archive-posts/archive-posts.php:728
-#: widgets/archive-posts/archive-posts.php:766
-#: widgets/archive-posts/archive-posts.php:805
+#: widgets/archive-posts/archive-posts.php:147
+#: widgets/archive-posts/archive-posts.php:187
+#: widgets/archive-posts/archive-posts.php:294
+#: widgets/archive-posts/archive-posts.php:392
+#: widgets/archive-posts/archive-posts.php:439
+#: widgets/archive-posts/archive-posts.php:486
+#: widgets/archive-posts/archive-posts.php:730
+#: widgets/archive-posts/archive-posts.php:768
+#: widgets/archive-posts/archive-posts.php:807
 #: widgets/archive-title/archive-title.php:53
 #: widgets/archive-title/archive-title.php:166
 #: widgets/business-hour/business-hour.php:48
@@ -5619,8 +5619,8 @@ msgstr ""
 #: widgets/featured-banner/featured-banner.php:491
 #: widgets/featured-banner/featured-banner.php:621
 #: widgets/fun-fact/fun-fact.php:401
-#: widgets/news-ticker/news-ticker.php:234
-#: widgets/news-ticker/news-ticker.php:246
+#: widgets/news-ticker/news-ticker.php:257
+#: widgets/news-ticker/news-ticker.php:269
 #: widgets/post-comments/post-comments.php:113
 #: widgets/post-comments/post-comments.php:488
 #: widgets/post-comments/post-comments.php:514
@@ -5628,14 +5628,14 @@ msgstr ""
 #: widgets/post-comments/post-comments.php:553
 #: widgets/post-comments/post-comments.php:639
 #: widgets/post-excerpt/post-excerpt.php:125
-#: widgets/post-grid/post-grid.php:265
-#: widgets/post-grid/post-grid.php:627
-#: widgets/post-grid/post-grid.php:812
-#: widgets/post-grid/post-grid.php:830
-#: widgets/post-grid/post-grid.php:848
-#: widgets/post-grid/post-grid.php:953
-#: widgets/post-grid/post-grid.php:969
-#: widgets/post-grid/post-grid.php:1096
+#: widgets/post-grid/post-grid.php:288
+#: widgets/post-grid/post-grid.php:651
+#: widgets/post-grid/post-grid.php:836
+#: widgets/post-grid/post-grid.php:854
+#: widgets/post-grid/post-grid.php:872
+#: widgets/post-grid/post-grid.php:978
+#: widgets/post-grid/post-grid.php:994
+#: widgets/post-grid/post-grid.php:1121
 #: widgets/post-navigation/post-navigation.php:52
 #: widgets/post-navigation/post-navigation.php:88
 #: widgets/post-navigation/post-navigation.php:131
@@ -5720,7 +5720,7 @@ msgstr ""
 
 #: widgets/animated-text/animated-text.php:209
 #: widgets/archive-description/archive-description.php:95
-#: widgets/archive-posts/archive-posts.php:300
+#: widgets/archive-posts/archive-posts.php:302
 #: widgets/archive-title/archive-title.php:64
 #: widgets/page-title/page-title.php:83
 #: widgets/post-comments/post-comments.php:432
@@ -6143,226 +6143,226 @@ msgstr ""
 msgid "Search & Select"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:143
-#: widgets/post-grid/post-grid.php:262
+#: widgets/archive-posts/archive-posts.php:144
+#: widgets/post-grid/post-grid.php:285
 msgid "Ignore Sticky Posts"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:158
-#: widgets/post-grid/post-grid.php:277
+#: widgets/archive-posts/archive-posts.php:159
+#: widgets/post-grid/post-grid.php:300
 msgid "Posts Per Page"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:183
-#: widgets/news-ticker/news-ticker.php:591
-#: widgets/post-grid/post-grid.php:1303
+#: widgets/archive-posts/archive-posts.php:184
+#: widgets/news-ticker/news-ticker.php:615
+#: widgets/post-grid/post-grid.php:1328
 msgid "Thumbnail"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:205
+#: widgets/archive-posts/archive-posts.php:206
 msgid "Thumbnail Position"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:255
-#: widgets/post-grid/post-grid.php:567
+#: widgets/archive-posts/archive-posts.php:256
+#: widgets/post-grid/post-grid.php:590
 msgid "Overlay Contents"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:263
-#: widgets/archive-posts/archive-posts.php:725
+#: widgets/archive-posts/archive-posts.php:265
+#: widgets/archive-posts/archive-posts.php:727
 #: widgets/post-excerpt/post-excerpt.php:244
-#: widgets/post-grid/post-grid.php:423
-#: widgets/post-grid/post-grid.php:577
-#: widgets/post-grid/post-grid.php:1709
+#: widgets/post-grid/post-grid.php:446
+#: widgets/post-grid/post-grid.php:601
+#: widgets/post-grid/post-grid.php:1734
 msgid "Excerpt"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:264
-#: widgets/archive-posts/archive-posts.php:756
-#: widgets/archive-posts/archive-posts.php:763
-#: widgets/archive-posts/archive-posts.php:1309
+#: widgets/archive-posts/archive-posts.php:266
+#: widgets/archive-posts/archive-posts.php:758
+#: widgets/archive-posts/archive-posts.php:765
+#: widgets/archive-posts/archive-posts.php:1311
 #: widgets/post-excerpt/post-excerpt.php:122
 #: widgets/post-excerpt/post-excerpt.php:136
 #: widgets/post-excerpt/post-excerpt.php:269
-#: widgets/post-grid/post-grid.php:453
-#: widgets/post-grid/post-grid.php:579
-#: widgets/post-grid/post-grid.php:1765
+#: widgets/post-grid/post-grid.php:476
+#: widgets/post-grid/post-grid.php:603
+#: widgets/post-grid/post-grid.php:1790
 msgid "Read More"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:353
-msgid "Post Meta Switcher"
+#: widgets/archive-posts/archive-posts.php:355
+msgid "Show Post Meta"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:363
+#: widgets/archive-posts/archive-posts.php:365
 #: widgets/author-box/author-box.php:240
 #: widgets/author-box/author-box.php:614
 #: widgets/pdf-view/pdf-view.php:607
-#: widgets/post-grid/post-grid.php:888
+#: widgets/post-grid/post-grid.php:913
 #: widgets/post-meta/post-meta.php:61
 #: widgets/testimonial/testimonial.php:939
 msgid "Author"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:364
-#: widgets/news-ticker/news-ticker.php:199
-#: widgets/post-grid/post-grid.php:313
-#: widgets/post-grid/post-grid.php:889
-#: widgets/post-grid/post-grid.php:1483
+#: widgets/archive-posts/archive-posts.php:366
+#: widgets/news-ticker/news-ticker.php:222
+#: widgets/post-grid/post-grid.php:336
+#: widgets/post-grid/post-grid.php:914
+#: widgets/post-grid/post-grid.php:1508
 #: widgets/post-meta/post-meta.php:62
 msgid "Date"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:365
+#: widgets/archive-posts/archive-posts.php:367
 #: widgets/image-grid/image-grid.php:126
-#: widgets/image-grid/image-grid.php:933
-#: widgets/post-grid/post-grid.php:886
+#: widgets/image-grid/image-grid.php:935
+#: widgets/post-grid/post-grid.php:911
 #: widgets/post-meta/post-meta.php:63
 msgid "Category"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:366
+#: widgets/archive-posts/archive-posts.php:368
 #: widgets/post-meta/post-meta.php:64
 msgid "Tag"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:367
+#: widgets/archive-posts/archive-posts.php:369
 #: widgets/post-comments/post-comments.php:3393
 #: widgets/post-comments/post-comments.php:3658
-#: widgets/post-grid/post-grid.php:891
+#: widgets/post-grid/post-grid.php:916
 #: widgets/post-meta/post-meta.php:65
 msgid "Comments"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:368
+#: widgets/archive-posts/archive-posts.php:370
 #: widgets/post-meta/post-meta.php:66
 msgid "Post Edit"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:376
+#: widgets/archive-posts/archive-posts.php:378
 #: widgets/post-meta/post-meta.php:74
 msgid "Select Meta"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:387
+#: widgets/archive-posts/archive-posts.php:389
 msgid "Author Link Enable"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:401
-#: widgets/archive-posts/archive-posts.php:448
-#: widgets/archive-posts/archive-posts.php:495
-#: widgets/archive-posts/archive-posts.php:541
-#: widgets/archive-posts/archive-posts.php:587
-#: widgets/archive-posts/archive-posts.php:633
+#: widgets/archive-posts/archive-posts.php:403
+#: widgets/archive-posts/archive-posts.php:450
+#: widgets/archive-posts/archive-posts.php:497
+#: widgets/archive-posts/archive-posts.php:543
+#: widgets/archive-posts/archive-posts.php:589
+#: widgets/archive-posts/archive-posts.php:635
 #: widgets/post-meta/post-meta.php:331
 msgid "Icon Switcher"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:416
-#: widgets/archive-posts/archive-posts.php:463
-#: widgets/archive-posts/archive-posts.php:510
-#: widgets/archive-posts/archive-posts.php:556
-#: widgets/archive-posts/archive-posts.php:602
-#: widgets/archive-posts/archive-posts.php:648
+#: widgets/archive-posts/archive-posts.php:418
+#: widgets/archive-posts/archive-posts.php:465
+#: widgets/archive-posts/archive-posts.php:512
+#: widgets/archive-posts/archive-posts.php:558
+#: widgets/archive-posts/archive-posts.php:604
+#: widgets/archive-posts/archive-posts.php:650
 #: widgets/post-meta/post-meta.php:343
 msgid "Icon Upload"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:434
+#: widgets/archive-posts/archive-posts.php:436
 msgid "Date Link Enable"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:481
+#: widgets/archive-posts/archive-posts.php:483
 msgid "Comment Link Enable"
-msgstr ""
-
-#: widgets/archive-posts/archive-posts.php:528
-#: widgets/archive-posts/archive-posts.php:574
-msgid "Separator Text"
 msgstr ""
 
 #: widgets/archive-posts/archive-posts.php:530
 #: widgets/archive-posts/archive-posts.php:576
-#: widgets/post-grid/post-grid.php:983
-#: widgets/post-grid/post-grid.php:1009
+msgid "Separator Text"
+msgstr ""
+
+#: widgets/archive-posts/archive-posts.php:532
+#: widgets/archive-posts/archive-posts.php:578
+#: widgets/post-grid/post-grid.php:1008
+#: widgets/post-grid/post-grid.php:1034
 msgid ", "
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:620
+#: widgets/archive-posts/archive-posts.php:622
 msgid "Edit Meta Text"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:622
+#: widgets/archive-posts/archive-posts.php:624
 #: widgets/post-meta/post-meta.php:196
 #: widgets/post-meta/post-meta.php:198
 msgid "Edit Post"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:665
+#: widgets/archive-posts/archive-posts.php:667
 #: widgets/post-meta/post-meta.php:434
 msgid "Post Meta Elements"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:699
+#: widgets/archive-posts/archive-posts.php:701
 msgid "Separator Between"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:737
+#: widgets/archive-posts/archive-posts.php:739
 #: widgets/post-excerpt/post-excerpt.php:83
 msgid "Excerpt Length"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:775
-#: widgets/post-grid/post-grid.php:856
+#: widgets/archive-posts/archive-posts.php:777
+#: widgets/post-grid/post-grid.php:880
 msgid "Read More Text"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:777
+#: widgets/archive-posts/archive-posts.php:779
 msgid "Read More »"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:802
-#: widgets/post-grid/post-grid.php:1093
+#: widgets/archive-posts/archive-posts.php:804
+#: widgets/post-grid/post-grid.php:1118
 msgid "Pagination Show"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:813
-#: widgets/post-grid/post-grid.php:1104
+#: widgets/archive-posts/archive-posts.php:815
+#: widgets/post-grid/post-grid.php:1129
 #: widgets/post-navigation/post-navigation.php:60
 msgid "Previous Label"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:814
-#: widgets/post-grid/post-grid.php:1105
+#: widgets/archive-posts/archive-posts.php:816
+#: widgets/post-grid/post-grid.php:1130
 msgid "&laquo; Previous"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:825
-#: widgets/post-grid/post-grid.php:1116
+#: widgets/archive-posts/archive-posts.php:827
+#: widgets/post-grid/post-grid.php:1141
 #: widgets/post-navigation/post-navigation.php:72
 msgid "Next Label"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:826
-#: widgets/post-grid/post-grid.php:1117
+#: widgets/archive-posts/archive-posts.php:828
+#: widgets/post-grid/post-grid.php:1142
 msgid "Next &raquo;"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:915
+#: widgets/archive-posts/archive-posts.php:917
 #: widgets/post-comments/post-comments.php:720
 msgid "Post"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:982
+#: widgets/archive-posts/archive-posts.php:984
 msgid "Post Thumbnail Overlay"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:1050
+#: widgets/archive-posts/archive-posts.php:1052
 #: widgets/logo-carousel/logo-carousel.php:486
 msgid "Hover Background Color"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:1161
+#: widgets/archive-posts/archive-posts.php:1163
 #: widgets/mega-menu/mega-menu.php:839
 #: widgets/mega-menu/mega-menu.php:1252
 #: widgets/menu/menu.php:627
@@ -6370,12 +6370,12 @@ msgstr ""
 msgid "Bottom Space"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:1194
+#: widgets/archive-posts/archive-posts.php:1196
 msgid "Icon, Separator & Link"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:1235
-#: widgets/archive-posts/archive-posts.php:1257
+#: widgets/archive-posts/archive-posts.php:1237
+#: widgets/archive-posts/archive-posts.php:1259
 #: widgets/off-canvas/off-canvas.php:737
 #: widgets/off-canvas/off-canvas.php:764
 #: widgets/post-comments/post-comments.php:1604
@@ -6384,34 +6384,34 @@ msgstr ""
 msgid "Link Color"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:1432
+#: widgets/archive-posts/archive-posts.php:1434
 #: widgets/post-comments/post-comments.php:2101
-#: widgets/post-grid/post-grid.php:2132
+#: widgets/post-grid/post-grid.php:2157
 msgid "Page Numbers"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:1496
-#: widgets/post-grid/post-grid.php:2196
+#: widgets/archive-posts/archive-posts.php:1498
+#: widgets/post-grid/post-grid.php:2221
 msgid "Current"
 msgstr ""
 
 #. translators: %s: Number of comments.
-#: widgets/archive-posts/archive-posts.php:1814
+#: widgets/archive-posts/archive-posts.php:1867
 #, php-format
 msgid "%s comment"
 msgid_plural "%s comments"
 msgstr[0] ""
 msgstr[1] ""
 
-#: widgets/archive-posts/archive-posts.php:1818
+#: widgets/archive-posts/archive-posts.php:1871
 msgid "0 comment"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:1820
+#: widgets/archive-posts/archive-posts.php:1873
 msgid "1 comment"
 msgstr ""
 
-#: widgets/archive-posts/archive-posts.php:1824
+#: widgets/archive-posts/archive-posts.php:1877
 msgid "comments off"
 msgstr ""
 
@@ -6436,7 +6436,7 @@ msgid "Prefixes won't appear in the Editor Preview."
 msgstr ""
 
 #: widgets/archive-title/archive-title.php:175
-#: widgets/post-grid/post-grid.php:995
+#: widgets/post-grid/post-grid.php:1020
 msgid "Category Prefix"
 msgstr ""
 
@@ -6446,7 +6446,7 @@ msgid "Category:"
 msgstr ""
 
 #: widgets/archive-title/archive-title.php:188
-#: widgets/post-grid/post-grid.php:1021
+#: widgets/post-grid/post-grid.php:1046
 msgid "Tag Prefix"
 msgstr ""
 
@@ -6456,7 +6456,7 @@ msgid "Tag:"
 msgstr ""
 
 #: widgets/archive-title/archive-title.php:201
-#: widgets/post-grid/post-grid.php:936
+#: widgets/post-grid/post-grid.php:961
 msgid "Author Prefix"
 msgstr ""
 
@@ -6515,7 +6515,7 @@ msgstr ""
 
 #: widgets/archive-title/archive-title.php:305
 #: widgets/page-title/page-title.php:167
-#: widgets/post-grid/post-grid.php:2006
+#: widgets/post-grid/post-grid.php:2031
 #: widgets/post-meta/post-meta.php:318
 #: widgets/post-title/post-title.php:167
 msgid "Separator"
@@ -6652,7 +6652,7 @@ msgstr ""
 
 #: widgets/author-box/author-box.php:111
 #: widgets/author-box/author-box.php:577
-#: widgets/post-grid/post-grid.php:1952
+#: widgets/post-grid/post-grid.php:1977
 msgid "Avatar"
 msgstr ""
 
@@ -6677,7 +6677,7 @@ msgid "Avatar Position"
 msgstr ""
 
 #: widgets/author-box/author-box.php:249
-#: widgets/post-grid/post-grid.php:950
+#: widgets/post-grid/post-grid.php:975
 msgid "Show Author Name"
 msgstr ""
 
@@ -6749,8 +6749,8 @@ msgid "Member since"
 msgstr ""
 
 #: widgets/author-box/author-box.php:441
-#: widgets/post-grid/post-grid.php:654
-#: widgets/post-grid/post-grid.php:902
+#: widgets/post-grid/post-grid.php:678
+#: widgets/post-grid/post-grid.php:927
 msgid "Format Date"
 msgstr ""
 
@@ -6774,8 +6774,8 @@ msgstr ""
 #: widgets/divider/divider.php:339
 #: widgets/image-carousel/image-carousel.php:328
 #: widgets/logo-carousel/logo-carousel.php:337
-#: widgets/post-grid/post-grid.php:1656
-#: widgets/post-grid/post-grid.php:2038
+#: widgets/post-grid/post-grid.php:1681
+#: widgets/post-grid/post-grid.php:2063
 #: widgets/site-title/site-title.php:383
 msgid "Hover Color"
 msgstr ""
@@ -6827,8 +6827,8 @@ msgstr ""
 
 #: widgets/author-box/author-box.php:1039
 #: widgets/heading/heading.php:466
-#: widgets/news-ticker/news-ticker.php:179
-#: widgets/post-grid/post-grid.php:330
+#: widgets/news-ticker/news-ticker.php:202
+#: widgets/post-grid/post-grid.php:353
 msgid "Order"
 msgstr ""
 
@@ -6963,7 +6963,7 @@ msgstr ""
 #: widgets/business-hour/business-hour.php:704
 #: widgets/call-to-action/call-to-action.php:820
 #: widgets/featured-banner/featured-banner.php:792
-#: widgets/news-ticker/news-ticker.php:329
+#: widgets/news-ticker/news-ticker.php:352
 msgid "Min Height"
 msgstr ""
 
@@ -7302,7 +7302,7 @@ msgstr ""
 #: widgets/call-to-action/call-to-action.php:733
 #: widgets/featured-banner/featured-banner.php:706
 #: widgets/iconbox/iconbox.php:216
-#: widgets/post-grid/post-grid.php:1211
+#: widgets/post-grid/post-grid.php:1236
 msgid "Box"
 msgstr ""
 
@@ -7328,7 +7328,7 @@ msgstr ""
 #: widgets/featured-banner/featured-banner.php:785
 #: widgets/mega-menu/mega-menu.php:709
 #: widgets/menu/menu.php:541
-#: widgets/news-ticker/news-ticker.php:444
+#: widgets/news-ticker/news-ticker.php:468
 msgid "Min Width"
 msgstr ""
 
@@ -7504,100 +7504,104 @@ msgstr ""
 msgid "Whether %1$s Plugin By NinjaTeam is Activated."
 msgstr ""
 
-#: widgets/cf7/cf7.php:186
+#: widgets/cf7/cf7.php:182
+msgid "Label & Legend Color"
+msgstr ""
+
+#: widgets/cf7/cf7.php:198
 msgid "Field Wrap"
 msgstr ""
 
-#: widgets/cf7/cf7.php:195
+#: widgets/cf7/cf7.php:207
 msgid "CSS Selector is .wpcf7-form-control-wrap"
 msgstr ""
 
-#: widgets/cf7/cf7.php:224
-#: widgets/cf7/cf7.php:579
-#: widgets/post-grid/post-grid.php:687
+#: widgets/cf7/cf7.php:236
+#: widgets/cf7/cf7.php:591
+#: widgets/post-grid/post-grid.php:711
 msgid "Float"
 msgstr ""
 
-#: widgets/cf7/cf7.php:247
+#: widgets/cf7/cf7.php:259
 msgid "Input & Textarea"
 msgstr ""
 
-#: widgets/cf7/cf7.php:327
+#: widgets/cf7/cf7.php:339
 #: widgets/post-comments/post-comments.php:2783
 msgid "Input Height"
 msgstr ""
 
-#: widgets/cf7/cf7.php:331
+#: widgets/cf7/cf7.php:343
 msgid "Input Width"
 msgstr ""
 
-#: widgets/cf7/cf7.php:343
+#: widgets/cf7/cf7.php:355
 #: widgets/post-comments/post-comments.php:2802
 msgid "Textarea Height"
 msgstr ""
 
-#: widgets/cf7/cf7.php:346
+#: widgets/cf7/cf7.php:358
 msgid "Textarea Width"
 msgstr ""
 
-#: widgets/cf7/cf7.php:358
+#: widgets/cf7/cf7.php:370
 #: widgets/post-comments/post-comments.php:2745
 #: widgets/search-box/search-box.php:535
 #: widgets/subscription-form/subscription-form.php:349
 msgid "Placeholder Color"
 msgstr ""
 
-#: widgets/cf7/cf7.php:370
+#: widgets/cf7/cf7.php:382
 msgid "Select Box Shadow"
 msgstr ""
 
-#: widgets/cf7/cf7.php:386
+#: widgets/cf7/cf7.php:398
 #: widgets/post-comments/post-comments.php:698
 #: widgets/subscription-form/subscription-form.php:209
 #: widgets/subscription-form/subscription-form.php:361
 msgid "Submit Button"
 msgstr ""
 
-#: widgets/cf7/cf7.php:469
+#: widgets/cf7/cf7.php:481
 msgid "Steps"
 msgstr ""
 
-#: widgets/cf7/cf7.php:483
+#: widgets/cf7/cf7.php:495
 #: widgets/image-carousel/image-carousel.php:360
 msgid "Wrapper Padding"
 msgstr ""
 
-#: widgets/cf7/cf7.php:486
+#: widgets/cf7/cf7.php:498
 msgid "Wrapper Margin"
 msgstr ""
 
-#: widgets/cf7/cf7.php:498
+#: widgets/cf7/cf7.php:510
 msgid "Step Two"
 msgstr ""
 
-#: widgets/cf7/cf7.php:513
+#: widgets/cf7/cf7.php:525
 msgid "Step Three"
 msgstr ""
 
-#: widgets/cf7/cf7.php:532
+#: widgets/cf7/cf7.php:544
 msgid "Next / Back Button"
 msgstr ""
 
-#: widgets/cf7/cf7.php:564
+#: widgets/cf7/cf7.php:576
 msgid "Button Container"
 msgstr ""
 
-#: widgets/cf7/cf7.php:678
+#: widgets/cf7/cf7.php:690
 msgid "Error Massage"
 msgstr ""
 
-#: widgets/cf7/cf7.php:691
-#: widgets/post-grid/post-grid.php:1910
-#: widgets/post-grid/post-grid.php:1959
+#: widgets/cf7/cf7.php:703
+#: widgets/post-grid/post-grid.php:1935
+#: widgets/post-grid/post-grid.php:1984
 msgid "Margin Top"
 msgstr ""
 
-#: widgets/cf7/cf7.php:711
+#: widgets/cf7/cf7.php:723
 msgid "After Submit Massage"
 msgstr ""
 
@@ -7671,7 +7675,7 @@ msgstr ""
 
 #: widgets/countdown/countdown.php:270
 #: widgets/news-ticker/news-ticker.php:69
-#: widgets/news-ticker/news-ticker.php:430
+#: widgets/news-ticker/news-ticker.php:454
 #: widgets/social-share/social-share.php:1029
 msgid "Label"
 msgstr ""
@@ -8131,7 +8135,7 @@ msgstr ""
 
 #: widgets/image-carousel/image-carousel.php:80
 #: widgets/logo-carousel/logo-carousel.php:94
-#: widgets/news-ticker/news-ticker.php:318
+#: widgets/news-ticker/news-ticker.php:341
 msgid "Wrapper"
 msgstr ""
 
@@ -8147,7 +8151,7 @@ msgstr ""
 
 #: widgets/image-carousel/image-carousel.php:217
 #: widgets/logo-carousel/logo-carousel.php:226
-#: widgets/news-ticker/news-ticker.php:817
+#: widgets/news-ticker/news-ticker.php:841
 msgid "Disabled"
 msgstr ""
 
@@ -8323,40 +8327,40 @@ msgstr ""
 msgid "Image Fit"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:831
-#: widgets/image-grid/image-grid.php:878
+#: widgets/image-grid/image-grid.php:833
+#: widgets/image-grid/image-grid.php:880
 msgid "Category Color"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:874
+#: widgets/image-grid/image-grid.php:876
 msgid "Title Border Color"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:882
+#: widgets/image-grid/image-grid.php:884
 msgid "Category Border Color"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:890
+#: widgets/image-grid/image-grid.php:892
 msgid "Description Border Color"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:971
+#: widgets/image-grid/image-grid.php:973
 msgid "Buttons"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:1008
+#: widgets/image-grid/image-grid.php:1010
 msgid "Buttons Padding"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:1011
+#: widgets/image-grid/image-grid.php:1013
 msgid "Buttons Radius"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:1027
+#: widgets/image-grid/image-grid.php:1029
 msgid "View Button"
 msgstr ""
 
-#: widgets/image-grid/image-grid.php:1108
+#: widgets/image-grid/image-grid.php:1110
 msgid "Lightbox Button"
 msgstr ""
 
@@ -8396,8 +8400,8 @@ msgstr ""
 #: widgets/image-heading/image-heading.php:471
 #: widgets/image-heading/image-heading.php:533
 #: widgets/image-heading/image-heading.php:570
-#: widgets/news-ticker/news-ticker.php:165
-#: widgets/post-grid/post-grid.php:291
+#: widgets/news-ticker/news-ticker.php:188
+#: widgets/post-grid/post-grid.php:314
 msgid "Offset"
 msgstr ""
 
@@ -8721,7 +8725,7 @@ msgstr ""
 #: widgets/menu/menu.php:740
 #: widgets/menu/menu.php:796
 #: widgets/menu/menu.php:852
-#: widgets/news-ticker/news-ticker.php:507
+#: widgets/news-ticker/news-ticker.php:531
 #: widgets/search-box/search-box.php:432
 msgid "Arrow Color"
 msgstr ""
@@ -8812,107 +8816,107 @@ msgstr ""
 msgid "Post Selection"
 msgstr ""
 
-#: widgets/news-ticker/news-ticker.php:124
+#: widgets/news-ticker/news-ticker.php:126
 #: widgets/post-comments/post-comments.php:92
 #: widgets/post-content/post-content.php:65
 #: widgets/post-excerpt/post-excerpt.php:64
-#: widgets/post-grid/post-grid.php:160
-#: widgets/post-grid/post-grid.php:236
+#: widgets/post-grid/post-grid.php:174
+#: widgets/post-grid/post-grid.php:259
 msgid "Search Post"
 msgstr ""
 
-#: widgets/news-ticker/news-ticker.php:136
+#: widgets/news-ticker/news-ticker.php:148
 msgid "Page Selection"
 msgstr ""
 
-#: widgets/news-ticker/news-ticker.php:140
-#: widgets/post-grid/post-grid.php:251
+#: widgets/news-ticker/news-ticker.php:154
+#: widgets/post-grid/post-grid.php:274
 msgid "Search Page"
 msgstr ""
 
-#: widgets/news-ticker/news-ticker.php:152
+#: widgets/news-ticker/news-ticker.php:175
 msgid "Number of Post"
 msgstr ""
 
-#: widgets/news-ticker/news-ticker.php:183
-#: widgets/post-grid/post-grid.php:333
+#: widgets/news-ticker/news-ticker.php:206
+#: widgets/post-grid/post-grid.php:356
 msgid "Ascending"
 msgstr ""
 
-#: widgets/news-ticker/news-ticker.php:184
-#: widgets/post-grid/post-grid.php:334
+#: widgets/news-ticker/news-ticker.php:207
+#: widgets/post-grid/post-grid.php:357
 msgid "Descending"
 msgstr ""
 
-#: widgets/news-ticker/news-ticker.php:195
-#: widgets/post-grid/post-grid.php:306
+#: widgets/news-ticker/news-ticker.php:218
+#: widgets/post-grid/post-grid.php:329
 msgid "Order By"
 msgstr ""
 
-#: widgets/news-ticker/news-ticker.php:200
+#: widgets/news-ticker/news-ticker.php:223
 msgid "Last Modified"
 msgstr ""
 
-#: widgets/news-ticker/news-ticker.php:201
+#: widgets/news-ticker/news-ticker.php:224
 msgid "Rand"
 msgstr ""
 
-#: widgets/news-ticker/news-ticker.php:203
-#: widgets/post-grid/post-grid.php:310
+#: widgets/news-ticker/news-ticker.php:226
+#: widgets/post-grid/post-grid.php:333
 msgid "Post ID"
 msgstr ""
 
-#: widgets/news-ticker/news-ticker.php:204
-#: widgets/post-grid/post-grid.php:311
+#: widgets/news-ticker/news-ticker.php:227
+#: widgets/post-grid/post-grid.php:334
 msgid "Post Author"
 msgstr ""
 
-#: widgets/news-ticker/news-ticker.php:205
+#: widgets/news-ticker/news-ticker.php:228
 #: widgets/post-comments/post-comments.php:1933
-#: widgets/post-grid/post-grid.php:317
+#: widgets/post-grid/post-grid.php:340
 msgid "Comment Count"
 msgstr ""
 
-#: widgets/news-ticker/news-ticker.php:216
+#: widgets/news-ticker/news-ticker.php:239
 msgid "Ignore Sticky Post"
 msgstr ""
 
-#: widgets/news-ticker/news-ticker.php:231
-#: widgets/post-grid/post-grid.php:470
+#: widgets/news-ticker/news-ticker.php:254
+#: widgets/post-grid/post-grid.php:493
 msgid "Show Thumbnail"
 msgstr ""
 
-#: widgets/news-ticker/news-ticker.php:243
+#: widgets/news-ticker/news-ticker.php:266
 msgid "Show Date"
 msgstr ""
 
-#: widgets/news-ticker/news-ticker.php:262
+#: widgets/news-ticker/news-ticker.php:285
 msgid "Ticker Settings"
 msgstr ""
 
-#: widgets/news-ticker/news-ticker.php:283
+#: widgets/news-ticker/news-ticker.php:306
 msgid "Set Default value from Style > Slide Item > Width"
 msgstr ""
 
-#: widgets/news-ticker/news-ticker.php:369
+#: widgets/news-ticker/news-ticker.php:392
 msgid "Slide Item"
 msgstr ""
 
-#: widgets/news-ticker/news-ticker.php:485
+#: widgets/news-ticker/news-ticker.php:509
 msgid "Label Arrow"
 msgstr ""
 
-#: widgets/news-ticker/news-ticker.php:489
-#: widgets/news-ticker/news-ticker.php:762
+#: widgets/news-ticker/news-ticker.php:513
+#: widgets/news-ticker/news-ticker.php:786
 #: widgets/search-box/search-box.php:437
 msgid "Arrow Size"
 msgstr ""
 
-#: widgets/news-ticker/news-ticker.php:562
+#: widgets/news-ticker/news-ticker.php:586
 msgid "Radius"
 msgstr ""
 
-#: widgets/news-ticker/news-ticker.php:738
+#: widgets/news-ticker/news-ticker.php:762
 msgid "Slider Navigation"
 msgstr ""
 
@@ -9885,250 +9889,250 @@ msgstr ""
 msgid "Manual Selection"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:156
+#: widgets/post-grid/post-grid.php:168
 msgid "Author Posts"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:200
+#: widgets/post-grid/post-grid.php:223
 msgid "Show Child Category Items"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:218
+#: widgets/post-grid/post-grid.php:241
 msgid "Exclude Parent Categories"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:232
+#: widgets/post-grid/post-grid.php:255
 msgid "Exclude Posts"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:247
+#: widgets/post-grid/post-grid.php:270
 msgid "Exclude Pages"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:314
+#: widgets/post-grid/post-grid.php:337
 msgid "Last Modified Date"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:315
+#: widgets/post-grid/post-grid.php:338
 msgid "Parent Id"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:316
+#: widgets/post-grid/post-grid.php:339
 msgid "Random"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:318
+#: widgets/post-grid/post-grid.php:341
 msgid "Most Viewed"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:319
+#: widgets/post-grid/post-grid.php:342
 msgid "Menu Order"
 msgstr ""
 
 #. translators: %1$s: Plugin Name with link
-#: widgets/post-grid/post-grid.php:359
+#: widgets/post-grid/post-grid.php:382
 #, php-format
 msgid "Ensure %1$s Plugin By dFactory is Installed & Activated."
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:384
+#: widgets/post-grid/post-grid.php:407
 msgid "Contents"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:393
-#: widgets/post-grid/post-grid.php:573
-#: widgets/post-grid/post-grid.php:1403
+#: widgets/post-grid/post-grid.php:416
+#: widgets/post-grid/post-grid.php:597
+#: widgets/post-grid/post-grid.php:1428
 msgid "Header Meta"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:403
-#: widgets/post-grid/post-grid.php:574
+#: widgets/post-grid/post-grid.php:426
+#: widgets/post-grid/post-grid.php:598
 msgid "Post Date"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:433
-#: widgets/post-grid/post-grid.php:576
-#: widgets/post-grid/post-grid.php:1672
+#: widgets/post-grid/post-grid.php:456
+#: widgets/post-grid/post-grid.php:600
+#: widgets/post-grid/post-grid.php:1697
 msgid "Body Meta"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:443
-#: widgets/post-grid/post-grid.php:578
-#: widgets/post-grid/post-grid.php:1745
+#: widgets/post-grid/post-grid.php:466
+#: widgets/post-grid/post-grid.php:602
+#: widgets/post-grid/post-grid.php:1770
 msgid "Footer Meta"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:472
-#: widgets/post-grid/post-grid.php:496
+#: widgets/post-grid/post-grid.php:495
+#: widgets/post-grid/post-grid.php:519
 msgid " Yes"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:494
+#: widgets/post-grid/post-grid.php:517
 msgid "Show Thumbnail Link"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:591
+#: widgets/post-grid/post-grid.php:615
 msgid "Note: Ensure the selected items are enabled, and disable the Thumbnail Link to prevent link issues."
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:624
+#: widgets/post-grid/post-grid.php:648
 msgid "Show Header Meta"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:642
+#: widgets/post-grid/post-grid.php:666
 msgid "Show Post Date"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:666
+#: widgets/post-grid/post-grid.php:690
 msgid "Date Type"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:670
+#: widgets/post-grid/post-grid.php:694
 msgid "Publish"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:671
+#: widgets/post-grid/post-grid.php:695
 msgid "Modified"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:682
+#: widgets/post-grid/post-grid.php:706
 msgid "Date Display"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:716
+#: widgets/post-grid/post-grid.php:740
 msgid "Show Title"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:751
+#: widgets/post-grid/post-grid.php:775
 msgid "Word Length"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:779
+#: widgets/post-grid/post-grid.php:803
 msgid "Length"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:790
+#: widgets/post-grid/post-grid.php:814
 msgid "Expansion Indicator"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:794
+#: widgets/post-grid/post-grid.php:818
 msgid "..."
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:809
+#: widgets/post-grid/post-grid.php:833
 msgid "Show Body Meta"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:827
+#: widgets/post-grid/post-grid.php:851
 msgid "Show Footer Meta"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:845
+#: widgets/post-grid/post-grid.php:869
 msgid "Show Read More"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:858
+#: widgets/post-grid/post-grid.php:882
 msgid "Read more"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:880
+#: widgets/post-grid/post-grid.php:904
 msgid "Meta Data"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:887
+#: widgets/post-grid/post-grid.php:912
 #: widgets/subscription-form/subscription-form.php:95
 msgid "Tags"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:890
+#: widgets/post-grid/post-grid.php:915
 msgid "Date Modified"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:938
+#: widgets/post-grid/post-grid.php:963
 msgid "By"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:966
+#: widgets/post-grid/post-grid.php:991
 msgid "Show Author Avatar"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:981
+#: widgets/post-grid/post-grid.php:1006
 msgid "Category Separator"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:1007
+#: widgets/post-grid/post-grid.php:1032
 msgid "Tag Separator"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:1033
+#: widgets/post-grid/post-grid.php:1058
 msgid "Comments Icon"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:1051
+#: widgets/post-grid/post-grid.php:1076
 msgid "No Comments Text"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:1064
+#: widgets/post-grid/post-grid.php:1089
 msgid "Meta Separator"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:1240
+#: widgets/post-grid/post-grid.php:1265
 msgid "Item Counter"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:1353
+#: widgets/post-grid/post-grid.php:1378
 msgid "Thumbnail Overlay"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:1423
+#: widgets/post-grid/post-grid.php:1448
 msgid "Content Wrapper"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:1458
+#: widgets/post-grid/post-grid.php:1483
 #: widgets/team-member/team-member.php:582
 #: widgets/testimonial/testimonial.php:854
 msgid "Content Body"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:1559
+#: widgets/post-grid/post-grid.php:1584
 msgid "HTML b Tag/Element"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:1569
+#: widgets/post-grid/post-grid.php:1594
 msgid "Make sure you have added HTML b Tags in \"Format Date\" input. e.g. <b>d</b> M Y"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:1582
+#: widgets/post-grid/post-grid.php:1607
 msgid "Display Type"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:1843
+#: widgets/post-grid/post-grid.php:1868
 msgid "Horizontal Line"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:1847
+#: widgets/post-grid/post-grid.php:1872
 msgid "Show Horizontal Line"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:1988
+#: widgets/post-grid/post-grid.php:2013
 msgid "Prefix"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:2024
+#: widgets/post-grid/post-grid.php:2049
 msgid "Link Colors"
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:2047
+#: widgets/post-grid/post-grid.php:2072
 msgid "Colorful Categories"
 msgstr ""
 
 #. translators: %1$s: Plugin Name with link
-#: widgets/post-grid/post-grid.php:2071
+#: widgets/post-grid/post-grid.php:2096
 #, php-format
 msgid "The following options works only if %1$s Plugin By Artem P is Activated."
 msgstr ""
 
-#: widgets/post-grid/post-grid.php:2263
+#: widgets/post-grid/post-grid.php:2315
 msgid "Posts are displayed in the preview panel for design purposes only. Check your archive pages for the real view."
 msgstr ""
 

@@ -139,29 +139,52 @@ class Post_Grid extends Base {
 		$this->add_control(
 			'choose_posts',
 			[
-				'label' => esc_html__( 'Search & Select', 'zyre-elementor-addons' ),
-				'type' => Controls_Manager::SELECT2,
-				'label_block' => true,
-				'multiple' => true,
-				'options' => Query_Manager::get_query_post_list(),
-				'condition' => [
+				'label'                     => esc_html__( 'Search & Select', 'zyre-elementor-addons' ),
+				'type'                      => Controls_Manager::SELECT2,
+				'label_block'               => true,
+				'multiple'                  => true,
+				'zyreladdons_sortable'      => true,
+				'zyreladdons_sorted_marker' => 'choose_posts_sorted',
+				'options'                   => Query_Manager::get_query_post_list(),
+				'condition'                 => [
 					'query_source' => 'manual',
 				],
+			]
+		);
+
+		// Set from the editor once the selection is edited. Widgets saved before
+		// sorting existed keep this empty and keep their previous order.
+		$this->add_control(
+			'choose_posts_sorted',
+			[
+				'type'    => Controls_Manager::HIDDEN,
+				'default' => '',
 			]
 		);
 
 		$this->add_control(
 			'author_list',
 			[
-				'label' => esc_html__( 'Author Posts', 'zyre-elementor-addons' ),
-				'type' => Controls_Manager::SELECT2,
-				'label_block' => true,
-				'multiple' => true,
-				'placeholder' => esc_html__( 'Search Post', 'zyre-elementor-addons' ),
-				'options' => Query_Manager::get_author_list(),
-				'condition' => [
+				'label'                     => esc_html__( 'Author Posts', 'zyre-elementor-addons' ),
+				'type'                      => Controls_Manager::SELECT2,
+				'label_block'               => true,
+				'multiple'                  => true,
+				'zyreladdons_sortable'      => true,
+				'zyreladdons_sorted_marker' => 'author_list_sorted',
+				'placeholder'               => esc_html__( 'Search Post', 'zyre-elementor-addons' ),
+				'options'                   => Query_Manager::get_author_list(),
+				'condition'                 => [
 					'query_source!' => [ 'manual', 'archive' ],
 				],
+			]
+		);
+
+		// Same purpose as choose_posts_sorted, for the author order.
+		$this->add_control(
+			'author_list_sorted',
+			[
+				'type'    => Controls_Manager::HIDDEN,
+				'default' => '',
 			]
 		);
 
@@ -564,12 +587,13 @@ class Post_Grid extends Base {
 		$this->add_control(
 			'thumbnail_overlay',
 			[
-				'label'       => esc_html__( 'Overlay Contents', 'zyre-elementor-addons' ),
-				'label_block' => true,
-				'type'        => Controls_Manager::SELECT2,
-				'default'     => [],
-				'multiple'    => true,
-				'options'     => [
+				'label'                => esc_html__( 'Overlay Contents', 'zyre-elementor-addons' ),
+				'label_block'          => true,
+				'type'                 => Controls_Manager::SELECT2,
+				'default'              => [],
+				'multiple'             => true,
+				'zyreladdons_sortable' => true,
+				'options'              => [
 					'header_meta' => esc_html__( 'Header Meta', 'zyre-elementor-addons' ),
 					'post_date'   => esc_html__( 'Post Date', 'zyre-elementor-addons' ),
 					'title'       => esc_html__( 'Title', 'zyre-elementor-addons' ),
@@ -578,7 +602,7 @@ class Post_Grid extends Base {
 					'footer_meta' => esc_html__( 'Footer Meta', 'zyre-elementor-addons' ),
 					'read_more'   => esc_html__( 'Read More', 'zyre-elementor-addons' ),
 				],
-				'condition'   => [
+				'condition'            => [
 					'show_thumbnail' => 'yes',
 				],
 			]
@@ -877,12 +901,13 @@ class Post_Grid extends Base {
 		$this->add_control(
 			$id_base,
 			[
-				'label'       => esc_html__( 'Meta Data', 'zyre-elementor-addons' ),
-				'label_block' => true,
-				'type'        => Controls_Manager::SELECT2,
-				'default'     => $default_metadata,
-				'multiple'    => true,
-				'options'     => [
+				'label'                => esc_html__( 'Meta Data', 'zyre-elementor-addons' ),
+				'label_block'          => true,
+				'type'                 => Controls_Manager::SELECT2,
+				'default'              => $default_metadata,
+				'multiple'             => true,
+				'zyreladdons_sortable' => true,
+				'options'              => [
 					'category' => esc_html__( 'Category', 'zyre-elementor-addons' ),
 					'tag'      => esc_html__( 'Tags', 'zyre-elementor-addons' ),
 					'author'   => esc_html__( 'Author', 'zyre-elementor-addons' ),
@@ -890,7 +915,7 @@ class Post_Grid extends Base {
 					'modified' => esc_html__( 'Date Modified', 'zyre-elementor-addons' ),
 					'comments' => esc_html__( 'Comments', 'zyre-elementor-addons' ),
 				],
-				'condition'   => [
+				'condition'            => [
 					'show_' . $id_base => 'yes',
 				],
 			]
@@ -2237,6 +2262,33 @@ class Post_Grid extends Base {
 	}
 
 	/**
+	 * Group posts by the selected author order.
+	 *
+	 * Posts of each author keep the Order By order set in the widget.
+	 *
+	 * @param array     $clauses Query clauses.
+	 * @param \WP_Query $query   Current query.
+	 * @return array
+	 */
+	public function filter_query_order_by_authors( $clauses, $query ) {
+		global $wpdb;
+
+		$author_ids = $query->get( 'zyreladdons_author_order' );
+
+		if ( empty( $author_ids ) || ! is_array( $author_ids ) ) {
+			return $clauses;
+		}
+
+		$placeholders = implode( ',', array_fill( 0, count( $author_ids ), '%d' ) );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- One %d placeholder per author ID.
+		$author_order = $wpdb->prepare( "FIELD( {$wpdb->posts}.post_author, $placeholders )", $author_ids );
+
+		$clauses['orderby'] = $clauses['orderby'] ? $author_order . ' ASC, ' . $clauses['orderby'] : $author_order . ' ASC';
+
+		return $clauses;
+	}
+
+	/**
 	 * Register render display controls
 	 */
 	protected function render() {
@@ -2277,6 +2329,11 @@ class Post_Grid extends Base {
 		// Add manual includes
 		if ( ! empty( $this->settings['choose_posts'] ) ) {
 			$query_args['post__in'] = array_map( 'intval', (array) $this->settings['choose_posts'] );
+
+			if ( isset( $this->settings['choose_posts_sorted'] ) && 'yes' === $this->settings['choose_posts_sorted'] ) {
+				$query_args['orderby'] = 'post__in';
+				$query_args['order']   = 'ASC';
+			}
 		}
 
 		if ( ! empty( $this->settings['exclude_posts'] ) ) {
@@ -2289,6 +2346,12 @@ class Post_Grid extends Base {
 
 		if ( ! empty( $this->settings['author_list'] ) ) {
 			$query_args['author__in'] = array_map( 'intval', (array) $this->settings['author_list'] );
+
+			if ( count( $query_args['author__in'] ) > 1 && isset( $this->settings['author_list_sorted'] ) && 'yes' === $this->settings['author_list_sorted'] ) {
+				$query_args['zyreladdons_author_order'] = $query_args['author__in'];
+				// After the most viewed filter, which replaces the order.
+				add_filter( 'posts_clauses', [ $this, 'filter_query_order_by_authors' ], 20, 2 );
+			}
 		}
 
 		// Add dynamic taxonomy filters here (from the loop above)
@@ -2341,6 +2404,8 @@ class Post_Grid extends Base {
 		} else {
 			$the_query = new \WP_Query( $query_args );
 		}
+
+		remove_filter( 'posts_clauses', [ $this, 'filter_query_order_by_authors' ], 20 );
 
 		if ( $the_query->have_posts() ) {
 			echo wp_kses_post( $editor_notice );
@@ -2401,28 +2466,40 @@ class Post_Grid extends Base {
 	protected function thumbnail_overlay_contents( $contents ) {
 		ob_start();
 
-		if ( in_array( 'header_meta', $contents, true ) ) {
-			$this->render_meta_data( 'header_meta' );
+		if ( ! is_array( $contents ) ) {
+			return ob_get_clean();
 		}
 
-		if ( in_array( 'post_date', $contents, true ) ) {
-			$this->render_post_date();
-		}
+		foreach ( $contents as $content ) {
+			switch ( $content ) {
+				case 'header_meta':
+					$this->render_meta_data( 'header_meta' );
+					break;
 
-		if ( in_array( 'title', $contents, true ) ) {
-			$this->render_title();
-		}
+				case 'post_date':
+					$this->render_post_date();
+					break;
 
-		if ( in_array( 'excerpt', $contents, true ) ) {
-			$this->render_excerpt();
-		}
+				case 'title':
+					$this->render_title();
+					break;
 
-		if ( in_array( 'footer_meta', $contents, true ) ) {
-			$this->render_meta_data( 'footer_meta' );
-		}
+				case 'body_meta':
+					$this->render_meta_data( 'body_meta' );
+					break;
 
-		if ( in_array( 'read_more', $contents, true ) ) {
-			$this->render_read_more();
+				case 'excerpt':
+					$this->render_excerpt();
+					break;
+
+				case 'footer_meta':
+					$this->render_meta_data( 'footer_meta' );
+					break;
+
+				case 'read_more':
+					$this->render_read_more();
+					break;
+			}
 		}
 
 		return ob_get_clean();
@@ -2483,36 +2560,40 @@ class Post_Grid extends Base {
 	protected function render_meta_data( $type = 'header_meta' ) {
 		$meta_data = $this->settings[ $type ];
 		$meta_show_key = 'show_' . $type;
-		if ( 'yes' !== $this->settings[ $meta_show_key ] || empty( $meta_data ) ) {
+		if ( 'yes' !== $this->settings[ $meta_show_key ] || empty( $meta_data ) || ! is_array( $meta_data ) ) {
 			return;
 		}
 		?>
 		<div class="zyre-post-<?php echo esc_attr( $type ); ?> zy-flex zy-flex-wrap zy-align-center">
 			<?php
-			if ( in_array( 'category', $meta_data ) ) {
-				$this->render_category( $type );
-			}
+			foreach ( $meta_data as $meta ) {
+				switch ( $meta ) {
+					case 'category':
+						$this->render_category( $type );
+						break;
 
-			if ( in_array( 'tag', $meta_data ) ) {
-				$this->render_tag( $type );
-			}
+					case 'tag':
+						$this->render_tag( $type );
+						break;
 
-			if ( in_array( 'author', $meta_data ) ) {
-				$this->render_author( $type );
-			}
+					case 'author':
+						$this->render_author( $type );
+						break;
 
-			if ( in_array( 'date', $meta_data ) ) {
-				$date_format_key = $type . '_date_format';
-				$date_format = ! empty( $this->settings[ $date_format_key ] ) ? $this->settings[ $date_format_key ] : '';
-				$this->render_date_by_type( 'publish', $date_format );
-			}
+					case 'date':
+						$date_format_key = $type . '_date_format';
+						$date_format     = ! empty( $this->settings[ $date_format_key ] ) ? $this->settings[ $date_format_key ] : '';
+						$this->render_date_by_type( 'publish', $date_format );
+						break;
 
-			if ( in_array( 'modified', $meta_data ) ) {
-				$this->render_date_by_type( 'modified' );
-			}
+					case 'modified':
+						$this->render_date_by_type( 'modified' );
+						break;
 
-			if ( in_array( 'comments', $meta_data ) ) {
-				$this->render_comments( $type );
+					case 'comments':
+						$this->render_comments( $type );
+						break;
+				}
 			}
 			?>
 		</div>

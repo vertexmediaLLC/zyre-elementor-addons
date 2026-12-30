@@ -22,21 +22,21 @@ class Assets_Manager {
 	public static function init() {
 		self::$suffix = zyreladdons_is_script_debug_enabled() ? '.' : '.min.';
 
-		add_action( 'wp_head', array( __CLASS__, 'enqueue_initial_css' ), 1 );
+		add_action( 'wp_head', [ __CLASS__, 'enqueue_initial_css' ], 1 );
 
 		// Frontend scripts.
-		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'frontend_register' ) );
-		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'frontend_enqueue' ), 100 );
-		add_action( 'elementor/css-file/post/enqueue', array( __CLASS__, 'frontend_elementor_post_enqueue' ) );
+		add_action( 'wp_enqueue_scripts', [ __CLASS__, 'frontend_register' ] );
+		add_action( 'wp_enqueue_scripts', [ __CLASS__, 'frontend_enqueue' ], 100 );
+		add_action( 'elementor/css-file/post/enqueue', [ __CLASS__, 'frontend_elementor_post_enqueue' ] );
 
 		// Edit and enqueue in Elementor preview mode.
-		add_action( 'elementor/preview/enqueue_styles', array( __CLASS__, 'enqueue_elementor_preview_styles' ) );
+		add_action( 'elementor/preview/enqueue_styles', [ __CLASS__, 'enqueue_elementor_preview_styles' ] );
 
 		// Enqueue Elementor editor scripts.
-		add_action( 'elementor/editor/after_enqueue_scripts', array( __CLASS__, 'elementor_editor_enqueue' ) );
+		add_action( 'elementor/editor/after_enqueue_scripts', [ __CLASS__, 'elementor_editor_enqueue' ] );
 
 		// Registers the paragraph toolbar for Elementor editor.
-		add_filter( 'elementor/editor/localize_settings', array( __CLASS__, 'add_inline_editing_intermediate_toolbar' ) );
+		add_filter( 'elementor/editor/localize_settings', [ __CLASS__, 'add_inline_editing_intermediate_toolbar' ] );
 	}
 
 	/**
@@ -96,21 +96,21 @@ class Assets_Manager {
 			return $config;
 		}
 
-		$tools = array(
+		$tools = [
 			'bold',
 			'underline',
 			'italic',
 			'createlink',
-		);
+		];
 
 		if ( isset( $config['inlineEditing']['toolbar'] ) ) {
 			$config['inlineEditing']['toolbar']['intermediate'] = $tools;
 		} else {
-			$config['inlineEditing'] = array(
-				'toolbar' => array(
+			$config['inlineEditing'] = [
+				'toolbar' => [
 					'intermediate' => $tools,
-				),
-			);
+				],
+			];
 		}
 
 		return $config;
@@ -280,10 +280,10 @@ class Assets_Manager {
 		wp_localize_script(
 			'zyreladdons',
 			'ZyreLocalize',
-			array(
+			[
 				'ajax_url' => admin_url( 'admin-ajax.php' ),
 				'nonce'    => wp_create_nonce( 'zyreladdons_nonce' ),
-			)
+			]
 		);
 	}
 
@@ -416,9 +416,9 @@ class Assets_Manager {
 			wp_enqueue_style(
 				'zyreladdons-editor-dark',
 				self::get_dark_stylesheet_url(),
-				array(
+				[
 					'elementor-editor',
-				),
+				],
 				ZYRELADDONS_VERSION,
 				$media_queries
 			);
@@ -450,7 +450,7 @@ class Assets_Manager {
 		wp_enqueue_script(
 			'zyreladdons-editor',
 			ZYRELADDONS_ASSETS . 'admin/js/editor' . self::$suffix . 'js',
-			array( 'elementor-editor', 'jquery' ),
+			[ 'elementor-editor', 'jquery' ],
 			ZYRELADDONS_VERSION,
 			true
 		);
@@ -458,7 +458,7 @@ class Assets_Manager {
 		wp_enqueue_script(
 			'zyreladdons-editor-requests',
 			ZYRELADDONS_ASSETS . 'admin/js/editor-requests' . self::$suffix . 'js',
-			array( 'jquery', 'underscore', 'media-models', 'elementor-editor' ),
+			[ 'jquery', 'underscore', 'media-models', 'elementor-editor' ],
 			ZYRELADDONS_VERSION,
 			true
 		);

@@ -18,7 +18,7 @@ class PDF_View extends Base {
 	}
 
 	public function get_keywords() {
-		return array( 'pdf', 'document', 'docs', 'pdf view', 'pdf iframe', 'pdf download', 'pdf reader' );
+		return [ 'pdf', 'document', 'docs', 'pdf view', 'pdf iframe', 'pdf download', 'pdf reader' ];
 	}
 
 	public function get_custom_help_url() {

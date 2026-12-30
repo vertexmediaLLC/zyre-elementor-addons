@@ -31,11 +31,11 @@ class Elementor_Compatibility {
 		// See https://github.com/elementor/elementor/issues/31200
 		add_action(
 			'elementor/element/container/section_background_overlay/before_section_end',
-			array( __CLASS__, 'patch_background_overlay_controls' )
+			[ __CLASS__, 'patch_background_overlay_controls' ]
 		);
 		add_action(
 			'elementor/element/section/section_background_overlay/before_section_end',
-			array( __CLASS__, 'patch_background_overlay_controls' )
+			[ __CLASS__, 'patch_background_overlay_controls' ]
 		);
 	}
 
@@ -68,12 +68,12 @@ class Elementor_Compatibility {
 
 		$element->update_control(
 			'overlay_blend_mode',
-			array(
+			[
 				'conditions' => $conditions,
-			)
+			]
 		);
 
-		$controls = method_exists( $element, 'get_controls' ) ? $element->get_controls() : array();
+		$controls = method_exists( $element, 'get_controls' ) ? $element->get_controls() : [];
 		if ( empty( $controls ) || ! is_array( $controls ) ) {
 			return;
 		}
@@ -88,9 +88,9 @@ class Elementor_Compatibility {
 
 			$element->update_control(
 				$control_id,
-				array(
+				[
 					'conditions' => $conditions,
-				)
+				]
 			);
 		}
 	}
@@ -107,31 +107,31 @@ class Elementor_Compatibility {
 	 * @return array
 	 */
 	private static function get_overlay_blend_conditions() {
-		return array(
+		return [
 			'relation' => 'and',
-			'terms'    => array(
-				array(
+			'terms'    => [
+				[
 					'name'     => 'background_image[url]',
 					'operator' => '!==',
 					'value'    => '',
-				),
-				array(
+				],
+				[
 					'relation' => 'or',
-					'terms'    => array(
-						array(
+					'terms'    => [
+						[
 							'name'     => 'background_overlay_color',
 							'operator' => '!==',
 							'value'    => '',
-						),
-						array(
+						],
+						[
 							'name'     => '__globals__[background_overlay_color]',
 							'operator' => '!==',
 							'value'    => '',
-						),
-					),
-				),
-			),
-		);
+						],
+					],
+				],
+			],
+		];
 	}
 }
 

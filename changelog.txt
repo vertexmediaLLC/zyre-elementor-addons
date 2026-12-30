@@ -1,3 +1,8 @@
+= 3.2.0 - 2026-12-30 =
+
+- Updated: Post Grid, Image Grid, News Ticker, Contact Form 7, and Skill Bar widgets.
+- Added: Sortable support for the Elementor Select2 control. Use it by setting the argument 'zyreladdons_sortable' => true.
+
 = 3.1.1 - 2026-12-22 =
 
 - Updated Image Grid widget.

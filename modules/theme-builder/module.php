@@ -11,6 +11,8 @@ namespace VertexMediaLLC\ZyreElementorAddons\Modules\ThemeBuilder;
 
 use VertexMediaLLC\ZyreElementorAddons\Dashboard;
 use Elementor\Core\Settings\Manager;
+use Elementor\Core\Files\CSS\Post as Post_CSS;
+use Elementor\Core\Base\Elements_Iteration_Actions\Assets as Page_Assets;
 
 defined( 'ABSPATH' ) || die();
 
@@ -85,6 +87,9 @@ class Module {
 		// Override Single Post Template
 		add_filter( 'template_include', [ $this, 'template_include' ], 999 );
 		add_action( 'zyreladdons_theme_builder_render', [ $this, 'single_blog_content_elementor' ], 999 );
+
+		// Priority 11: after Elementor (5) and Zyre (10) register their frontend handles.
+		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_location_styles' ], 11 );
 
 		add_action( 'elementor/elements/categories_registered', [ $this, 'add_elementor_widget_categories' ] );
 	}
@@ -312,6 +317,113 @@ class Module {
 		}
 	}
 
+	/**
+	 * Enqueue the assets of the Theme Builder templates rendered on this request.
+	 *
+	 * Templates are rendered inside `<body>`, so the document CSS and widget styles
+	 * Elementor enqueues while rendering them get printed in the footer, and the
+	 * template shows unstyled until the page finishes loading. Enqueue them here so
+	 * they are printed in `<head>`.
+	 *
+	 * @since 3.1.1
+	 * @return void
+	 */
+	public function enqueue_location_styles() {
+		if ( 'elementor_canvas' === $this->current_template || ! class_exists( Post_CSS::class ) ) {
+			return;
+		}
+
+		$elementor = \Elementor\Plugin::$instance;
+
+		if ( $elementor->preview->is_preview_mode() || $elementor->editor->is_edit_mode() ) {
+			return;
+		}
+
+		$template_ids = [];
+
+		// The singular canvas template does not render the header and footer.
+		$is_canvas = $this->singular_template && 'elementor_canvas' === get_post_meta( $this->singular_template, '_wp_page_template', true );
+
+		if ( ! $is_canvas ) {
+			foreach ( [ 'header', 'footer' ] as $location ) {
+				$documents = Conditions_Manager::instance()->get_documents_for_location( $location );
+
+				if ( ! empty( $documents ) ) {
+					$template_ids[] = $documents[0];
+				}
+			}
+		}
+
+		if ( $this->singular_template ) {
+			$template_ids[] = $this->singular_template;
+		}
+
+		$current_post_id = is_singular() ? get_queried_object_id() : 0;
+		$css_files       = [];
+
+		foreach ( $template_ids as $template_id ) {
+			$template_id = absint( apply_filters( 'wpml_object_id', $template_id, 'elementor_library' ) );
+
+			// Elementor enqueues the current post itself.
+			if ( ! $template_id || $current_post_id === $template_id ) {
+				continue;
+			}
+
+			$document = $elementor->documents->get( $template_id );
+
+			if ( ! $document || ! $document->is_built_with_elementor() ) {
+				continue;
+			}
+
+			do_action( 'elementor/post/render', $template_id ); // phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores -- Elementor core hook.
+
+			$this->enable_page_assets( $template_id, $document );
+
+			$css_files[] = Post_CSS::create( $template_id );
+		}
+
+		if ( empty( $css_files ) ) {
+			return;
+		}
+
+		// Also needed on pages that are not built with Elementor.
+		$elementor->frontend->enqueue_styles();
+
+		// After the frontend styles so the template CSS overrides them.
+		foreach ( $css_files as $css_file ) {
+			$css_file->enqueue();
+		}
+	}
+
+	/**
+	 * Enqueue the widget styles and scripts a template document depends on.
+	 *
+	 * @since 3.1.1
+	 * @param int                           $post_id  Template post ID.
+	 * @param \Elementor\Core\Base\Document $document Template document.
+	 * @return void
+	 */
+	private function enable_page_assets( $post_id, $document ) {
+		if ( ! class_exists( Page_Assets::class ) || empty( \Elementor\Plugin::$instance->assets_loader ) ) {
+			return;
+		}
+
+		$page_assets = get_post_meta( $post_id, Page_Assets::ASSETS_META_KEY, true );
+
+		// An empty array means the document was scanned and has no assets.
+		if ( is_array( $page_assets ) ) {
+			if ( ! empty( $page_assets ) ) {
+				\Elementor\Plugin::$instance->assets_loader->enable_assets( $page_assets );
+			}
+
+			return;
+		}
+
+		if ( method_exists( $document, 'update_runtime_elements' ) ) {
+			$document->update_runtime_elements();
+		}
+	}
+
 	// Modify the existing admin menu
 	public function modify_menu() {
 		add_submenu_page(
@@ -518,13 +630,13 @@ class Module {
 			if ( isset( $_GET['zyreladdons_library_type'] ) ) {
 				$library_type = sanitize_text_field( wp_unslash( $_GET['zyreladdons_library_type'] ) );
 
-				$meta_query = array(
-					array(
+				$meta_query = [
+					[
 						'key' => 'zyreladdons_library_type',
 						'value' => $library_type,
 						'compare' => '=',
-					),
-				);
+					],
+				];
 
 				$query->set( 'meta_query', $meta_query );
 				$query->set( 'meta_key', 'zyreladdons_library_type' );

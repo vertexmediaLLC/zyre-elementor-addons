@@ -211,3 +211,11 @@
 .micromodal-slide .modal__overlay {
 	will-change: transform;
 }
+
+.elementor-control.zyre-select2-sortable .select2-container.select2-container--default .select2-selection--multiple .select2-selection__choice:not(.select2-selection__e-plus-button) {
+	cursor: move;
+}
+
+.elementor-control.zyre-select2-sortable .select2-container.select2-container--default .select2-selection--multiple .select2-selection__choice .select2-selection__choice__remove {
+	cursor: pointer;
+}

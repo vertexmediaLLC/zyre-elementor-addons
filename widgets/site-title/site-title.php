@@ -20,7 +20,7 @@ class Site_Title extends Base {
 	}
 
 	public function get_keywords() {
-		return array( 'site title', 'site info', 'site', 'title', 'brand name', 'brand' );
+		return [ 'site title', 'site info', 'site', 'title', 'brand name', 'brand' ];
 	}
 
 	public function get_categories() {
@@ -36,9 +36,9 @@ class Site_Title extends Base {
 
 		$this->start_controls_section(
 			'section_site_title_content',
-			array(
+			[
 				'label' => esc_html__( 'Site Title Content', 'zyre-elementor-addons' ),
-			)
+			]
 		);
 
 		// Pre-styles
@@ -46,212 +46,212 @@ class Site_Title extends Base {
 
 		$this->add_control(
 			'before',
-			array(
+			[
 				'label'   => esc_html__( 'Before Title Text', 'zyre-elementor-addons' ),
 				'type'    => Controls_Manager::TEXT,
-				'dynamic' => array(
+				'dynamic' => [
 					'active' => true,
-				),
-			)
+				],
+			]
 		);
 
 		$before_spacing_prop = is_rtl() ? 'margin-left' : 'margin-right';
 		$this->add_control(
 			'before_spacing',
-			array(
+			[
 				'label'     => esc_html__( 'Before Text Spacing', 'zyre-elementor-addons' ),
 				'type'      => Controls_Manager::SLIDER,
-				'range'     => array(
-					'px' => array(
+				'range'     => [
+					'px' => [
 						'max' => 50,
-					),
-				),
-				'condition' => array(
+					],
+				],
+				'condition' => [
 					'before[value]!' => '',
-				),
-				'default'   => array(
+				],
+				'default'   => [
 					'size' => 10,
-				),
-				'selectors' => array(
+				],
+				'selectors' => [
 					'{{WRAPPER}} .zyre-site-title-prefix' => "{$before_spacing_prop}: {{SIZE}}{{UNIT}};",
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'after',
-			array(
+			[
 				'label'   => esc_html__( 'After Title Text', 'zyre-elementor-addons' ),
 				'type'    => Controls_Manager::TEXT,
-				'dynamic' => array(
+				'dynamic' => [
 					'active' => true,
-				),
-			)
+				],
+			]
 		);
 
 		$after_spacing_prop = is_rtl() ? 'margin-right' : 'margin-left';
 		$this->add_control(
 			'after_spacing',
-			array(
+			[
 				'label'     => esc_html__( 'After Text Spacing', 'zyre-elementor-addons' ),
 				'type'      => Controls_Manager::SLIDER,
-				'range'     => array(
-					'px' => array(
+				'range'     => [
+					'px' => [
 						'max' => 50,
-					),
-				),
-				'condition' => array(
+					],
+				],
+				'condition' => [
 					'after[value]!' => '',
-				),
-				'default'   => array(
+				],
+				'default'   => [
 					'size' => 10,
-				),
-				'selectors' => array(
+				],
+				'selectors' => [
 					'{{WRAPPER}} .zyre-site-title-suffix' => "{$after_spacing_prop}: {{SIZE}}{{UNIT}};",
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'site_title_icon',
-			array(
+			[
 				'label'       => esc_html__( 'Icon', 'zyre-elementor-addons' ),
 				'type'        => Controls_Manager::ICONS,
 				'label_block' => 'true',
-			)
+			]
 		);
 
 		$this->add_control(
 			'site_title_icon_position',
-			array(
+			[
 				'label'     => esc_html__( 'Icon Position', 'zyre-elementor-addons' ),
 				'type'      => Controls_Manager::SELECT,
-				'condition' => array(
+				'condition' => [
 					'site_title_icon[value]!' => '',
-				),
-				'options'   => array(
+				],
+				'options'   => [
 					'before' => esc_html__( 'Before', 'zyre-elementor-addons' ),
 					'after'  => esc_html__( 'After', 'zyre-elementor-addons' ),
-				),
+				],
 				'default'   => 'before',
-			)
+			]
 		);
 
 		$icon_indent_before = is_rtl() ? 'margin-left' : 'margin-right';
 		$icon_indent_after  = is_rtl() ? 'margin-right' : 'margin-left';
 		$this->add_control(
 			'icon_indent',
-			array(
+			[
 				'label'     => esc_html__( 'Icon Spacing', 'zyre-elementor-addons' ),
 				'type'      => Controls_Manager::SLIDER,
-				'range'     => array(
-					'px' => array(
+				'range'     => [
+					'px' => [
 						'max' => 50,
-					),
-				),
-				'condition' => array(
+					],
+				],
+				'condition' => [
 					'site_title_icon[value]!' => '',
-				),
-				'default'   => array(
+				],
+				'default'   => [
 					'size' => 10,
-				),
-				'selectors' => array(
+				],
+				'selectors' => [
 					'{{WRAPPER}} .zyre-site-title-icon--before' => "{$icon_indent_before}: {{SIZE}}{{UNIT}};",
 					'{{WRAPPER}} .zyre-site-title-icon--after' => "{$icon_indent_after}: {{SIZE}}{{UNIT}};",
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'link',
-			array(
+			[
 				'label'   => esc_html__( 'Link', 'zyre-elementor-addons' ),
 				'type'    => Controls_Manager::SELECT,
-				'options' => array(
+				'options' => [
 					'default' => esc_html__( 'Default', 'zyre-elementor-addons' ),
 					'custom'  => esc_html__( 'Custom URL', 'zyre-elementor-addons' ),
-				),
+				],
 				'default' => 'default',
-			)
+			]
 		);
 
 		$this->add_control(
 			'custom_link',
-			array(
+			[
 				'label'       => esc_html__( 'Link', 'zyre-elementor-addons' ),
 				'type'        => Controls_Manager::URL,
 				'placeholder' => esc_html__( 'https://your-link.com', 'zyre-elementor-addons' ),
-				'dynamic'     => array(
+				'dynamic'     => [
 					'active' => true,
-				),
-				'default'     => array(
+				],
+				'default'     => [
 					'url' => get_home_url(),
-				),
-				'condition'   => array(
+				],
+				'condition'   => [
 					'link' => 'custom',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'site_title_tag',
-			array(
+			[
 				'label'   => esc_html__( 'HTML Tag', 'zyre-elementor-addons' ),
 				'type'    => Controls_Manager::CHOOSE,
-				'options' => array(
-					'h1' => array(
+				'options' => [
+					'h1' => [
 						'title' => esc_html__( 'H1', 'zyre-elementor-addons' ),
 						'icon'  => 'eicon-editor-h1',
-					),
-					'h2' => array(
+					],
+					'h2' => [
 						'title' => esc_html__( 'H2', 'zyre-elementor-addons' ),
 						'icon'  => 'eicon-editor-h2',
-					),
-					'h3' => array(
+					],
+					'h3' => [
 						'title' => esc_html__( 'H3', 'zyre-elementor-addons' ),
 						'icon'  => 'eicon-editor-h3',
-					),
-					'h4' => array(
+					],
+					'h4' => [
 						'title' => esc_html__( 'H4', 'zyre-elementor-addons' ),
 						'icon'  => 'eicon-editor-h4',
-					),
-					'h5' => array(
+					],
+					'h5' => [
 						'title' => esc_html__( 'H5', 'zyre-elementor-addons' ),
 						'icon'  => 'eicon-editor-h5',
-					),
-					'h6' => array(
+					],
+					'h6' => [
 						'title' => esc_html__( 'H6', 'zyre-elementor-addons' ),
 						'icon'  => 'eicon-editor-h6',
-					),
-				),
+					],
+				],
 				'default' => 'h1',
 				'toggle'  => false,
-			)
+			]
 		);
 
 		$this->add_responsive_control(
 			'alignment',
-			array(
+			[
 				'label'     => esc_html__( 'Alignment', 'zyre-elementor-addons' ),
 				'type'      => Controls_Manager::CHOOSE,
-				'options'   => array(
-					'flex-start' => array(
+				'options'   => [
+					'flex-start' => [
 						'title' => esc_html__( 'Left', 'zyre-elementor-addons' ),
 						'icon'  => 'fa fa-align-left',
-					),
-					'center'     => array(
+					],
+					'center'     => [
 						'title' => esc_html__( 'Center', 'zyre-elementor-addons' ),
 						'icon'  => 'fa fa-align-center',
-					),
-					'flex-end'   => array(
+					],
+					'flex-end'   => [
 						'title' => esc_html__( 'Right', 'zyre-elementor-addons' ),
 						'icon'  => 'fa fa-align-right',
-					),
-				),
-				'selectors' => array(
+					],
+				],
+				'selectors' => [
 					'{{WRAPPER}} .zyre-site-title-link' => 'justify-content: {{VALUE}};',
-				),
-			)
+				],
+			]
 		);
 
 		$this->end_controls_section();
@@ -268,13 +268,13 @@ class Site_Title extends Base {
 	protected function __before_title_style_controls() {
 		$this->start_controls_section(
 			'section_site_title_before_style',
-			array(
+			[
 				'label'     => esc_html__( 'Before Title', 'zyre-elementor-addons' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
-				'condition' => array(
+				'condition' => [
 					'before[value]!' => '',
-				),
-			)
+				],
+			]
 		);
 
 		$this->text_style_controls( 'title_before' );
@@ -285,10 +285,10 @@ class Site_Title extends Base {
 	protected function __title_style_controls() {
 		$this->start_controls_section(
 			'section_site_title_style',
-			array(
+			[
 				'label' => esc_html__( 'Title', 'zyre-elementor-addons' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
-			)
+			]
 		);
 
 		$this->text_style_controls( 'title' );
@@ -299,13 +299,13 @@ class Site_Title extends Base {
 	protected function __title_after_style_controls() {
 		$this->start_controls_section(
 			'section_site_title_after_style',
-			array(
+			[
 				'label'     => esc_html__( 'After Title', 'zyre-elementor-addons' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
-				'condition' => array(
+				'condition' => [
 					'after[value]!' => '',
-				),
-			)
+				],
+			]
 		);
 
 		$this->text_style_controls( 'title_after' );
@@ -316,32 +316,32 @@ class Site_Title extends Base {
 	protected function __icon_style_controls() {
 		$this->start_controls_section(
 			'section_site_title_icon_style',
-			array(
+			[
 				'label'     => esc_html__( 'Icon', 'zyre-elementor-addons' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
-				'condition' => array(
+				'condition' => [
 					'site_title_icon[value]!' => '',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'icon_size',
-			array(
+			[
 				'label'     => esc_html__( 'Icon Size', 'zyre-elementor-addons' ),
 				'type'      => Controls_Manager::SLIDER,
-				'range'     => array(
-					'px' => array(
+				'range'     => [
+					'px' => [
 						'max' => 50,
-					),
-				),
-				'default'   => array(
+					],
+				],
+				'default'   => [
 					'size' => 16,
-				),
-				'selectors' => array(
+				],
+				'selectors' => [
 					'{{WRAPPER}} .zyre-site-title-icon' => 'font-size: {{SIZE}}{{UNIT}};',
-				),
-			)
+				],
+			]
 		);
 
 		// Tabs
@@ -350,21 +350,21 @@ class Site_Title extends Base {
 		// Tab: Normal
 		$this->start_controls_tab(
 			'site_title_icon_normal_tab',
-			array(
+			[
 				'label' => esc_html__( 'Normal', 'zyre-elementor-addons' ),
-			)
+			]
 		);
 
 		$this->add_control(
 			'icon_color',
-			array(
+			[
 				'label'     => esc_html__( 'Color', 'zyre-elementor-addons' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array(
+				'selectors' => [
 					'{{WRAPPER}} .zyre-site-title-icon i' => 'color: {{VALUE}};',
 					'{{WRAPPER}} .zyre-site-title-icon svg' => 'fill: {{VALUE}};',
-				),
-			)
+				],
+			]
 		);
 
 		$this->end_controls_tab();
@@ -372,21 +372,21 @@ class Site_Title extends Base {
 		// Tab: Hover
 		$this->start_controls_tab(
 			'site_title_icon_hover_tab',
-			array(
+			[
 				'label' => esc_html__( 'Hover', 'zyre-elementor-addons' ),
-			)
+			]
 		);
 
 		$this->add_control(
 			'icon_hover_color',
-			array(
+			[
 				'label'     => esc_html__( 'Hover Color', 'zyre-elementor-addons' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array(
+				'selectors' => [
 					'{{WRAPPER}} .zyre-site-title-link:hover .zyre-site-title-icon i' => 'color: {{VALUE}};',
 					'{{WRAPPER}} .zyre-site-title-link:hover .zyre-site-title-icon svg' => 'fill: {{VALUE}};',
-				),
-			)
+				],
+			]
 		);
 
 		$this->end_controls_tab();

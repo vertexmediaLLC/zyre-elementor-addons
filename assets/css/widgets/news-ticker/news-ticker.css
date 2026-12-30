@@ -50,6 +50,16 @@ body.rtl .zyre-addon-news-ticker .zyre-news-ticker-label-arrow {
 	align-self: stretch;
 }
 
+/* Fade stacks the items, so each one must fill the ticker even when Width is Auto. */
+.zyre-addon-news-ticker .swiper-fade .swiper-wrapper {
+	width: 100%;
+	min-width: 0;
+}
+
+.zyre-addon-news-ticker .swiper-fade .zyre-news-ticker-item {
+	min-width: 100%;
+}
+
 .zyre-addon-news-ticker .zyre-news-ticker-item-img-wrap img {
 	width: 30px;
 	height: 30px;

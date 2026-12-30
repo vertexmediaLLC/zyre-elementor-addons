@@ -62,13 +62,13 @@ class Plugin {
 	 * @access public
 	 */
 	public function init() {
-		add_action( 'init', array( $this, 'include_files' ) );
+		add_action( 'init', [ $this, 'include_files' ] );
 
 		// Register custom category.
-		add_action( 'elementor/elements/categories_registered', array( $this, 'add_category' ) );
+		add_action( 'elementor/elements/categories_registered', [ $this, 'add_category' ] );
 
 		// Register custom controls.
-		add_action( 'elementor/controls/controls_registered', array( $this, 'register_controls' ) );
+		add_action( 'elementor/controls/controls_registered', [ $this, 'register_controls' ] );
 
 		add_action( 'wp_ajax_zyreladdons_mailchimp_ajax', [ Ajax_Handler::class, 'mailchimp_prepare_ajax' ] );
 		add_action( 'wp_ajax_nopriv_zyreladdons_mailchimp_ajax', [ Ajax_Handler::class, 'mailchimp_prepare_ajax' ] );
@@ -184,10 +184,10 @@ class Plugin {
 	public function add_category( Elements_Manager $elements_manager ) {
 		$elements_manager->add_category(
 			'zyreladdons_category',
-			array(
+			[
 				'title' => __( 'Zyre Addons', 'zyre-elementor-addons' ),
 				'icon'  => 'fa fa-plug',
-			)
+			]
 		);
 	}
 
