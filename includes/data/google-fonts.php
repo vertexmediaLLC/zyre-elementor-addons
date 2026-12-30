@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || die();
 
-return array(
+return [
 	'Afacad Flux',
 	'Agrave Pro',
 	'Agu Display',
@@ -346,4 +346,4 @@ return array(
 	'Zalando Sans',
 	'Zalando Sans Expanded',
 	'Zalando Sans SemiExpanded',
-);
+];

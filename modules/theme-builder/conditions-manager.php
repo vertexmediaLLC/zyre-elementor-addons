@@ -584,13 +584,13 @@ class Conditions_Manager {
 	}
 
 	private function process_conditions() {
-		$conditions = array(
+		$conditions = [
 			'name' => array_keys( self::initial_conditions() ),
-			'sub_name' => array(
+			'sub_name' => [
 				'archive' => array_keys( self::archive_conditions() ),
 				'singular' => $this->flatten_singular_array( self::singular_conditions() ),
-			),
-		);
+			],
+		];
 
 		return $conditions;
 	}
@@ -839,19 +839,19 @@ class Conditions_Manager {
 		$conditions          = [];
 
 		// WP_Query arguments
-		$args = array(
-			'post_type'              => array( 'zyreladdons_library' ),
-			'post_status'            => array( 'publish' ),
+		$args = [
+			'post_type'              => [ 'zyreladdons_library' ],
+			'post_status'            => [ 'publish' ],
 			'posts_per_page'         => -1,
 			'order'                  => 'DESC',
 			'orderby'                => 'date',
-			'meta_query'             => array(
-				array(
+			'meta_query'             => [
+				[
 					'key' => 'zyreladdons_display_cond',
 					'compare' => 'EXISTS',
-				),
-			),
-		);
+				],
+			],
+		];
 
 		// The Query
 		$query = new \WP_Query( $args );

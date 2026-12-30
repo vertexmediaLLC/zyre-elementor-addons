@@ -46,7 +46,7 @@ class Zyre_Walker_Nav_Menu extends \Walker_Nav_Menu {
 		}
 		$indent = ( $depth ) ? str_repeat( $t, $depth ) : '';
 
-		$classes   = empty( $menu_item->classes ) ? array() : (array) $menu_item->classes;
+		$classes   = empty( $menu_item->classes ) ? [] : (array) $menu_item->classes;
 		$classes[] = 'menu-item-' . $menu_item->ID;
 
 		/**
@@ -86,7 +86,7 @@ class Zyre_Walker_Nav_Menu extends \Walker_Nav_Menu {
 		 */
 		$id = apply_filters( 'nav_menu_item_id', 'menu-item-' . $menu_item->ID, $menu_item, $args, $depth );
 
-		$li_atts          = array();
+		$li_atts          = [];
 		$li_atts['id']    = ! empty( $id ) ? $id : '';
 		$li_atts['class'] = ! empty( $class_names ) ? $class_names : '';
 
@@ -128,7 +128,7 @@ class Zyre_Walker_Nav_Menu extends \Walker_Nav_Menu {
 		 */
 		$title = apply_filters( 'nav_menu_item_title', $title, $menu_item, $args, $depth );
 
-		$atts           = array();
+		$atts           = [];
 		$atts['target'] = ! empty( $menu_item->target ) ? $menu_item->target : '';
 		$atts['rel']    = ! empty( $menu_item->xfn ) ? $menu_item->xfn : '';
 

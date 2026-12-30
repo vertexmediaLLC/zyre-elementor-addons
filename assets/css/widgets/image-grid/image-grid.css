@@ -7,7 +7,33 @@
 }
 
 .zyre-addon-image-grid .zyre-image-grid-items:not(.zyre-isotope) {
-	display: flow-root;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+}
+
+.zyre-addon-image-grid.zyre-image-grid-content-display--overlay .zyre-image-grid-items:not(.zyre-isotope) {
+	align-items: flex-start;
+}
+
+.zyre-addon-image-grid .zyre-image-grid-items:not(.zyre-isotope) .zyre-image-grid-item {
+	float: none;
+	display: flex;
+}
+
+.zyre-addon-image-grid:not(.zyre-image-grid-content-display--overlay) .zyre-image-grid-items:not(.zyre-isotope) .zyre-image-grid-item-inner {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+}
+
+.zyre-addon-image-grid:not(.zyre-image-grid-content-display--overlay) .zyre-image-grid-items:not(.zyre-isotope) .zyre-image-grid-item-img-wrapper {
+	width: 100%;
+	height: auto;
+}
+
+.zyre-addon-image-grid:not(.zyre-image-grid-content-display--overlay) .zyre-image-grid-items:not(.zyre-isotope) .zyre-image-grid-item-content {
+	flex-grow: 1;
 }
 
 .zyre-image-grid-items--filter-fx .zyre-image-grid-item.zyre-filter-in {
@@ -42,6 +68,7 @@
 
 .zyre-addon-image-grid .zyre-image-grid-item-img-wrapper {
 	height: 100%;
+	z-index: 1;
 }
 
 .zyre-addon-image-grid .zyre-image-grid-item img {
@@ -75,6 +102,7 @@
     position: absolute;
     z-index: 0;
 	opacity: 0;
+	border-radius: inherit;
 }
 
 .zyre-addon-image-grid:not(.zyre-image-grid-content-display--overlay) .zyre-image-grid-item-content:hover::before,

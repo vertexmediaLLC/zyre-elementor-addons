@@ -28,7 +28,7 @@ class Google_Fonts {
 	 * @return void
 	 */
 	public static function init() {
-		add_filter( 'elementor/fonts/additional_fonts', array( __CLASS__, 'add_fonts' ) );
+		add_filter( 'elementor/fonts/additional_fonts', [ __CLASS__, 'add_fonts' ] );
 	}
 
 	/**
@@ -40,7 +40,7 @@ class Google_Fonts {
 	 */
 	public static function add_fonts( $additional_fonts ) {
 		if ( ! is_array( $additional_fonts ) ) {
-			$additional_fonts = array();
+			$additional_fonts = [];
 		}
 
 		if ( ! class_exists( '\Elementor\Fonts' ) || ! \Elementor\Fonts::is_google_fonts_enabled() ) {

@@ -2370,7 +2370,33 @@ body.rtl .zyre-drop-cap-yes .zyre-dropcap::first-letter {
 }
 
 .zyre-addon-image-grid .zyre-image-grid-items:not(.zyre-isotope) {
-	display: flow-root;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+}
+
+.zyre-addon-image-grid.zyre-image-grid-content-display--overlay .zyre-image-grid-items:not(.zyre-isotope) {
+	align-items: flex-start;
+}
+
+.zyre-addon-image-grid .zyre-image-grid-items:not(.zyre-isotope) .zyre-image-grid-item {
+	float: none;
+	display: flex;
+}
+
+.zyre-addon-image-grid:not(.zyre-image-grid-content-display--overlay) .zyre-image-grid-items:not(.zyre-isotope) .zyre-image-grid-item-inner {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+}
+
+.zyre-addon-image-grid:not(.zyre-image-grid-content-display--overlay) .zyre-image-grid-items:not(.zyre-isotope) .zyre-image-grid-item-img-wrapper {
+	width: 100%;
+	height: auto;
+}
+
+.zyre-addon-image-grid:not(.zyre-image-grid-content-display--overlay) .zyre-image-grid-items:not(.zyre-isotope) .zyre-image-grid-item-content {
+	flex-grow: 1;
 }
 
 .zyre-image-grid-items--filter-fx .zyre-image-grid-item.zyre-filter-in {
@@ -2405,6 +2431,7 @@ body.rtl .zyre-drop-cap-yes .zyre-dropcap::first-letter {
 
 .zyre-addon-image-grid .zyre-image-grid-item-img-wrapper {
 	height: 100%;
+	z-index: 1;
 }
 
 .zyre-addon-image-grid .zyre-image-grid-item img {
@@ -2438,6 +2465,7 @@ body.rtl .zyre-drop-cap-yes .zyre-dropcap::first-letter {
     position: absolute;
     z-index: 0;
 	opacity: 0;
+	border-radius: inherit;
 }
 
 .zyre-addon-image-grid:not(.zyre-image-grid-content-display--overlay) .zyre-image-grid-item-content:hover::before,
@@ -3095,6 +3123,16 @@ body.rtl .zyre-addon-news-ticker .zyre-news-ticker-label-arrow {
 	border-inline-start-width: 1px;
 	width: auto;
 	align-self: stretch;
+}
+
+/* Fade stacks the items, so each one must fill the ticker even when Width is Auto. */
+.zyre-addon-news-ticker .swiper-fade .swiper-wrapper {
+	width: 100%;
+	min-width: 0;
+}
+
+.zyre-addon-news-ticker .swiper-fade .zyre-news-ticker-item {
+	min-width: 100%;
 }
 
 .zyre-addon-news-ticker .zyre-news-ticker-item-img-wrap img {

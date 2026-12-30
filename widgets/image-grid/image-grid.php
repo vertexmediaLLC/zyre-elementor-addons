@@ -789,7 +789,9 @@ class Image_Grid extends Base {
 				'selector' => '{{WRAPPER}} .zyre-image-grid-item-content',
 				'controls' => [
 					'border'        => [],
-					'border_radius' => [],
+					'border_radius' => [
+						'selector' => '{{WRAPPER}} .zyre-image-grid-item-content, {{WRAPPER}} .zyre-image-grid-item-content::before',
+					],
 					'padding'       => [],
 					'margin'        => [],
 					'align_y'       => [

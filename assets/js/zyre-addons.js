@@ -885,6 +885,11 @@ function haObserveTarget(target, callback) {
           return false;
         }
 
+        // Auto width items do not fill slots, so the count alone says nothing.
+        if (this.isAutoWidthTicker()) {
+          return 'yes' === this.getElementSettings('loop') || !this.swiper || !this.swiper.isLocked;
+        }
+
         return slideCount > this.getCurrentSlidesPerView();
       }
 
@@ -897,11 +902,11 @@ function haObserveTarget(target, callback) {
           return;
         }
 
-        const spv = this.getCurrentSlidesPerView();
-        const slidesToScroll = this.getCurrentSlidesToScroll();
+        const spv = this.isAutoWidthTicker() ? 'auto' : this.getCurrentSlidesPerView();
+        const slidesToScroll = this.usesCustomSteps() ? 1 : this.getCurrentSlidesToScroll();
         let needsUpdate = false;
 
-        if (Number(this.swiper.params.slidesPerView) !== spv) {
+        if (String(this.swiper.params.slidesPerView) !== String(spv)) {
           this.swiper.params.slidesPerView = spv;
           needsUpdate = true;
         }
@@ -943,8 +948,410 @@ function haObserveTarget(target, callback) {
       }
 
       /**
+       * Fade, Cube and the other effects are used only when every device shows one slide.
+       */
+      isEffectCarousel() {
+        const settings = this.getElementSettings();
+
+        return (
+          !!settings.effect &&
+          'slide' !== settings.effect &&
+          Object.keys(settings).every(function (key) {
+            return 0 !== key.indexOf('slides_per_view') || !settings[key] || 1 === Number(settings[key]);
+          })
+        );
+      }
+
+      /**
+       * News Ticker: Slide Item > Width is Auto, so items are as wide as their content.
+       */
+      isAutoWidthTicker(device) {
+        return (
+          this.isNewsTicker() &&
+          !this.isEffectCarousel() &&
+          'auto' ===
+            elementorFrontend.utils.controls.getResponsiveControlValue(
+              this.getElementSettings(),
+              'item_width',
+              '',
+              device || elementorFrontend.getCurrentDeviceMode()
+            )
+        );
+      }
+
+      /**
+       * No delay between slides, so the items scroll without stopping.
+       */
+      isContinuousScroll() {
+        const settings = this.getElementSettings();
+
+        return (
+          !this.isEffectCarousel() &&
+          'yes' === settings.autoplay &&
+          !(Number(settings.autoplay_speed) > 0)
+        );
+      }
+
+      /**
+       * Swiper groups break a loop whose slide count is not a multiple of Slides to
+       * Scroll. Those carousels move by our own steps, one slide per group. Others
+       * keep the groups, because the number of pagination dots depends on them.
+       */
+      usesCustomSteps() {
+        const settings = this.getElementSettings();
+        const slideCount = this.getSlideCount();
+
+        if (!this.isEffectCarousel() && (this.isNewsTicker() || this.isContinuousScroll())) {
+          return true;
+        }
+
+        return (
+          'yes' === settings.loop &&
+          Object.keys(settings).some(function (key) {
+            return 0 === key.indexOf('slides_to_scroll') && 0 < slideCount % (Number(settings[key]) || 1);
+          })
+        );
+      }
+
+      /**
+       * Copies Swiper needs on each side so a loop never shows an empty area.
+       */
+      getLoopedSlides() {
+        const extra = this.getCurrentSlidesToScroll();
+
+        if (!this.isAutoWidthTicker()) {
+          const count = this.getCurrentSlidesPerView() + extra;
+
+          // Swiper groups must start on a full group.
+          return this.usesCustomSteps() ? count : Math.ceil(count / extra) * extra;
+        }
+
+        const spacing = this.getElementSettings('image_spacing_custom');
+        const gap = (spacing && Number(spacing.size)) || 0;
+        let width = 0;
+
+        this.elements.$slides.each(function () {
+          width += this.getBoundingClientRect().width + gap;
+        });
+
+        // Limit the copies if the items have no real width yet.
+        const sets = width ? Math.floor(this.elements.$swiperContainer[0].clientWidth / width) + 1 : 2;
+
+        return this.getSlideCount() * Math.min(sets, 10) + extra;
+      }
+
+      /**
+       * Add more copies when the current ones no longer cover this device or width.
+       */
+      fillLoop() {
+        const swiper = this.swiper;
+
+        // Not set when Swiper's own number of copies is kept.
+        if (!swiper || !swiper.params.loop || !swiper.params.loopedSlides) {
+          return;
+        }
+
+        const loopedSlides = this.getLoopedSlides();
+        const current = Number(swiper.params.loopedSlides);
+
+        if (loopedSlides <= current && 0 === current % swiper.params.slidesPerGroup) {
+          return;
+        }
+
+        const realIndex = swiper.realIndex;
+
+        swiper.params.loopedSlides = loopedSlides;
+        swiper.loopDestroy();
+        swiper.loopCreate();
+        swiper.update();
+        swiper.slideToLoop(realIndex, 0, false, true);
+      }
+
+      applyCarouselSettings(swiperSettings, settings) {
+        const self = this;
+        const isScrolling = this.isContinuousScroll();
+        const usesCustomSteps = this.usesCustomSteps();
+        const elementorBreakpoints = elementorFrontend.config.responsive.activeBreakpoints;
+
+        if (this.isEffectCarousel() && !usesCustomSteps) {
+          return;
+        }
+
+        // Dividers are part of the item width, so add them before Swiper measures.
+        this.updateNewsTickerDividers();
+
+        swiperSettings.centeredSlides = 'yes' === settings.centered_slides;
+
+        if (this.isAutoWidthTicker('desktop')) {
+          swiperSettings.slidesPerView = 'auto';
+        }
+
+        // Slides to Scroll is applied by bindCustomSteps().
+        if (usesCustomSteps) {
+          swiperSettings.slidesPerGroup = 1;
+        }
+
+        Object.keys(elementorBreakpoints).forEach(function (breakpointName) {
+          const breakpoint = swiperSettings.breakpoints[elementorBreakpoints[breakpointName].value];
+
+          if (self.isAutoWidthTicker(breakpointName)) {
+            breakpoint.slidesPerView = 'auto';
+          }
+
+          if (usesCustomSteps) {
+            breakpoint.slidesPerGroup = 1;
+          }
+        });
+
+        if (swiperSettings.loop) {
+          swiperSettings.loopedSlides = this.getLoopedSlides();
+          swiperSettings.loopedSlidesLimit = false;
+        }
+
+        let wasRunning = false;
+
+        swiperSettings.on = swiperSettings.on || {};
+        swiperSettings.on.beforeResize = function () {
+          const swiper = self.swiper;
+
+          if (!swiper) {
+            return;
+          }
+
+          wasRunning = swiper.autoplay.running;
+
+          // Swiper jumps to the end of the running transition on resize, and also
+          // right after load when the width is not a whole number. Go back to the
+          // item that is scrolling out, so none is skipped.
+          if (isScrolling && swiper.animating) {
+            swiper.slideTo(swiper.activeIndex - 1, 0, false, true);
+          }
+        };
+        // Swiper rebuilds the loop here and takes that for a visitor interaction,
+        // so Pause on Interaction would stop the carousel for good.
+        swiperSettings.on.breakpoint = function () {
+          if (wasRunning && self.swiper && !self.swiper.autoplay.running) {
+            self.swiper.autoplay.start();
+          }
+        };
+
+        // Late images and fonts change the item widths. Measure again through the
+        // resize path, because Swiper's own update skips the running item.
+        const refresh = function () {
+          if (self.swiper && !self.swiper.destroyed) {
+            self.swiper.emit('beforeResize');
+            self.swiper.emit('resize');
+          }
+        };
+
+        if (this.isNewsTicker() || isScrolling) {
+          swiperSettings.updateOnImagesReady = false;
+          swiperSettings.on.imagesReady = refresh;
+        }
+
+        if (this.isAutoWidthTicker() && document.fonts && 'loaded' !== document.fonts.status) {
+          document.fonts.ready.then(refresh);
+        }
+
+        if (!isScrolling) {
+          return;
+        }
+
+        // The slides are always moving, so arrows must work during a transition.
+        swiperSettings.loopPreventsSlide = false;
+        // Handled by togglePauseOnHover().
+        swiperSettings.autoplay.pauseOnMouseEnter = false;
+
+        swiperSettings.on.setTransition = function () {
+          if (self.swiper) {
+            self.scrollStart = self.swiper.getTranslate();
+          }
+        };
+        swiperSettings.on.beforeTransitionStart = function (...args) {
+          // Older Swiper versions do not pass the instance first.
+          self.setScrollDuration(Number(args[args.length - 2]), args[args.length - 1]);
+        };
+      }
+
+      /**
+       * Move by Slides to Scroll without Swiper groups. See usesCustomSteps().
+       */
+      bindCustomSteps() {
+        const self = this;
+        const swiper = this.swiper;
+
+        if (!swiper || swiper.zyreCustomSteps || !this.usesCustomSteps()) {
+          return;
+        }
+
+        const isScrolling = this.isContinuousScroll();
+        const move = function (direction, speed, runCallbacks, isAutoplay) {
+          // Read before loopFix(), which ends the running move.
+          const isAutoMoving = isScrolling && self.isAutoMove && swiper.animating;
+
+          if (swiper.params.loop) {
+            if (swiper.animating && swiper.params.loopPreventsSlide) {
+              return false;
+            }
+
+            swiper.loopFix();
+            // Reading a layout value applies the loop position before moving on.
+            swiper._clientLeft = swiper.wrapperEl.clientLeft;
+          }
+
+          let count = isScrolling && isAutoplay ? 1 : self.getCurrentSlidesToScroll();
+
+          // Autoplay already targets the next item. If it has barely started, count
+          // from the item on screen, or Next skips one and Previous goes nowhere.
+          if (isAutoMoving && !isAutoplay && 0 < swiper.activeIndex) {
+            const index = swiper.activeIndex - 1;
+            const scrolled = -swiper.getTranslate() - swiper.slidesGrid[index];
+
+            if (scrolled < swiper.slidesSizesGrid[index] / 2) {
+              count -= direction;
+            }
+
+            // Stop here first: Swiper ignores a move to its current target.
+            swiper.setTransition(0);
+            swiper.setTranslate(swiper.getTranslate());
+            swiper._clientLeft = swiper.wrapperEl.clientLeft;
+          }
+
+          return swiper.slideTo(swiper.activeIndex + direction * count, speed, runCallbacks, isAutoplay);
+        };
+
+        swiper.zyreCustomSteps = true;
+        swiper.slideNext = function (speed = swiper.params.speed, runCallbacks = true, isAutoplay = false) {
+          return move(1, speed, runCallbacks, isAutoplay);
+        };
+        swiper.slidePrev = function (speed = swiper.params.speed, runCallbacks = true, isAutoplay = false) {
+          return move(-1, speed, runCallbacks, isAutoplay);
+        };
+      }
+
+      /**
+       * Keep one constant pace whatever the item width is: Transition Duration
+       * is the time to cross one slot (carousel width / Slides Per View).
+       */
+      setScrollDuration(speed, isAutoplay) {
+        const swiper = this.swiper;
+
+        if (!swiper || !speed) {
+          return;
+        }
+
+        let duration = speed;
+
+        this.isAutoMove = !!isAutoplay;
+
+        if (!isAutoplay) {
+          // Arrows and swipes should respond at once.
+          duration = Math.min(speed, 500);
+        } else if (swiper.params.loop || 0 !== swiper.activeIndex) {
+          const start = swiper.rtlTranslate ? -this.scrollStart : this.scrollStart;
+          const width = swiper.size + (Number(swiper.params.spaceBetween) || 0);
+          const slot = (width * this.getCurrentSlidesToScroll()) / this.getCurrentSlidesPerView();
+
+          duration = Math.max(1, (speed * Math.abs(swiper.translate - start)) / slot);
+        }
+
+        swiper.wrapperEl.style.transitionDuration = duration + 'ms';
+
+        if (isAutoplay && this.isHovered) {
+          this.toggleMotion(false);
+        }
+      }
+
+      toggleMotion(play) {
+        if (!this.swiper) {
+          return;
+        }
+
+        const wrapper = this.swiper.wrapperEl;
+
+        if (!wrapper.getAnimations) {
+          this.swiper.autoplay[play ? 'start' : 'stop']();
+          return;
+        }
+
+        wrapper.getAnimations().forEach(function (animation) {
+          animation[play ? 'play' : 'pause']();
+        });
+      }
+
+      /**
+       * Stopping autoplay lets the running transition finish first, which takes
+       * seconds on a continuous scroll. Freeze it in place instead.
+       */
+      togglePauseOnHover(toggleOn) {
+        if (!this.isContinuousScroll()) {
+          super.togglePauseOnHover(toggleOn);
+          return;
+        }
+
+        const self = this;
+        const setHovered = function (isHovered) {
+          self.isHovered = isHovered;
+          self.toggleMotion(!isHovered);
+        };
+
+        this.elements.$swiperContainer.off('mouseenter mouseleave');
+
+        if (!toggleOn) {
+          setHovered(false);
+          return;
+        }
+
+        this.elements.$swiperContainer.on({
+          mouseenter: function () {
+            setHovered(true);
+          },
+          mouseleave: function () {
+            setHovered(false);
+          },
+        });
+      }
+
+      /**
+       * Elementor makes every slide inert that does not start inside the view. That
+       * includes slides which are partly visible (centered, or scrolling out).
+       */
+      a11ySetSlideAriaHidden(...args) {
+        const swiper = this.swiper;
+
+        if (!swiper || this.isEffectCarousel()) {
+          super.a11ySetSlideAriaHidden(...args);
+          return;
+        }
+
+        const translates = this.isContinuousScroll()
+          ? [swiper.previousTranslate, swiper.translate]
+          : [swiper.translate];
+        const positions = translates.map(function (translate) {
+          return swiper.rtlTranslate ? translate : -translate;
+        });
+
+        Array.from(swiper.slides).forEach(function (slide, index) {
+          const size = swiper.slidesSizesGrid[index];
+          const offset = swiper.slidesGrid[index] + (swiper.params.centeredSlides ? (swiper.size - size) / 2 : 0);
+          const isVisible = positions.some(function (position) {
+            return offset + size > position && offset < position + swiper.size;
+          });
+
+          if (isVisible) {
+            slide.removeAttribute('aria-hidden');
+            slide.removeAttribute('inert');
+          } else {
+            slide.setAttribute('aria-hidden', true);
+            slide.setAttribute('inert', '');
+          }
+        });
+      }
+
+      /**
        * News Ticker: put dividers only between currently visible slides.
        * SPV === 1 → no divider. SPV === 2 with 2+ visible → divider only between them.
+       * Auto width and scrolling tickers keep a divider after every item instead.
        */
       updateNewsTickerDividers() {
         if (!this.isNewsTicker()) {
@@ -952,6 +1359,18 @@ function haObserveTarget(target, callback) {
         }
 
         const $slides = this.$element.find('.zyre-news-ticker-item');
+
+        if (
+          1 < $slides.length &&
+          (this.isAutoWidthTicker() || (this.isContinuousScroll() && 1 < this.getCurrentSlidesPerView()))
+        ) {
+          $slides.addClass('zyre-slide-has-divider');
+
+          if ('yes' !== this.getElementSettings('loop')) {
+            $slides.last().removeClass('zyre-slide-has-divider');
+          }
+          return;
+        }
 
         $slides.removeClass('zyre-slide-has-divider');
 
@@ -1014,7 +1433,9 @@ function haObserveTarget(target, callback) {
        * Apply current-device SPV, then show/hide arrows from rendered slide count.
        */
       syncCarouselState() {
+        this.bindCustomSteps();
         this.applyCurrentSlidesPerView();
+        this.fillLoop();
         this.toggleNavigationVisibility();
         this.bindNavigationVisibilityEvents();
 
@@ -1136,6 +1557,8 @@ function haObserveTarget(target, callback) {
             loadPrevNextAmount: 1,
           };
         }
+
+        this.applyCarouselSettings(baseSettings, settings);
 
         return baseSettings;
       }

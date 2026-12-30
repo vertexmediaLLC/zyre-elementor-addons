@@ -25,8 +25,8 @@ class Cache_Manager {
 	 * Registers actions to cache widgets after Elementor editor save and delete cache after post deletion.
 	 */
 	public static function init() {
-		add_action( 'elementor/editor/after_save', array( __CLASS__, 'cache_widgets' ), 10, 2 );
-		add_action( 'after_delete_post', array( __CLASS__, 'delete_cache' ) );
+		add_action( 'elementor/editor/after_save', [ __CLASS__, 'cache_widgets' ], 10, 2 );
+		add_action( 'after_delete_post', [ __CLASS__, 'delete_cache' ] );
 	}
 
 	/**

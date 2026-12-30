@@ -173,6 +173,18 @@ class CF7 extends Base {
 			],
 		);
 
+		$this->set_style_controls(
+			'wpcf7_label',
+			[
+				'selector' => '{{WRAPPER}} .wpcf7-form label, {{WRAPPER}} .wpcf7-form legend, {{WRAPPER}} .wpcf7-quiz-label',
+				'controls' => [
+					'color' => [
+						'label' => esc_html__( 'Label & Legend Color', 'zyre-elementor-addons' ),
+					],
+				],
+			],
+		);
+
 		$this->end_controls_section();
 	}
 

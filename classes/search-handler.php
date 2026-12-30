@@ -20,11 +20,14 @@ class Search_Handler {
 			// Set tax query for search query
 			if ( ! empty( $_GET['cat_id'] ) ) {
 				$term = get_term( absint( $_GET['cat_id'] ) );
-				if ( ! is_wp_error( $term ) ) {
+				if ( $term instanceof \WP_Term ) {
+					// WP_Query expects a list of clauses, not a single clause.
 					$tax_query = [
-						'taxonomy' => $term->taxonomy,
-						'field'    => 'term_id',
-						'terms'    => $term->term_id,
+						[
+							'taxonomy' => $term->taxonomy,
+							'field'    => 'term_id',
+							'terms'    => $term->term_id,
+						],
 					];
 					$query->set( 'tax_query', $tax_query );
 				}

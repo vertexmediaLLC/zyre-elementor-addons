@@ -54,7 +54,7 @@ abstract class Base extends Widget_Base {
 	 * @return array Widget categories.
 	 */
 	public function get_categories() {
-		return array( 'zyreladdons_category' );
+		return [ 'zyreladdons_category' ];
 	}
 
 	/**
@@ -1691,18 +1691,18 @@ abstract class Base extends Widget_Base {
 
 		$this->add_render_attribute(
 			$key,
-			array(
+			[
 				'class'                      => 'elementor-inline-editing',
 				'data-elementor-setting-key' => $setting_key,
-			)
+			]
 		);
 
 		if ( 'basic' !== $toolbar ) {
 			$this->add_render_attribute(
 				$key,
-				array(
+				[
 					'data-elementor-inline-editing-toolbar' => $toolbar,
-				)
+				]
 			);
 		}
 	}
@@ -1733,7 +1733,7 @@ abstract class Base extends Widget_Base {
 			return parent::add_link_attributes( $element, $url_control, $overwrite );
 		}
 
-		$attributes = array();
+		$attributes = [];
 
 		if ( ! empty( $url_control['url'] ) ) {
 			$attributes['href'] = $url_control['url'];
@@ -1751,7 +1751,7 @@ abstract class Base extends Widget_Base {
 			// Custom URL attributes should be provided as a string of comma-delimited key|value pairs.
 			// A blacklist of certain attributes, such as onclick or onfocus, is applied to prevent potential security risks.
 			$custom_attributes = explode( ',', $url_control['custom_attributes'] );
-			$blacklist = array( 'onclick', 'onfocus', 'onblur', 'onchange', 'onresize', 'onmouseover', 'onmouseout', 'onkeydown', 'onkeyup' );
+			$blacklist = [ 'onclick', 'onfocus', 'onblur', 'onchange', 'onresize', 'onmouseover', 'onmouseout', 'onkeydown', 'onkeyup' ];
 
 			foreach ( $custom_attributes as $attribute ) {
 				// Trim key and value to remove any unwanted spaces.

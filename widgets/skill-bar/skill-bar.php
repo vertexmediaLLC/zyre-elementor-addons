@@ -612,6 +612,58 @@ class Skill_Bar extends Base {
 		);
 	}
 
+	/**
+	 * Resolve one customized skill color for inline output.
+	 *
+	 * Elementor's editor stylesheet skips repeater global colors, so the
+	 * widget prints the same value the frontend CSS would use.
+	 *
+	 * @param array  $skill Repeater item settings.
+	 * @param string $key   Color control name.
+	 * @return string Safe CSS color, or empty string.
+	 */
+	private function get_skill_item_color( array $skill, string $key ): string {
+		if ( empty( $skill['customize'] ) || 'yes' !== $skill['customize'] ) {
+			return '';
+		}
+
+		if ( ! empty( $skill['__globals__'][ $key ] ) && is_string( $skill['__globals__'][ $key ] ) ) {
+			if ( preg_match( '/^globals\/colors\?id=([A-Za-z0-9_-]+)$/', $skill['__globals__'][ $key ], $matches ) ) {
+				return 'var(--e-global-color-' . $matches[1] . ')';
+			}
+		}
+
+		$color = isset( $skill[ $key ] ) ? trim( (string) $skill[ $key ] ) : '';
+
+		if ( '' === $color ) {
+			return '';
+		}
+
+		if ( preg_match( '/^#([A-Fa-f0-9]{3}|[A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$/', $color ) ) {
+			return $color;
+		}
+
+		if ( preg_match( '/^(rgb|rgba|hsl|hsla)\(\s*[0-9.%\s,\/]+\)$/', $color ) ) {
+			return $color;
+		}
+
+		return '';
+	}
+
+	/**
+	 * Print a style attribute for one skill color.
+	 *
+	 * @param string $property CSS property.
+	 * @param string $color    Safe CSS color.
+	 */
+	private function print_skill_color_style( string $property, string $color ): void {
+		if ( '' === $color ) {
+			return;
+		}
+
+		echo ' style="' . esc_attr( $property . ':' . $color ) . ';"';
+	}
+
 	protected function render() {
 		$settings = $this->get_settings_for_display();
 
@@ -629,14 +681,17 @@ class Skill_Bar extends Base {
 		$left_right = is_rtl() ? 'right' : 'left';
 
 		foreach ( $settings['skills'] as $index => $skill ) :
-			$name_key = $this->get_repeater_setting_key( 'name', 'bars', $index );
+			$name_key     = $this->get_repeater_setting_key( 'name', 'bars', $index );
+			$title_color  = $this->get_skill_item_color( $skill, 'color' );
+			$level_color  = $this->get_skill_item_color( $skill, 'level_color' );
+			$base_color   = $this->get_skill_item_color( $skill, 'base_color' );
 			$this->add_render_attribute( $name_key, 'class', "zyre-progress-title zy-absolute zy-bottom-4 zy-{$left_right}-0 zy-index-1" );
 			?>
 
 			<div class="zyre-progress-item zy-relative elementor-repeater-item-<?php echo esc_attr( $skill['_id'] ); ?>">
 				<div class="zyre-progress-bar" data-percentage="<?php echo esc_attr( $skill['level']['size'] ); ?>" data-duration="<?php echo esc_attr( $skill['animate_duration'] ); ?>">
 					<?php if ( ! empty( $skill['name'] ) ) : ?>
-						<span <?php $this->print_render_attribute_string( $name_key ); ?>><?php echo esc_html( $skill['name'] ); ?></span>
+						<span <?php $this->print_render_attribute_string( $name_key ); ?><?php $this->print_skill_color_style( 'color', $title_color ); ?>><?php echo esc_html( $skill['name'] ); ?></span>
 					<?php endif; ?>
 
 					<?php if ( ! empty( $skill['level']['size'] ) ) : ?>
@@ -647,8 +702,8 @@ class Skill_Bar extends Base {
 						</div>
 					<?php endif; ?>
 
-					<div class="zyre-progress-bg zy-overflow-hidden">
-						<div <?php $this->print_render_attribute_string( 'progress_fill' ); ?>></div>
+					<div class="zyre-progress-bg zy-overflow-hidden"<?php $this->print_skill_color_style( 'background-color', $base_color ); ?>>
+						<div <?php $this->print_render_attribute_string( 'progress_fill' ); ?><?php $this->print_skill_color_style( 'background-color', $level_color ); ?>></div>
 					</div>
 				</div>
 			</div>
@@ -668,14 +723,40 @@ class Skill_Bar extends Base {
 			view.addRenderAttribute('progress_fill', 'class', 'zyre-progress-fill' + stripeClass);
 			view.addRenderAttribute('progress_fill', 'class', settings.stripe_animation === 'yes' ? ' zyre-progress-animated' : '');
 
+			var skillColor = function(skill, key) {
+				var value;
+				var match;
+				if (!skill || skill.customize !== 'yes') {
+					return '';
+				}
+				if (skill.__globals__ && skill.__globals__[key]) {
+					match = String(skill.__globals__[key]).match(/^globals\/colors\?id=([A-Za-z0-9_-]+)$/);
+					if (match) {
+						return 'var(--e-global-color-' + match[1] + ')';
+					}
+				}
+				value = skill[key] ? String(skill[key]).trim() : '';
+				if (/^#([A-Fa-f0-9]{3}|[A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$/.test(value) || /^(rgb|rgba|hsl|hsla)\(\s*[0-9.%\s,\/]+\)$/.test(value)) {
+					return value;
+				}
+				return '';
+			};
+
+			var skillColorStyle = function(property, color) {
+				return color ? ' style="' + property + ':' + color + ';"' : '';
+			};
+
 			_.each(settings.skills, function(skill, index) {
 				var nameKey = view.getRepeaterSettingKey( 'name', 'skills', index );
+				var titleStyle = skillColorStyle('color', skillColor(skill, 'color'));
+				var levelStyle = skillColorStyle('background-color', skillColor(skill, 'level_color'));
+				var baseStyle = skillColorStyle('background-color', skillColor(skill, 'base_color'));
 				view.addRenderAttribute( nameKey, 'class', 'zyre-progress-title zy-absolute zy-bottom-4 zy-<?php echo esc_attr( $left_right ); ?>-0 zy-index-1' );
 				#>
 				<div class="zyre-progress-item zy-relative elementor-repeater-item-{{skill._id}}">
 					<div class="zyre-progress-bar" data-percentage="{{skill.level.size}}" data-duration="{{skill.animate_duration}}">
 						<# if ( skill.name ) { #>
-						<span {{{view.getRenderAttributeString( nameKey )}}}>{{skill.name}}</span>
+						<span {{{view.getRenderAttributeString( nameKey )}}}{{{titleStyle}}}>{{skill.name}}</span>
 						<# } #>
 
 						<# if ( skill.level && skill.level.size ) { #>
@@ -686,8 +767,8 @@ class Skill_Bar extends Base {
 						</div>
 						<# } #>
 
-						<div class="zyre-progress-bg zy-overflow-hidden">
-							<div {{{view.getRenderAttributeString('progress_fill')}}}></div>
+						<div class="zyre-progress-bg zy-overflow-hidden"{{{baseStyle}}}>
+							<div {{{view.getRenderAttributeString('progress_fill')}}}{{{levelStyle}}}></div>
 						</div>
 					</div>
 				</div>

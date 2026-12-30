@@ -4,7 +4,7 @@ Tags: elementor, elementor addons, elementor widgets, theme builder, mega menu
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.1.1
+Stable tag: 3.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -244,6 +244,11 @@ https://www.youtube.com/watch?v=k3P1I9MRAEs
 
 
 == Changelog ==
+
+= 3.2.0 - 30 December 2026 =
+
+- Updated: Post Grid, Image Grid, News Ticker, Contact Form 7, and Skill Bar widgets.
+- Added: Sortable support for the Elementor Select2 control. Use it by setting the argument 'zyreladdons_sortable' => true.
 
 = 3.1.1 - 22 December 2026 =
 
